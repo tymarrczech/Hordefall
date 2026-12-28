@@ -42,7 +42,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **1.4.2**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.4.3**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
@@ -84,3 +84,7 @@ service cloud.firestore {
 Hodnoty v `firebaseConfig` nejsou tajné, data chrání pravidla z bodu 5: každý hráč vidí a mění jen svoje vlastní uložení.
 
 Část `seasons` v pravidlech je pro společný žebříček. Číst ho může každý, zapisovat jen přihlášený hráč a jen svůj řádek. Pokud jsi Firebase nastavil dřív, vlož pravidla znovu celá a klikni na **Publish**, jinak se žebříček nenačte.
+
+## Anonymní statistiky (posthog-config.js)
+
+Soubor `posthog-config.js` zapíná sběr anonymních údajů přes [PostHog](https://posthog.com) na serverech v EU: model zařízení, plynulost, chyby a průběh výprav. Hra se hráče nejdřív zeptá a bez souhlasu nic neposílá. Vypnout to jde v Nastavení. Když soubor smažeš, sběr se vypne úplně.
