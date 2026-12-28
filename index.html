@@ -87,12 +87,10 @@ canvas{display:block}
   <button class="lvchip" id="bAcc" aria-label="Úroveň postavy"></button>
   <div class="title"><h1>Hordefall<sup class="gver notr" id="gVer"></sup></h1><p>Ustoj každou vlnu</p><p class="mchar" id="mChar"></p></div>
   <div class="mbtns">
-    <div class="mtop"><div class="wallet" id="mWallet"></div><button class="nyev" id="nyEv"><span class="nyic" id="nyIc"></span><span class="nyt"><b>Novoroční event</b><small>Už brzy</small></span></button></div>
+    <div class="mtop"><div class="wallet" id="mWallet"></div><button class="btn ghost sq" id="bSet" aria-label="Nastavení"><i data-ic="gear"></i></button><button class="nyev" id="nyEv"><span class="nyic" id="nyIc"></span><span class="nyt"><b>Novoroční event</b><small>Už brzy</small></span></button></div>
     <button class="btn pri" id="bCont" style="display:none"></button>
     <button class="btn pri" id="bPlay">Hrát<i class="badge" id="playBadge"></i></button>
-    <div class="mduo"><button class="btn dgbtn" id="bDung">Dungeony</button><button class="btn rkbtn" id="bRank">Souboj<i class="badge" id="rankBadge"></i></button></div>
-    <div class="mgrid"><button id="bTree2"><i data-ic="vines"></i><span>Dovednosti</span></button><button id="bGear"><i data-ic="jacket"></i><span>Výbava</span><b class="badge" id="gearBadge"></b></button><button id="bMast"><i data-ic="star"></i><span>Mistrovství</span><b class="badge" id="mastBadge"></b></button><button id="bWk"><i data-ic="check"></i><span>Výzvy</span><b class="badge" id="wkBadge"></b></button>
-    <button id="bChars"><i data-ic="person"></i><span>Classa</span><b class="badge" id="charBadge"></b></button><button id="bAch"><i data-ic="trophy"></i><span>Úspěchy</span><b class="badge" id="achBadge"></b></button><button id="bCodex"><i data-ic="book"></i><span>Kodex</span></button><button id="bSet"><i data-ic="gear"></i><span>Nastavení</span></button></div>
+    <div class="mgrid"><button id="bTree2"><i data-ic="vines"></i><span>Dovednosti</span></button><button id="bGear"><i data-ic="jacket"></i><span>Výbava</span><b class="badge" id="gearBadge"></b></button><button id="bHero"><i data-ic="person"></i><span>Postava</span><b class="badge" id="heroBadge"></b></button><button id="bWk"><i data-ic="trophy"></i><span>Výzvy</span><b class="badge" id="wkBadge"></b></button></div>
     <p class="mnote" id="mNote"></p>
   </div>
 </div>
@@ -139,10 +137,11 @@ canvas{display:block}
 @media (orientation:landscape) and (max-height:620px){.mfoot{grid-template-columns:minmax(0,1fr) 200px;align-items:end}.mfoot h3{grid-column:1/-1}.mlist{margin-top:8px}.mcard{min-height:96px}}
 </style>
 <div id="maps" class="scr col">
-  <div class="bar"><button class="btn ghost sq" id="mapsBack" aria-label="Zpět"></button><h2>Vyber mapu</h2><button class="btn ghost bntb" id="bBounty">Zakázky<i class="badge" id="bountyBadge"></i></button></div>
-  <div class="wallet mwal" id="mapsWallet"></div>
+  <div class="bar"><button class="btn ghost sq" id="mapsBack" aria-label="Zpět"></button><h2>Hrát</h2><div class="wallet" id="mapsWallet"></div><button class="btn ghost bntb" id="bBounty" hidden>Zakázky<i class="badge" id="bountyBadge"></i></button></div>
+  <div class="pmode" data-pm="maps"></div>
   <div class="mlist" id="mapList"></div>
-  <div class="mfoot">
+  <div class="mfoot" id="mapFoot">
+    <button class="mmore" id="mMore"></button>
     <div class="mopts"><div class="seg2" id="modeSeg"></div><button class="hyp" id="hyperBtn"></button><button class="pbt" id="pactBtn"></button></div>
     <div class="dpick" id="dPick"></div>
     <p class="dinfo" id="dInfo"></p>
@@ -308,7 +307,7 @@ canvas{display:block}
 .chestgl{width:96px;height:96px;margin:0 auto;border-radius:50%;display:grid;place-items:center;color:var(--brass2);background:radial-gradient(circle,#ffd36a55,#0000 70%)}
 .chestgl .ico{width:64px;height:64px}
 </style>
-<div class="modal" id="mLvl"><div class="mpan"><h2 id="lvlT">Nová úroveň!</h2><p id="lvlS">Vyber vylepšení</p><div class="cards" id="lvlCards"></div><div class="lvact"><button class="btn ghost" id="bReroll"></button><button class="btn ghost" id="bSkip"></button><button class="btn ghost" id="bBan"></button></div></div></div>
+<div class="modal" id="mLvl"><div class="mpan"><h2 id="lvlT">Nová úroveň!</h2><p id="lvlS">Vyber vylepšení</p><p class="lve" id="lvlE"></p><div class="cards" id="lvlCards"></div><div class="lvact"><button class="btn ghost" id="bReroll"></button><button class="btn ghost" id="bSkip"></button><button class="btn ghost" id="bBan"></button></div></div></div>
 <div class="modal" id="mChest"><div class="mpan"><div class="chestgl" id="chestIco"></div><h2>Truhla!</h2><div class="cards" id="chestCards"></div><button class="btn pri" id="bChestOk">Pokračovat</button></div></div>
 <div class="modal" id="mPause"><div class="mpan"><h2>Pauza</h2><div id="pauseInv" class="cards"></div><div class="statgrid" id="pauseStats"></div><div class="mbt"><button class="btn pri" id="bResume">Pokračovat</button><button class="btn ghost" id="bAutoLv" hidden></button><button class="btn ghost" id="bQuit">Ukončit výpravu</button></div></div></div>
 <div class="modal" id="mRes"><div class="mpan"><h2 id="resT">Konec výpravy</h2><p id="resS"></p><div class="res-big" id="resBig"></div><div class="wallet" id="resGain"></div><div id="resAcc"></div><div id="resRk"></div><div id="resGr"></div><div id="resAch"></div><div id="resLoot"></div><div class="dmgrows" id="resDmg"></div><div class="mbt"><div class="row2"><button class="btn pri" id="bResTree">Dovednosti</button><button class="btn pri" id="bResGear">Výbava</button></div><div class="row2"><button class="btn" id="bResAgain">Znovu</button><button class="btn ghost" id="bResMenu">Menu</button></div></div></div></div>
@@ -354,7 +353,8 @@ canvas{display:block}
   <div class="tabs" id="mastTabs"><button data-t="star">Hvězdy</button><button data-t="el">Typy</button><button data-t="wp">Zbraně</button><button data-t="asp">Aspekty</button></div>
   <div id="mastBody"></div>
 </div>
-<div class="modal" id="mWk" style="z-index:24"><div class="mpan"><h2>Výzvy</h2><p id="wkNote" class="bnote"></p><div id="wkList" class="blist"></div><div class="row2"><button class="btn" id="wkDay">Denní zakázky</button><button class="btn pri" id="wkClose">Zavřít</button></div></div></div>
+<div class="modal" id="mWk" style="z-index:24"><div class="mpan"><h2>Výzvy</h2><p id="wkNote" class="bnote"></p><div id="wkList" class="blist"></div><div class="row2"><button class="btn" id="wkDay">Denní zakázky</button><button class="btn" id="bAch">Úspěchy<b class="badge" id="achBadge"></b></button><button class="btn pri" id="wkClose">Zavřít</button></div></div></div>
+<div class="modal" id="mHero" style="z-index:22"><div class="mpan"><h2>Postava</h2><div class="hrow"><button id="hLook"><i data-ic="jacket"></i><span><b>Vzhled a odměny</b><small>Skiny, mazlíčci, aury a tituly</small></span></button><button id="bMast"><i data-ic="star"></i><span><b>Mistrovství</b><small>Hvězdy, zbraně, typy poškození a aspekty</small></span><b class="badge" id="mastBadge"></b></button><button id="bChars"><i data-ic="person"></i><span><b>Classa</b><small>Specializace a zbraně tvojí classy</small></span><b class="badge" id="charBadge"></b></button><button id="bCodex"><i data-ic="book"></i><span><b>Kodex</b><small>Zbraně, předměty, bossové a statistiky</small></span></button></div><button class="btn pri" id="heroX">Zavřít</button></div></div>
 <div class="modal" id="mWords" style="z-index:24"><div class="mpan"><h2>Runová slova</h2><p class="bnote">Vlož do jednoho předmětu tři runy ze slova, na pořadí nezáleží.</p><div id="wordList"></div><button class="btn pri" id="wordClose">Hotovo</button></div></div>
 <div class="modal" id="mTree" style="z-index:23"><div class="mpan mtp"><div class="mth"><h2 id="mtT"></h2><div class="wallet" id="mtW"></div><button class="btn ghost" id="tReset"></button></div><div class="tfilt st" id="mtF"></div><div id="mtL"></div><button class="btn pri" id="mtX">Hotovo</button></div></div>
 <div class="modal" id="mPact" style="z-index:24"><div class="mpan"><h2>Pakty</h2><p id="pactNote" class="bnote"></p><div id="pactList"></div><button class="btn pri" id="pactClose">Hotovo</button></div></div>
@@ -380,7 +380,8 @@ canvas{display:block}
 .eqrow{grid-template-columns:repeat(5,minmax(0,1fr))!important}.eqs{aspect-ratio:1/.86!important}#gTabs,#mastTabs{display:grid}#gTabs{grid-template-columns:repeat(5,auto)}#gTabs button,#mastTabs button{padding:0 3px;font-size:14.5px}
 </style>
 <div id="rank" class="scr col">
-  <div class="bar"><button class="btn ghost sq" id="rankBack" aria-label="Zpět"></button><h2>Souboj</h2><button class="rknm" id="rankName" aria-label="Jméno v žebříčku"></button></div>
+  <div class="bar"><button class="btn ghost sq" id="rankBack" aria-label="Zpět"></button><h2>Hrát</h2><button class="rknm" id="rankName" aria-label="Jméno v žebříčku"></button></div>
+  <div class="pmode" data-pm="rank"></div>
   <div class="rksg" id="rankSeg"></div>
   <div id="rankTop"></div>
   <div class="rkwho" id="rankWho"></div>
@@ -413,7 +414,8 @@ button.rkh{width:100%;text-align:left}.rkh>span:nth-child(2){flex:1;min-width:0}
 #mRes .mbt{position:sticky;bottom:-18px;margin:0 -18px -18px;padding:10px 18px 14px;background:linear-gradient(#11173400,#111734f8 18%);z-index:3}
 </style>
 <div id="dung" class="scr col">
-  <div class="bar"><button class="btn ghost sq" id="dungBack" aria-label="Zpět"></button><h2>Dungeony</h2><div class="wallet" id="dungWallet"></div></div>
+  <div class="bar"><button class="btn ghost sq" id="dungBack" aria-label="Zpět"></button><h2>Hrát</h2><div class="wallet" id="dungWallet"></div></div>
+  <div class="pmode" data-pm="dung"></div>
   <div class="dglist" id="dungList"></div>
   <div class="dginfo" id="dungInfo"></div>
   <button class="btn pri" id="dungGo">Vstoupit</button>
@@ -505,7 +507,8 @@ button.rkh{width:100%;text-align:left}.rkh>span:nth-child(2){flex:1;min-width:0}
   <div class="bar"><button class="btn ghost sq" id="gearBack" aria-label="Zpět"></button><h2>Výbava</h2><div class="wallet" id="gearWallet"></div></div>
   <div class="eqrow" id="eqRow"></div>
   <div class="eqsum2" id="eqSum"></div>
-  <div class="tabs" id="gTabs"><button data-t="inv" class="on">Inventář</button><button data-t="fuse">Slučování</button><button data-t="rune">Runy</button><button data-t="craft">Kovárna</button><button data-t="mats">Materiály</button></div>
+  <div class="tabs" id="gTabs"><button data-t="inv" class="on">Inventář</button><button data-t="craft">Kovárna</button><button data-t="rune">Runy</button></div>
+  <div class="pmode" id="gSub"></div>
   <div class="gbody" id="gBody"></div>
 </div>
 <div class="modal" id="mItem" style="z-index:25;align-items:flex-end"><div class="mpan" id="itemPan"></div></div>
@@ -596,6 +599,7 @@ button.rkh{width:100%;text-align:left}.rkh>span:nth-child(2){flex:1;min-width:0}
 <div id="acc" class="scr col">
   <div class="bar"><button class="btn ghost sq" id="accBack" aria-label="Zpět"></button><h2>Úroveň postavy</h2></div>
   <div class="accpanel"><div class="acchead" id="accHead"></div>
+  <div class="pmode" id="accGrp"></div>
   <div class="tabs" id="accTabs"><button data-t="ch" class="on">Postava</button><button data-t="ar">Brnění</button><button data-t="ab">Schopnost</button><button data-t="wh">Zbraň</button><button data-t="ws">Efekty zbraní</button><button data-t="pt">Mazlíčci</button><button data-t="st">Stopy</button><button data-t="au">Aury</button><button data-t="kl">Zabití</button><button data-t="ti">Titul</button><button data-t="rew">Odměny</button></div>
   <div id="accInfo"></div><div class="accbody" id="accBody"></div></div>
 </div>
@@ -1029,6 +1033,16 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 #coach.menu{bottom:auto;top:calc(48% - 30px)}.mgrid button.hint{animation:hintP .7s ease-in-out infinite alternate!important;border-color:#fff!important}@keyframes hintP{from{transform:scale(1);filter:none}to{transform:scale(1.09);filter:brightness(1.35)}}
 .cht button{font-size:clamp(11.5px,3.5vw,16px)!important;padding:0 2px!important}
 #cTabs button{font-size:clamp(10.5px,3.05vw,15px)!important;padding:0 1px!important}#bAch span{font-size:clamp(9px,2.6vw,13px)!important}
+.fev{display:grid;justify-items:center;gap:3px;align-self:stretch;margin:0 -3px;padding:5px 4px 6px;border-radius:10px;background:#0a0f30b8;border:2px dashed #ffffff55;font:700 12px/1.12 'Baloo 2',sans-serif}.fev b{font-weight:800;color:#c9d2ff}.fev em{font-style:normal;color:#fff}.fev.ok{border:2px solid #ffd84a;background:#2a0f5ce0;box-shadow:0 0 12px #ffd84a99}.fev.ok b{color:#ffd84a}.fev u{text-decoration:none;color:#8dff6a;font-weight:800}.fev.cmb{border:2px solid #7fe0ff}.fev.cmb b{color:#7fe0ff}.fevi{display:flex;gap:3px}.fevi .ab,.flag .fev .fevi>*{width:34px;height:34px}
+.lve{margin:-4px 0 0!important;font-size:13px!important;color:#ffe08a!important;text-align:center}.lve:empty{display:none}
+.pmode{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;border-radius:12px;overflow:hidden;border:2px solid #3a4ea8;background:#0d1640;flex:none;margin:8px 0 2px}.pmode:empty{display:none}.pmode button{position:relative;min-height:44px;font:400 clamp(12.5px,3.9vw,16px)/1 'Titan One','Baloo 2',sans-serif;color:#aab8f0;padding:0 4px}.pmode button.on{background:linear-gradient(#ffd84a,#f5a21e);color:#2a1800}
+.mmore{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;padding:5px 12px;border-radius:12px;background:#16215a;border:2px solid #3a4ea8;text-align:left}.mmore b{display:block;font-size:15px;color:#fff;line-height:1.15}.mmore small{display:flex;gap:9px;font-size:13px;color:#aab8f0}.mmore small i{font-style:normal}.mmore em{font:400 14px 'Titan One','Baloo 2',sans-serif;color:#ffd84a}
+#mapFoot:not(.mo) .mopts,#mapFoot:not(.mo) h3,#mapFoot:not(.mo) .wpick,#mapFoot:not(.mo) .dx{display:none}#bBounty[hidden],#accTabs button[hidden]{display:none!important}
+.mtop{display:flex;align-items:center;justify-content:space-between}#bSet{width:46px;min-height:46px!important;padding:0!important;margin:0!important;display:grid;place-items:center}#bSet i,#bSet .ico{width:24px;height:24px;display:block}
+.hrow{display:grid;gap:9px}.hrow button{position:relative;display:grid;grid-template-columns:38px 1fr;gap:11px;align-items:center;min-height:64px;padding:8px 13px;border-radius:13px;background:#16215a;border:2px solid #3a4ea8;text-align:left}.hrow button:active{transform:scale(.97)}.hrow i,.hrow i .ico{width:32px;height:32px;display:block;color:#ffc25a}.hrow span b{display:block;font:400 18px/1.1 'Titan One','Baloo 2',sans-serif;color:#fff}.hrow small{font-size:13px;color:#aab8f0;line-height:1.2;display:block}
+#mWk .row2{margin-bottom:8px}#bAch{position:relative}#bAch .badge{right:-4px;top:-6px}#accTabs{grid-template-columns:repeat(3,1fr)!important}#accTabs button{font-size:13px!important}#gTabs{grid-template-columns:repeat(3,1fr)!important}
+#mWk .row2 .btn{font-size:14px!important;padding:0 5px;white-space:normal;line-height:1.1}.mone .mcard h3{font-size:25px}.mone .mcard p{font-size:15.5px}#mAch .mpan>.btn{width:100%}
+#mWk .row2{grid-template-columns:1fr 1fr 1fr!important;gap:7px;margin-bottom:0}#mWk .row2 .btn{font-size:clamp(10.5px,3vw,14px)!important;min-height:50px}@media (max-height:700px){#mWk .mpan{padding:12px!important}}
 </style>
 
 <script>
@@ -5556,6 +5570,8 @@ const ICOA = 'data:image/webp;base64,UklGRtz2AwBXRUJQVlA4IND2AwCQcQ+dASrABvADPjE
 // i: [ikona z IC, text anglicky, text česky] — angličtina je hlavní jazyk hry, čeština je překlad
 const NEWS = [
   { v: 32, ver: '1.4.3', d: '2026-12-28', i: [
+    ['star', 'Upgrade cards show evolutions again: which item a weapon needs, whether you already own it, and when a chest is all that is left.', 'Karty vylepšení zase ukazují evoluce: jaký předmět zbraň potřebuje, jestli ho už máš a kdy už stačí jen truhla.'],
+    ['person', 'A simpler menu: runs, dungeons and ranked are together under Play, and everything else is in four buttons.', 'Jednodušší menu: výpravy, dungeony i souboj najdeš společně pod tlačítkem Hrát a zbytek ve čtyřech tlačítkách.'],
     ['eye', 'You can help improve the game with anonymous statistics on smoothness, errors and runs. Nothing is sent unless you allow it, and you can turn it off in Settings.', 'Hru můžeš pomoct zlepšit anonymními statistikami o plynulosti, chybách a výpravách. Bez tvého souhlasu se nic neposílá a vypneš je v Nastavení.']] },
   { v: 31, ver: '1.4.2', d: '2026-12-28', i: [
     ['person', 'New players pick a class and jump straight into their first run, with short tips along the way.', 'Nový hráč si vybere classu a skočí rovnou do první výpravy, kde mu poradí krátké tipy.'],
@@ -14647,13 +14663,12 @@ function refreshMenu() {
   $('bProf').innerHTML = icon(dbUid ? 'cloud' : 'person') + `<span class="notr">${esc(curProf().name)}</span>`;
   accChip();
   { const rs = getRunSnap(), b = $('bCont'); b.style.display = rs ? '' : 'none'; if (rs) b.innerHTML = `<span>Pokračovat ve výpravě</span><small>${esc(runSnapTxt(rs))}</small>`; $('bPlay').classList.toggle('pri', !rs); }
-  { const n = bountyOpen(), pb = $('playBadge'); pb.textContent = n; pb.classList.toggle('on', n > 0); }
   const nw = SAVE.inv.filter(i => i.nw).length, bd = $('gearBadge'); bd.textContent = nw; bd.classList.toggle('on', nw > 0);
   const done = MAPS.filter(m => SAVE.done[m.id]).length;
   const ch = curChar(); $('mChar').innerHTML = `<span style="color:${ch.col}">${esc(ch.n)}</span> <span style="color:var(--muted)">· ${esc(ch.t)}</span>`;
   const na = ACHS.filter(a => !SAVE.ach[a.id] && (() => { try { return a.val() >= a.goal; } catch (e) { return false; } })()).length, ab = $('achBadge'); ab.textContent = na; ab.classList.toggle('on', na > 0);
-  { const n = starFree(), b = $('mastBadge'); b.textContent = n > 99 ? '99' : n; b.classList.toggle('on', n > 0); const m = wkClaims(), c = $('wkBadge'); c.textContent = m || bountyOpen(); c.classList.toggle('on', m + bountyOpen() > 0); }
-  { const n = rkClaims().length, b = $('rankBadge'); b.textContent = n ? '!' : ''; b.classList.toggle('on', n > 0); }
+  { const n = starFree(), b = $('mastBadge'); b.textContent = n > 99 ? '99' : n; b.classList.toggle('on', n > 0); const hb = $('heroBadge'); hb.textContent = b.textContent; hb.classList.toggle('on', n > 0); const m = wkClaims() + na, c = $('wkBadge'); c.textContent = m; c.classList.toggle('on', m > 0); }
+  { const n = rkClaims().length, b = $('playBadge'); b.textContent = n ? '!' : ''; b.classList.toggle('on', n > 0); }
   const cb = $('charBadge'); cb.textContent = ''; cb.classList.toggle('on', false);
   $('mNote').textContent = SAVE.runs ? `Výprav: ${SAVE.runs} · Dokončené mapy: ${done}/${MAPS.length} · Zabito: ${fmtNum(SAVE.kills)}` : 'Ovládání: táhni prstem kdekoli po obrazovce. Útoky jsou automatické.';
 }
@@ -14706,6 +14721,7 @@ const modeUnlocked = id => mapDD(id) >= 0;
 let mapV = 0, mapS = -1;
 function mapGo(i) { if (i < 0 || i >= MAPS.length) return; mapV = i; if (mapUnlocked(i)) { SAVE.map = mapS = i; } sfx('click'); renderMaps(); }
 function renderMaps() {
+  pactBtn();
   $('mapsWallet').innerHTML = walletHtml();
   if (!mapUnlocked(SAVE.map)) SAVE.map = 0;
   const cm = MAPS[SAVE.map];
@@ -14742,7 +14758,8 @@ function renderMaps() {
   { const q = EL_MAP[cm.id]; if (q) parts.unshift(`<span class="elrow"><span>Slabina</span>${elChip(q[0])}${elChip(q[1])}<span>Odolnost</span>${elChip(q[2])}</span>`); }
   parts.push(`<span class="resgain" style="color:${cm.res.col}">${icon(cm.res.ic)}${esc(cm.res.n)}: ${fmtNum(resOf(SAVE.map))}</span>`);
   const elr = parts[0].startsWith('<span class="elrow') ? parts.shift() : '';
-  $('dInfo').innerHTML = elr + parts.join(' · ');
+  $('dInfo').innerHTML = elr + `<span class="dx">${parts.join(' · ')}</span>`;
+  { $('mMore').innerHTML = `<span><b>${esc(WEAP[SAVE.startW].n)}</b><small>${[SAVE.mode === 'endless' ? 'Nekonečný' : 'Příběh', SAVE.hyper ? 'Hyper' : '', $('pactBtn').classList.contains('on') ? 'Pakty' : ''].filter(Boolean).map(q => `<i>${q}</i>`).join('')}</small></span><em>${$('mapFoot').classList.contains('mo') ? 'Méně' : 'Upravit'}</em>`; }
   refreshBountyBadge(); pactBtn();
 }
 $('modeSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m === 'endless' && !modeUnlocked(MAPS[SAVE.map].id)) { sfx('no'); toast('Nekonečný režim odemkneš dokončením této mapy'); return; } SAVE.mode = b.dataset.m; sfx('click'); renderMaps(); });
@@ -14792,6 +14809,20 @@ function lvlOptions() {
   if (!out.length) { out.push({ t: 'gold' }, { t: 'heal' }, { t: 'gold', auto: 1 }, { t: 'heal', auto: 1 }); out.fb = true; }
   return out;
 }
+// evoluce a kombo přímo na kartě: s čím se zbraň vyvine a jestli to už máš
+const evoLv = () => RUN.S.fastEvo ? 7 : 8;
+function evoFoot(o) {
+  const box = (ok, h) => `<span class="fev${ok ? ' ok' : ''}">${h}</span>`;
+  if (o.t === 'p') {
+    const L = RUN.W.filter(w => !w.evo && WEAP[w.id].evo && WEAP[w.id].evo[0] === o.id); if (!L.length) return '';
+    const now = L.some(w => w.lvl >= evoLv());
+    return box(1, `<b>Evoluce zbraně</b><span class="fevi">${L.slice(0, 3).map(w => badge(WEAP[w.id].ic, WEAP[w.id].col, 'w')).join('')}</span><em>${esc(WEAP[L[0].id].n)}</em>${now ? '<u>Teď stačí truhla</u>' : ''}`);
+  }
+  if (o.t !== 'w' || !WEAP[o.id].evo) return '';
+  const P = PASS[WEAP[o.id].evo[0]], has = RUN.PS[WEAP[o.id].evo[0]] > 0, w = RUN.W.find(x => x.id === o.id); if (!P || w && w.evo) return '';
+  const cb = (CBC[RUN.ch.id] || []).filter(c => (c.a === o.id || c.b === o.id) && RUN.W.some(x => x.id === (c.a === o.id ? c.b : c.a)));
+  return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? '<u>Teď stačí truhla</u>' : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
+}
 function optCard(o, i) {
   let ic, col, name, tag, desc, cls = '', boost = '';
   if (o.t === 'w') {
@@ -14815,13 +14846,13 @@ function optCard(o, i) {
   if (RUN.banMode && o.t !== 'gold' && o.t !== 'heal') cls += ' banm';
   if (CUR === 'hud' && RUN && RUN.lvOpts && RUN.lvOpts[i] === o) {
     const E = o.t === 'w' ? elOf(o.id).c : o.t === 'p' ? '#ff9a2a' : col, w = RUN.W.find(x => x.id === o.id), lv = o.t === 'w' ? w ? w.lvl + 1 : 1 : o.t === 'p' ? (RUN.PS[o.id] || 0) + 1 : 0, mx = o.t === 'p' ? PASS[o.id].max : 8, n = lv ? Math.max(1, Math.round(lv / mx * 5)) : 0, ev = cls.includes('evo');
-    return `<span class="flagw" style="--g:${ev ? '#c86bff' : E}"><button class="card2 flag ${cls}" data-i="${i}" style="--a:${ev ? '#b04af0' : `color-mix(in srgb,${E} 78%,#5a1a00)`};--b:${ev ? '#3a0f8a' : `color-mix(in srgb,${E} 38%,#1a1040)`}"><h3>${esc(name)}</h3><span class="fic">${badge(ic, col, o.t === 'p' ? 'p' : ev ? 'e' : 'w')}</span>${o.t === 'w' ? elTag(o.id) : ''}<p>${esc(desc.split(' · ')[0])}</p>${lv === 1 ? '<span class="new">Nové!</span>' : ''}${n ? `<span class="st">${[1, 2, 3, 4, 5].map(k => k <= n ? '<b>★</b>' : '<i style="font-style:normal">★</i>').join('')}</span>` : ''}</button></span>`;
+    return `<span class="flagw" style="--g:${ev ? '#c86bff' : E}"><button class="card2 flag ${cls}" data-i="${i}" style="--a:${ev ? '#b04af0' : `color-mix(in srgb,${E} 78%,#5a1a00)`};--b:${ev ? '#3a0f8a' : `color-mix(in srgb,${E} 38%,#1a1040)`}"><h3>${esc(name)}</h3><span class="fic">${badge(ic, col, o.t === 'p' ? 'p' : ev ? 'e' : 'w')}</span>${o.t === 'w' ? elTag(o.id) : ''}<p>${esc(desc.split(' · ')[0])}</p>${lv === 1 ? '<span class="new">Nové!</span>' : ''}${evoFoot(o)}${n ? `<span class="st">${[1, 2, 3, 4, 5].map(k => k <= n ? '<b>★</b>' : '<i style="font-style:normal">★</i>').join('')}</span>` : ''}</button></span>`;
   }
   return `<button class="card ${cls}" data-i="${i}"><span class="ci abw">${badge(ic, col, o.t === 'p' ? 'p' : cls.includes('evo') ? 'e' : 'w')}</span><span><h3>${esc(name)} ${tag}</h3><p>${esc(desc)}</p>${boost}</span></button>`;
 }
 function renderLvl() {
   $('lvlT').textContent = RUN.banMode ? 'Vyřadit' : 'Úroveň ' + (RUN.level - RUN.pendLv) + '!';
-  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení';
+  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení'; $('lvlE').textContent = RUN.banMode ? '' : `Evoluce: zbraň na úrovni ${evoLv()} + správný předmět + truhla`;
   $('lvlCards').innerHTML = RUN.lvOpts.map(optCard).join(''); $('lvlCards').classList.toggle('n4', RUN.lvOpts.length > 3);
   $('bReroll').innerHTML = icon('reroll') + `Přehodit ${RUN.rerolls}`; $('bReroll').disabled = RUN.rerolls <= 0;
   $('bSkip').innerHTML = icon('skip') + `Přeskočit ${RUN.skips}`; $('bSkip').disabled = RUN.skips <= 0;
@@ -15241,6 +15272,8 @@ function wsWeapons() { const st = SAVE.startW || curChar().w || 'lantern'; retur
 function wsChips(a) {
   return `<div class="wsrow">${wsWeapons().map(id => { const W = WEAP[id], sk = SKIN.ws[a.wsk[id] || '']; return `<button class="wsw ${id === accWp ? 'on' : ''}" data-wp="${id}"><span class="abw">${badge(W.ic, sk && sk.id ? sk.sw[1] : W.col, 'w')}</span><b>${esc(W.n)}</b></button>`; }).join('')}</div>`;
 }
+// vzhled ve čtyřech skupinách místo jedenácti záložek najednou
+const ACCG = [['Postava', ['ch', 'ar', 'pt']], ['Zbraň', ['wh', 'ws', 'ab']], ['Efekty', ['st', 'au', 'kl']], ['Odměny', ['rew', 'ti']]], accGrpOf = t => Math.max(0, ACCG.findIndex(g => g[1].includes(t)));
 function accOpen(tab) {
   const a = accEnsure(); if (tab) accTab = tab; accFocus = null; pvClear();
   showScreen('acc'); applyLook(SAVE.char); renderAcc();
@@ -15251,7 +15284,7 @@ function renderAcc() {
   $('accHead').innerHTML = `${lvBadge(L, 'big')}<div class="ahx"><h3>Úroveň ${L} <span style="color:${T[2]}">· ${esc(T[1])}</span></h3><small class="ati">${a.ti ? esc(TITLE[a.ti].n) : 'Bez titulu'}${lvStars(L) ? ` · <span class="notr">★${lvStars(L)}</span>` : ''}</small>
     <div class="bw"><i style="width:${Math.min(100, a.xp / need * 100).toFixed(1)}%"></i></div><small><span class="notr">${nl(fmtNum(Math.floor(a.xp)) + ' / ' + fmtNum(need))} XP</span> · Celkem <span class="notr">${nl(fmtNum(Math.floor(a.tot)))} XP</span></small>
     <small class="anx">${icon(REW_IC[nr[0] ? nr[0].k : 'star'])} Další odměna na úrovni ${nx}: ${esc(nr.map(rewTxt).join(', '))}</small></div>`;
-  document.querySelectorAll('#accTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === accTab)); { const b = document.querySelector('#accTabs .on'), r = $('accTabs'); if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }
+  { const g = accGrpOf(accTab); $('accGrp').innerHTML = ACCG.map(([n], i) => `<button data-g="${i}" class="${i === g ? 'on' : ''}">${n}</button>`).join(''); document.querySelectorAll('#accTabs button').forEach(b => { b.hidden = !ACCG[g][1].includes(b.dataset.t); b.classList.toggle('on', b.dataset.t === accTab); }); } { const b = document.querySelector('#accTabs .on'), r = $('accTabs'); if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }
   let h = '', inf = '';
   if (accTab === 'rew') h = rewList(a);
   else {
@@ -15284,6 +15317,7 @@ function accEquip(k, id) {
   else if (k === 'ab' && s.id) skinPreview(s); else if (k === 'kl' && s.id) klPreview(s.id);
   renderAcc(); refreshMenu();
 }
+$('accGrp').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.querySelector(`#accTabs [data-t="${ACCG[+b.dataset.g][1][0]}"]`).click(); });
 $('accTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; accTab = b.dataset.t; accFocus = null; sfx('click');
   if (Object.values(SKPV).some(x => x != null)) { pvClear(); applyLook(SAVE.char); syncGearLook(); }
   renderAcc(); if (accTab === 'rew') pgFind('accBody', '#rwNext'); });
@@ -16439,7 +16473,7 @@ $('rankTop').addEventListener('click', e => { if (e.target.closest('#rankRew')) 
 $('rankGo').onclick = () => { audioInit(); persist(); const sw = startWeapons(); if (!sw.includes(SAVE.startW)) SAVE.startW = sw[0]; startFresh(() => fadeInto(() => { newRun(0, SAVE.startW, { rk: rkKey(), endless: true, hyper: rkF === 'h' }); menuMapI = -1; })); };
 for (const t of RK_TIERS) if (t.i) PATS.push([new RegExp('^' + t.n + ' od$'), () => EN[t.n] + ' from']);
 $('rankBack').innerHTML = icon('back'); $('rankBack').onclick = () => { sfx('click'); enterMenu(); };
-$('bRank').onclick = () => { sfx('click'); rankOpen(); };
+
 $('rankName').onclick = () => { sfx('click'); $('rknI').value = rkNick(); $('mRkn').classList.add('on'); };
 $('rknNo').onclick = () => { sfx('click'); $('mRkn').classList.remove('on'); };
 $('rknOk').onclick = () => { const v = $('rknI').value.replace(/[<>&"'`]/g, '').trim().slice(0, 16); if (v.length < 2) { sfx('no'); return; } SAVE.rkN = v; persist(); sfx('buy'); $('mRkn').classList.remove('on'); renderRank(); rkPush().then(ok => ok && CUR === 'rank' && rkLoad()); };
@@ -16523,7 +16557,7 @@ function renderDung() {
 $('dungList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; dgSel = +b.dataset.i; sfx('click'); renderDung(); });
 $('dungGo').onclick = () => { const d = DUNG[dgSel]; if (!dgUnl(d)) return; audioInit(); persist(); const sw = startWeapons(); if (!sw.includes(SAVE.startW)) SAVE.startW = curChar().w; startFresh(() => fadeInto(() => { newRun(d.m, SAVE.startW, { dg: { i: d.i, tier: dgT[d.id] } }); menuMapI = -1; })); };
 $('dungBack').innerHTML = icon('back'); $('dungBack').onclick = () => { sfx('click'); enterMenu(); };
-$('bDung').onclick = () => { sfx('click'); dungOpen(); };
+
 
 // ---------- j_za_mast.js ----------
 // ----- obrazovka Mistrovství: hvězdy, typy poškození, zbraně, aspekty -----
@@ -16766,6 +16800,38 @@ Schopnost je nabitá, klepni na ni|Your ability is ready, tap it
 Každou minutu přijde silnější vlna|A stronger wave comes every minute
 Utrať zlato za první dovednost|Spend your gold on your first skill`.split('\n')) { const [c, e] = q.split('|'); EN[c] = e; }
 
+// ===== Zjednodušené menu: Hrát má tři režimy, ostatní je pod Postavou a Výzvami =====
+function pmodes() { const n = rkClaims().length; document.querySelectorAll('[data-pm]').forEach(e => { e.innerHTML = [['maps', 'Výprava'], ['dung', 'Dungeony'], ['rank', 'Souboj']].map(([k, l]) => `<button data-pg="${k}" class="${e.dataset.pm === k ? 'on' : ''}">${l}${k === 'rank' && n ? '<b class="badge on" style="top:2px;right:3px">!</b>' : ''}</button>`).join(''); }); }
+document.querySelectorAll('[data-pm]').forEach(e => e.addEventListener('click', q => { const b = q.target.closest('[data-pg]'); if (!b || b.classList.contains('on')) return; sfx('click'); persist(); if (b.dataset.pg === 'maps') { renderMaps(); showScreen('maps'); } else if (b.dataset.pg === 'dung') dungOpen(); else rankOpen(); }));
+pmodes(); $('bPlay').addEventListener('click', pmodes);
+$('mMore').onclick = () => { $('mapFoot').classList.toggle('mo'); sfx('click'); renderMaps(); };
+$('bHero').onclick = () => { sfx('click'); $('mHero').classList.add('on'); };
+$('heroX').onclick = () => { sfx('click'); $('mHero').classList.remove('on'); };
+$('hLook').onclick = () => { sfx('click'); accOpen(); };
+$('mHero').addEventListener('click', e => { if (e.target.closest('.hrow button')) $('mHero').classList.remove('on'); });
+$('bAch').addEventListener('click', () => $('mWk').classList.remove('on'));
+for (const q of `Evoluce zbraně|Weapon evolution
+Evoluce s předmětem|Evolves with
+Evoluce: předmět máš|Evolution: item owned
+Teď stačí truhla|Now open a chest
+Kombo|Combo
+Evoluce: zbraň na úrovni # + správný předmět + truhla|Evolution: level # weapon + the right item + a chest
+Výprava|Run
+Postava|Hero
+Hrát|Play
+Upravit|Change
+Méně|Less
+Vykovat|Craft
+Sloučit|Fuse
+Materiály|Materials
+Zbraň|Weapon
+Efekty|Effects
+Vzhled a odměny|Looks and rewards
+Skiny, mazlíčci, aury a tituly|Skins, pets, auras and titles
+Hvězdy, zbraně, typy poškození a aspekty|Stars, weapons, damage types and aspects
+Specializace a zbraně tvojí classy|Specializations and weapons of your class
+Zbraně, předměty, bossové a statistiky|Weapons, items, bosses and statistics`.split('\n')) { const [c, e] = q.split('|'); if (EN[c] === undefined) EN[c] = e; }
+
 // ---------- k_main.js ----------
 // ===== Vlastní model, smyčka, start =====
 const HMODEL = { custom: null, mixer: null, walk: null, idle: null };
@@ -16889,7 +16955,7 @@ function start(data) {
     $('bootMsg').innerHTML = 'The game failed to start. Your browser may not support WebGL.<pre>' + esc(e && e.stack || e) + '</pre>';
   }
 }
-window.__sv = { ANA, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, cosPet, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
+window.__sv = { ANA, openLevelUp, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, cosPet, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
   step(n, dt = 1 / 30, auto = true) {
     for (let i = 0; i < n; i++) {
       if (!RUN || RUN.over) break;
@@ -17072,7 +17138,7 @@ function renderGear() {
       : `<button class="eqs" data-slot="${s}"><span class="ii">${icon(G0.ic)}</span><small>${esc(G0.n)}</small></button>`;
   }).join('');
   { const g = gearSet(); $('eqSum').innerHTML = (g ? `<span class="gset${g.v ? ' on' : ''}">${icon(STY[g.k].ic)}<em>${STY[g.k].n}</em> ${Math.min(5, g.n)}/${g.n < 3 ? 3 : 5}${g.v ? ' <i>+' + Math.round(g.v * 100) + ' %</i>' : ''}</span>` : `<span class="gset">${icon('chest')}${Object.keys(SAVE.eq).length} / 10</span>`) + '<button class="btn" id="eqSumB">Souhrn</button>'; $('eqSumB').onclick = () => { sfx('click'); gearSum(); }; }
-  document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === GUI.tab));
+  { const K = ['fuse', 'craft', 'mats'], ck = K.includes(GUI.tab); document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === GUI.tab || ck && b.dataset.t === 'craft')); $('gSub').innerHTML = ck ? [['craft', 'Vykovat'], ['fuse', 'Sloučit'], ['mats', 'Materiály']].map(([k, n]) => `<button data-t="${k}" class="${GUI.tab === k ? 'on' : ''}">${n}</button>`).join('') : ''; }
   const body = $('gBody');
   if (GUI.tab === 'inv') {
     const list = sortItems(SAVE.inv.filter(i => GUI.filter === 'all' || i.s === GUI.filter));
@@ -17159,6 +17225,7 @@ $('eqRow').addEventListener('click', e => {
   if (b.dataset.id) openItem(itemById(+b.dataset.id));
   else { GUI.tab = 'inv'; GUI.filter = b.dataset.slot; renderGear(); }
 });
+$('gSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GUI.tab = b.dataset.t; sfx('click'); renderGear(); });
 $('gTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GUI.tab = b.dataset.t; sfx('click'); renderGear(); });
 $('gBody').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
