@@ -3,13 +3,21 @@
 Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v prohlížeči na telefonu i na počítači, česky i anglicky.
 
 - 20 map, každá na 20 minut, nepřátelé chodí ve vlnách
+- Aréna věčnosti: nekonečný ranked režim s Hyperem, měsíčními sezónami, ligami a společným žebříčkem
+- 12 typů poškození (oheň, mráz, blesk, světlo, stín…), každá mapa má slabiny a odolnost
 - pět obtížností, režim Hyper a nekonečný režim
-- každý účet je jedna postava jako v RPG: 10 postav na výběr a 2 ultra vzácné, které se odemknou vysokými úrovněmi
-- každá postava má vlastní schopnost, pasivku a vlastní strom dovedností
-- 18 zbraní s evolucemi
-- výbava v šesti vzácnostech, vidět přímo na postavě jako brnění
-- nekonečná úroveň účtu se skiny postavy, brnění a schopností
-- víc účtů na jednom zařízení, za jinou postavu se hraje v nové hře
+- každý účet je jedna classa jako v RPG: 11 class na výběr, Lovec démonů se odemkne úrovní 300
+- každá classa má tři specializace, vlastní schopnosti, výzbroj a strom dovedností
+- šest stylů zbraní (aury, projektily, údery zblízka, údery z nebe, pole a pasti, společníci); každá classa i specializace má od každého aspoň šest vlastních zbraní
+- 36 komb a 60 pasivních schopností
+- šest dungeonů po 30 stupních se vzácnými relikviemi
+- buildy: hráč si vybere, co se mu bude ve výpravách nabízet
+- přes 1 800 zbraní s evolucemi
+- výbava v šesti vzácnostech a na deseti místech, vidět přímo na postavě jako brnění
+- runy a 22 runových slov, 44 aspektů legendární výbavy, mistrovství zbraní i typů poškození
+- pakty, které výpravu ztíží za lepší odměny, a týdenní výzvy
+- nekonečná úroveň účtu se skiny postavy, brnění, zbraní a schopností, s mazlíčky, stopami a aurami
+- víc účtů na jednom zařízení, za jinou classu se hraje v nové hře
 
 ## Spuštění
 
@@ -34,7 +42,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **Beta 1.0.12**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (Beta 1.0.1, Beta 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.4.2**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
@@ -59,6 +67,13 @@ service cloud.firestore {
     match /data/users/{uid}/{doc=**} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    match /seasons/{season}/players/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.n is string && request.resource.data.n.size() <= 16
+        && request.resource.data.tn is number && request.resource.data.tn < 14400
+        && request.resource.data.th is number && request.resource.data.th < 14400;
+    }
   }
 }
 ```
@@ -68,6 +83,4 @@ service cloud.firestore {
 
 Hodnoty v `firebaseConfig` nejsou tajné, data chrání pravidla z bodu 5: každý hráč vidí a mění jen svoje vlastní uložení.
 
-## Povrchy (grafika.json)
-
-Soubor `grafika.json` musí ležet vedle `index.html`. Jsou v něm modely zbrojí a naskenované povrchy země, kamene, kůry, látky, kůže a kovu z webu [Poly Haven](https://polyhaven.com) (licence CC0, volné použití). Když chybí, hra funguje dál s původními kreslenými povrchy.
+Část `seasons` v pravidlech je pro společný žebříček. Číst ho může každý, zapisovat jen přihlášený hráč a jen svůj řádek. Pokud jsi Firebase nastavil dřív, vlož pravidla znovu celá a klikni na **Publish**, jinak se žebříček nenačte.
