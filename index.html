@@ -354,7 +354,7 @@ canvas{display:block}
   <div id="mastBody"></div>
 </div>
 <div class="modal" id="mWk" style="z-index:24"><div class="mpan"><h2>Výzvy</h2><p id="wkNote" class="bnote"></p><div id="wkList" class="blist"></div><div class="row2"><button class="btn" id="wkDay">Denní zakázky</button><button class="btn" id="bAch">Úspěchy<b class="badge" id="achBadge"></b></button><button class="btn pri" id="wkClose">Zavřít</button></div></div></div>
-<div class="modal" id="mHero" style="z-index:22"><div class="mpan"><h2>Postava</h2><div class="hrow"><button id="hLook"><i data-ic="jacket"></i><span><b>Vzhled a odměny</b><small>Skiny, mazlíčci, aury a tituly</small></span></button><button id="bMast"><i data-ic="star"></i><span><b>Mistrovství</b><small>Hvězdy, zbraně, typy poškození a aspekty</small></span><b class="badge" id="mastBadge"></b></button><button id="bChars"><i data-ic="person"></i><span><b>Classa</b><small>Specializace a zbraně tvojí classy</small></span><b class="badge" id="charBadge"></b></button><button id="bCodex"><i data-ic="book"></i><span><b>Kodex</b><small>Zbraně, předměty, bossové a statistiky</small></span></button></div><button class="btn pri" id="heroX">Zavřít</button></div></div>
+<div class="modal" id="mHero" style="z-index:22"><div class="mpan"><h2>Postava</h2><div class="hrow"><button id="hLook"><i data-ic="jacket"></i><span><b>Šatník</b><small>Skiny, efekty, tituly a odměny</small></span></button><button id="bMast"><i data-ic="star"></i><span><b>Mistrovství</b><small>Hvězdy, zbraně, typy poškození a aspekty</small></span><b class="badge" id="mastBadge"></b></button><button id="bChars"><i data-ic="person"></i><span><b>Classa</b><small>Specializace a zbraně tvojí classy</small></span><b class="badge" id="charBadge"></b></button><button id="bCodex"><i data-ic="book"></i><span><b>Kodex</b><small>Zbraně, předměty, bossové a statistiky</small></span></button></div><button class="btn pri" id="heroX">Zavřít</button></div></div>
 <div class="modal" id="mWords" style="z-index:24"><div class="mpan"><h2>Runová slova</h2><p class="bnote">Vlož do jednoho předmětu tři runy ze slova, na pořadí nezáleží.</p><div id="wordList"></div><button class="btn pri" id="wordClose">Hotovo</button></div></div>
 <div class="modal" id="mTree" style="z-index:23"><div class="mpan mtp"><div class="mth"><h2 id="mtT"></h2><div class="wallet" id="mtW"></div><button class="btn ghost" id="tReset"></button></div><div class="tfilt st" id="mtF"></div><div id="mtL"></div><button class="btn pri" id="mtX">Hotovo</button></div></div>
 <div class="modal" id="mPact" style="z-index:24"><div class="mpan"><h2>Pakty</h2><p id="pactNote" class="bnote"></p><div id="pactList"></div><button class="btn pri" id="pactClose">Hotovo</button></div></div>
@@ -597,11 +597,12 @@ button.rkh{width:100%;text-align:left}.rkh>span:nth-child(2){flex:1;min-width:0}
   <div class="achbody" id="achBody"></div>
 </div>
 <div id="acc" class="scr col">
-  <div class="bar"><button class="btn ghost sq" id="accBack" aria-label="Zpět"></button><h2>Úroveň postavy</h2></div>
+  <div class="bar"><button class="btn ghost sq" id="accBack" aria-label="Zpět"></button><h2>Šatník</h2></div>
+  <div id="accStage"></div>
   <div class="accpanel"><div class="acchead" id="accHead"></div>
   <div class="pmode" id="accGrp"></div>
-  <div class="tabs" id="accTabs"><button data-t="ch" class="on">Postava</button><button data-t="ar">Brnění</button><button data-t="ab">Schopnost</button><button data-t="wh">Zbraň</button><button data-t="ws">Efekty zbraní</button><button data-t="pt">Mazlíčci</button><button data-t="st">Stopy</button><button data-t="au">Aury</button><button data-t="kl">Zabití</button><button data-t="ti">Titul</button><button data-t="rew">Odměny</button></div>
-  <div id="accInfo"></div><div class="accbody" id="accBody"></div></div>
+  <div class="tabs" id="accTabs"><button data-t="ch" class="on">Skin</button><button data-t="ar">Brnění</button><button data-t="wh">Zbraň</button><button data-t="ws">Efekty zbraní</button><button data-t="ab">Schopnost</button><button data-t="st">Stopy</button><button data-t="au">Aury</button><button data-t="kl">Zabití</button><button data-t="ti">Titul</button><button data-t="rew">Odměny</button></div>
+  <div id="accInfo"></div><div id="accWs"></div><div class="accbody" id="accBody"></div></div>
 </div>
 <style>
 .lvchip{position:absolute;right:calc(10px + var(--sr));top:calc(10px + var(--st));display:inline-flex;align-items:center;gap:8px;max-width:46vw;min-height:44px;padding:3px 12px 3px 4px;border-radius:999px;background:#19214be6;border:2px solid #4353a4;z-index:2;pointer-events:auto;text-align:left}
@@ -957,7 +958,7 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 .modal{background:#060a22d8!important}
 .scr.col,#maps,#gear,#chars,#acc,#ach,#codex,#sets,#prof,#rank,#dung{background:radial-gradient(circle at 50% 0,#2b3f9e,#0b1130 62%)!important}
 .bar h2{color:#fff!important;text-shadow:0 3px 0 #0b1130,2px 0 0 #0b1130,-2px 0 0 #0b1130}
-.rks,.chd,.card p,.citem p{color:#dbe4ff!important}.citem,.chp,.rkr,.wmr,.mrow,.srow,.achrow,.pcard,.dginfo,.dgc,.chinfo,.rkh,.itile,.eqs{background-color:#16215aee!important;border-color:#3a4ea8!important;border-radius:11px!important}
+.rks,.chd,.card p,.citem p{color:#dbe4ff!important}.citem,.chp,.rkr,.wmr,.mrow,.srow,.achrow,.pcard,.dginfo,.dgc,.chinfo,.rkh{background-color:#16215aee!important;border-color:#3a4ea8!important;border-radius:11px!important}
 .seg2,.rksg,.hyp,.dpick button,.stys button{border-color:#3a4ea8!important;border-radius:11px!important;background-color:#111a48!important}.seg2 button,.rksg button{background:#111a48}.seg2 button.on,.rksg button.on{background:linear-gradient(#ffcf3e,#f08a12)!important}
 /* boj */
 #hud .xpbar{height:22px;border:3px solid #0b1130;border-radius:7px;background:#101a5e;box-shadow:inset 0 2px 0 #0008}#hud .xpbar i{background:linear-gradient(#a6ff6a,#46c41e 55%,#33a010)}#hud .xpbar b{font:400 14px/16px 'Titan One';top:0;text-shadow:0 2px 0 #0b1130,1px 0 0 #0b1130,-1px 0 0 #0b1130}
@@ -988,7 +989,7 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 .tli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#16215a;border:2px solid #3a4ea8;border-left:6px solid var(--c);border-radius:11px;padding:6px 8px}.tlg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:9px;align-items:center;text-align:left}.tlg .abw{width:40px;height:40px}.tlg b{display:block;font-size:15px;line-height:1.15;color:#fff}.tlg small{display:block;font-size:13px;line-height:1.2;color:#cfd8ff}.tlg em{font-style:normal;font-size:12px;color:#9fb0ee}.tli .btn{min-height:44px;font-size:14px!important;padding:0 10px;display:flex;gap:4px;flex-wrap:wrap;max-width:112px}.tli .btn .ico{width:15px;height:15px}
 .tsr{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:baseline;background:#16215a;border-radius:8px;padding:5px 10px;font-size:14px}.tsr b{color:#7dff5a;font-size:16px}.tsr span:only-child{grid-column:1/-1}#mtL .gh{margin:8px 0 0}
 @media (orientation:landscape) and (max-height:620px){#tree{--tt:calc(56px + var(--st))}.tfoot{right:auto;width:330px}#tree .tbm{grid-template-columns:repeat(4,1fr)}#tree .tside{bottom:calc(10px + var(--sb))}}
-.card,.gfil button,.igrid button,.craftbox{background-color:#16215a!important;background-image:none!important;border-color:#3a4ea8!important;border-radius:11px!important}.gfil button.on{background-color:#ffc52e!important}
+.card,.gfil button,.craftbox{background-color:#16215a!important;background-image:none!important;border-color:#3a4ea8!important;border-radius:11px!important}.gfil button.on{background-color:#ffc52e!important}
 #menu #bPlay{min-height:60px!important;font:400 27px 'Titan One','Baloo 2'!important;background:linear-gradient(#58c43a,#2a8a1c)!important;border-color:#0c3204!important;box-shadow:inset 0 2px 0 #b8ff9a,inset 0 -4px 0 #17600e,0 4px 0 #072002!important;text-shadow:0 2px 0 #0c3204,1.5px 0 0 #0c3204,-1.5px 0 0 #0c3204!important}.mnote,#menu .nyev{display:none!important}
 #menu .row2 .btn{font-size:15.5px!important;padding:0 6px!important}.flag h3{font-size:14.5px!important;overflow-wrap:anywhere;hyphens:auto}.lvact .btn{font-size:12.5px!important}
 .mopts{grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px!important}.seg2 button{padding:0 4px!important;font-size:13px!important;gap:3px!important}.hyp,.pbt{padding:0 8px!important;font-size:13px!important}
@@ -1043,6 +1044,46 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 #mWk .row2{margin-bottom:8px}#bAch{position:relative}#bAch .badge{right:-4px;top:-6px}#accTabs{grid-template-columns:repeat(3,1fr)!important}#accTabs button{font-size:13px!important}#gTabs{grid-template-columns:repeat(3,1fr)!important}
 #mWk .row2 .btn{font-size:14px!important;padding:0 5px;white-space:normal;line-height:1.1}.mone .mcard h3{font-size:25px}.mone .mcard p{font-size:15.5px}#mAch .mpan>.btn{width:100%}
 #mWk .row2{grid-template-columns:1fr 1fr 1fr!important;gap:7px;margin-bottom:0}#mWk .row2 .btn{font-size:clamp(10.5px,3vw,14px)!important;min-height:50px}@media (max-height:700px){#mWk .mpan{padding:12px!important}}
+
+/* vzácnosti: barva, rámeček a počet kosočtverců */
+.ihead{grid-template-columns:78px 1fr!important}.ihead .ii{border:3px solid var(--rc)!important;border-radius:11px!important;background-color:color-mix(in srgb,var(--rc) 38%,#0d1338)!important}
+.itile,.eqs.on,.fres{--d:#0d1338;border:3px solid var(--rc)!important;border-radius:11px!important;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 62%,var(--d)),color-mix(in srgb,var(--rc) 24%,var(--d)) 82%)!important;box-shadow:inset 0 0 0 1px #0007}
+.eqs{border-radius:11px}
+.itile.r0,.eqs.r0{border-width:2px!important;background:linear-gradient(#59636f,#2f3742)!important}
+.r1.itile,.r1.eqs{--rc:#45d447!important}.r2.itile,.r2.eqs{--rc:#2f97ff!important}.r3.itile,.r3.eqs{--rc:#b04dff!important}.r4.itile,.r4.eqs{--rc:#ffa51f!important}.r5.itile,.r5.eqs{--rc:#ff2f55!important}
+.itile.r3,.eqs.r3{box-shadow:inset 0 0 0 1px #0007,0 0 9px #b04dff88}
+.itile.r4,.eqs.r4{background:radial-gradient(circle at 50% 30%,#ffe28a,#d07a12 48%,#5c2806 92%)!important;box-shadow:inset 0 0 0 2px #fff0a8,0 0 12px #ffb02ab0}
+.itile.r5,.eqs.r5{background:radial-gradient(circle at 50% 30%,#ff9ad0,#c3123f 46%,#3a0424 94%)!important;border-color:#ff5d7a!important;box-shadow:inset 0 0 0 2px #ffd0dc,0 0 15px #ff2f55d0}
+.itile.r4::after,.itile.r5::after,.eqs.r4::after,.eqs.r5::after{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;background:linear-gradient(115deg,transparent 42%,#fff8 50%,transparent 58%) no-repeat 0 0/300% 100%;animation:rsh 3.6s linear infinite}
+@keyframes rsh{0%,55%{background-position:120% 0}100%{background-position:-20% 0}}
+.rpi{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;gap:3px}.rpi i{width:6px;height:6px;transform:rotate(45deg);background:#fff;box-shadow:0 0 0 1.5px #0b1030}.itile .ii{margin-bottom:5px}
+.itile .nw{right:auto;left:4px;top:4px;bottom:auto}.itile .lk{bottom:9px}.itile b,.eqs b{font-size:12.5px!important}
+.eqs.on small{position:absolute;left:0;right:0;bottom:0;padding:2px 0 1px;border-radius:0 0 7px 7px;background:var(--rc);color:#0b1030!important;font-weight:900}.eqs.on .ii{margin-bottom:12px}
+.rtag{display:inline-block;padding:1px 9px;border-radius:7px;color:#0b1030;font-weight:900;background:#c3ccce}.rtag.r1{background:#5fe05c}.rtag.r2{background:#56b0ff}.rtag.r3{background:#c67dff}.rtag.r4{background:linear-gradient(90deg,#ffd35a,#ff9a1a)}.rtag.r5{background:linear-gradient(90deg,#ff8ab0,#ff3a5c)}
+/* hvězdičky na kartách */
+.stw{margin-top:auto;display:grid;justify-items:center;gap:2px}.stw small{font:800 12px/1 'Baloo 2',sans-serif;color:#fff;text-shadow:0 1px 2px #000a}
+.st2{display:flex;align-items:center;gap:4px}.st2>span{display:grid;gap:0 1px}.st2 i{font-style:normal;font-size:16px;line-height:1.02;color:#0007}.st2 i.on{color:#fff3a0;text-shadow:0 1px 0 #0008}.st2 i.nw{color:#8dff6a;animation:stN 1s ease-in-out infinite alternate}@keyframes stN{to{transform:scale(1.22)}}
+.st2 em{font-style:normal;font-size:23px;line-height:1;color:#1c0f4088;-webkit-text-stroke:1.2px #d9a8ff}.st2 em.ok{color:#d98cff;text-shadow:0 0 8px #d98cff}
+/* šatník */
+#acc{background:none!important;padding-bottom:0;padding-left:0;padding-right:0}#acc .bar{padding:0 calc(12px + var(--sl));position:relative;z-index:1}
+#accStage{flex:1;min-height:120px;touch-action:none;cursor:grab}
+#acc .accpanel{margin:0;padding:8px 12px calc(10px + var(--sb));gap:6px;max-height:none;flex:none;background:linear-gradient(#1b2766,#0b1130 70%);border-top:3px solid #ffcf3a;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px #0008}
+#acc[data-v=fit] .acchead,#acc[data-v=ti] .acchead,#acc[data-v=rew] #accInfo{display:none}#acc[data-v=rew] #accStage{flex:none;height:0;min-height:0}#acc[data-v=rew] .accpanel{flex:1;min-height:0;margin-top:8px}#acc[data-v=rew] .accbody{flex:1!important;height:auto!important}
+#acc .pmode{margin:0}#accTabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}#accTabs button{font-size:14px!important}
+#accWs:empty{display:none}
+#acc .skinfo{padding:6px!important;gap:8px;border-radius:14px;background:#0d1640;border:2px solid #3a4ea8;min-height:66px;flex-wrap:wrap}#acc .skinfo>div:not(.wsbtns){text-align:center}#acc .skinfo b{font:400 18px/1.1 'Titan One','Baloo 2',sans-serif;color:#fff}#acc .skinfo small{font-size:12.5px;line-height:1.2}
+.wrn{width:44px;height:48px;flex:none;border-radius:11px;background:#2a3f9e;border:2px solid #4a63cc;color:#ffd84a;display:grid;place-items:center}.wrn.nx .ico{transform:scaleX(-1)}.wrn:active{transform:scale(.92)}#acc .wsbtns,#skPrev{order:5}
+#acc .accbody{flex:none;height:calc(clamp(112px,18.5vh,158px) + 8px)}#acc[data-v=ti] .accbody{height:clamp(140px,26vh,216px)}#acc .skinfo>div:not(.wsbtns){flex:1 1 0}#acc .wsbtns,#acc #skPrev{flex:1 0 100%}#acc .wsbtns .btn{flex:1;font-size:14px;white-space:nowrap}#acc .skgrid{grid-template-columns:repeat(4,1fr);gap:7px;padding:3px}
+#acc .skc{padding:0;min-height:0;height:clamp(112px,18.5vh,158px);border-radius:12px;overflow:hidden;justify-content:flex-end;gap:0;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ac) 40%,#2a3a8a),#0f1746 78%);border:2px solid color-mix(in srgb,var(--ac) 55%,#2a377d)}
+#acc .skc b{position:relative;width:100%;padding:9px 3px 5px;font-size:12px;line-height:1.05;min-height:36px;display:grid;place-items:end center;background:linear-gradient(transparent,#080d2ce8 45%);text-shadow:0 1px 2px #000}
+#acc .skc small{position:absolute;top:5px;left:5px;padding:1px 6px;border-radius:7px;background:#080d2cd8;color:#ffd84a;font-size:10.5px;white-space:nowrap}#acc .skc.lock{opacity:1}#acc .skc.lock .wra{filter:brightness(.5) saturate(.6)}
+#acc .skc.foc{outline:3px solid #ffd84a;outline-offset:0}#acc .skc .eqm{position:absolute;top:5px;right:5px;width:21px;height:21px;border-radius:50%;background:#5fe05c;color:#0b1030;display:grid;place-items:center}.skc .eqm .ico{width:14px;height:14px}
+.wra{position:absolute;inset:2px 2px 12px;background:center/contain no-repeat;display:grid;place-items:center}.wra.ld::after{content:"";width:22px;height:22px;border-radius:50%;border:3px solid #ffffff30;border-top-color:#fff;animation:wrs .8s linear infinite}@keyframes wrs{to{transform:rotate(1turn)}}
+.wro{width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--z) 22%,var(--y) 52%,var(--x));box-shadow:0 0 16px var(--y)}.wro.au{background:radial-gradient(circle,transparent 38%,var(--y) 42%,var(--x) 60%,transparent 70%);box-shadow:none;transform:scale(1.3) rotateX(58deg)}.wro.st{background:radial-gradient(circle at 24% 76%,var(--x) 12%,transparent 13%),radial-gradient(circle at 48% 50%,var(--y) 16%,transparent 17%),radial-gradient(circle at 76% 24%,var(--z) 20%,transparent 21%);box-shadow:none;border-radius:0}.wro.no{background:none;box-shadow:none;border:3px dashed #ffffff45}
+#acc[data-v=ti] .skc{height:auto;min-height:62px;justify-content:center}#acc[data-v=ti] .skc .sw0{display:none}#acc[data-v=ti] .skc b{background:none;place-items:center;padding:5px 3px;min-height:0}#acc[data-v=ti] .skc small{position:static;padding:0 5px 4px;background:none}
+@media (max-height:700px){#acc .skc{height:104px}#acc .accbody{height:112px}#accTabs button{min-height:32px!important}#acc .pmode button{min-height:38px}}
+@media (min-aspect-ratio:5/4){#accStage{width:44%}#acc .accpanel,#acc[data-v=rew] .accpanel{position:absolute;right:0;left:auto;top:0;bottom:0;width:54%;margin:0;border-radius:20px 0 0 20px;border-top:0;border-left:3px solid #ffcf3a;padding-top:calc(10px + var(--st));justify-content:flex-start}#acc .accbody{flex:1!important;height:auto!important;min-height:0}}
+@media (max-height:700px){.flag{gap:5px!important;padding-bottom:32px!important;min-height:250px!important}.flag .fic{width:62px!important;height:62px!important}.flag h3{min-height:44px!important}.fevi .ab,.flag .fev .fevi>*{width:28px!important;height:28px!important}.st2 i{font-size:14px}}
 </style>
 
 <script>
@@ -5570,6 +5611,10 @@ const ICOA = 'data:image/webp;base64,UklGRtz2AwBXRUJQVlA4IND2AwCQcQ+dASrABvADPjE
 // i: [ikona z IC, text anglicky, text česky] — angličtina je hlavní jazyk hry, čeština je překlad
 const NEWS = [
   { v: 32, ver: '1.4.3', d: '2026-12-28', i: [
+    ['person', 'The wardrobe is now a real wardrobe: a big view of your hero you can turn with your finger, and a picture of every skin.', 'Šatník je teď opravdový šatník: velká postava, kterou otočíš prstem, a obrázek u každého skinu.'],
+    ['shield', 'Gear rarity is easy to tell apart: each one has its own colour, frame and number of diamonds.', 'Vzácnost výbavy poznáš na první pohled: každá má svou barvu, rámeček a počet kosočtverců.'],
+    ['star', 'Stars on upgrade cards show the real number of levels, 8 plus evolution for weapons.', 'Hvězdičky na kartách ukazují skutečný počet úrovní, u zbraní 8 a evoluci.'],
+    ['sword', 'Every class now carries only weapons that suit it. Pets were removed.', 'Každá classa nosí jen zbraně, které se k ní hodí. Mazlíčci ze hry zmizeli.'],
     ['star', 'Upgrade cards show evolutions again: which item a weapon needs, whether you already own it, and when a chest is all that is left.', 'Karty vylepšení zase ukazují evoluce: jaký předmět zbraň potřebuje, jestli ho už máš a kdy už stačí jen truhla.'],
     ['person', 'A simpler menu: runs, dungeons and ranked are together under Play, and everything else is in four buttons.', 'Jednodušší menu: výpravy, dungeony i souboj najdeš společně pod tlačítkem Hrát a zbytek ve čtyřech tlačítkách.'],
     ['eye', 'You can help improve the game with anonymous statistics on smoothness, errors and runs. Nothing is sent unless you allow it, and you can turn it off in Settings.', 'Hru můžeš pomoct zlepšit anonymními statistikami o plynulosti, chybách a výpravách. Bez tvého souhlasu se nic neposílá a vypneš je v Nastavení.']] },
@@ -7913,9 +7958,9 @@ const GKIND = { lantern: { n: 'Lucerna', ic: 'lantern' }, bow: { n: 'Luk', ic: '
 // výbava podle stylu: každý neobvyklý a lepší kus posiluje jeden styl zbraní; zbraň v ruce má styl podle druhu
 const KIND_STY = { lantern: 'a', bow: 'p', crossbow: 'p', pistol: 'p', sword: 'm', dagger: 'm', axe: 'm', hammer: 'g', staff: 's', wand: 'p', spear: 'm', fist: 'm', glaive: 'p' };
 // co která classa unese; první druh drží v ruce, když žádnou zbraň nasazenou nemá
-const CLASS_KIND = { svetlonos: 'sword hammer axe spear lantern', bara: 'sword axe hammer spear dagger fist', oto: 'staff wand dagger lantern', jarka: 'staff fist dagger hammer spear lantern', vesna: 'bow crossbow pistol', ida: 'staff wand lantern',
-  tadeas: 'hammer axe staff fist', borek: 'sword axe hammer spear', mira: 'dagger sword fist pistol', radek: 'staff fist spear hammer', lumi: 'staff wand hammer lantern', nyx: 'glaive sword axe fist' };
-const SPEC_KIND = { preziti: 'spear sword axe dagger', posileni: 'sword', mlha: 'lantern', psanec: 'crossbow' };
+const CLASS_KIND = { svetlonos: 'sword hammer axe spear lantern', bara: 'sword axe hammer spear', oto: 'staff wand dagger lantern', jarka: 'staff fist spear', vesna: 'bow crossbow pistol', ida: 'staff wand lantern',
+  tadeas: 'hammer axe staff fist', borek: 'sword axe hammer spear', mira: 'dagger sword fist pistol', radek: 'staff fist spear', lumi: 'staff wand hammer lantern', nyx: 'glaive sword fist' };
+const SPEC_KIND = { preziti: 'spear axe dagger', psanec: 'crossbow' };
 const kindsOf = (cid = SAVE.char, all = false) => { const L = CLASS_KIND[cid].split(' '), sp = cid === SAVE.char ? specCur() : -1; specList(cid).forEach((s, i) => { if ((all || i === sp) && SPEC_KIND[s.id]) L.push(...SPEC_KIND[s.id].split(' ')); }); return [...new Set(L)]; };
 const GST_V = .06, GSET = [[3, .2], [5, .5]];
 const GKINDS = Object.keys(GKIND);
@@ -8253,15 +8298,6 @@ SKINS.wh = [{"id": "", "n": "Původní zbraň", "lv": 0, "d": "Zbraň tak, jak j
   {"id": "wh_andelska", "n": "Andělská", "lv": 185, "d": "Zlatá záštita s křídly ze světla.", "r": ["#8a6414", "#ffe08a", "#ffffff"], "g": "#fff2b0", "deco": "wing", "fx": "gold"},
   {"id": "wh_hvezdna", "n": "Hvězdokov", "lv": 230, "d": "Kov z noční oblohy, kolem kterého září hvězdy.", "r": ["#0a0a24", "#3a2a9a", "#c8b8ff"], "g": "#a0b8ff", "deco": "star", "fx": "stars", "anim": "neb"},
   {"id": "wh_duhova", "n": "Duhová legenda", "lv": 290, "d": "Krystaly přelévající se všemi barvami duhy.", "r": ["#3a3a44", "#c8c8d4", "#ffffff"], "g": "#ffffff", "deco": "crystal", "fx": "prism", "anim": "prism"}];
-SKINS.pt = [{"id": "", "n": "Bez mazlíčka", "lv": 0, "d": "Chodíš na výpravy sám."},
-  {"id": "kocka", "n": "Černá kočka", "lv": 3, "d": "Chodí za tebou a tváří se, že je to její nápad.", "sw": ["#2a2630", "#ffd04a"]},
-  {"id": "sliz", "n": "Sliz", "lv": 9, "d": "Poskakuje, mlaská a nic si z monster nedělá.", "sw": ["#4ac86a", "#c0ffd0"]},
-  {"id": "liska", "n": "Ohnivá liška", "lv": 26, "d": "Rezavá liška, které na konci ocasu hoří plamínek.", "sw": ["#e0702a", "#fff0d8", "#ffb04a"]},
-  {"id": "sova", "n": "Moudrá sova", "lv": 52, "d": "Létá nad ramenem a všechno vidí.", "sw": ["#8a6a4a", "#e8dcc0", "#ffd84a"]},
-  {"id": "golem", "n": "Kamenný golem", "lv": 80, "d": "Malý kámoš z kamene s krystalovým srdcem.", "sw": ["#7a7a80", "#4ae8ff"]},
-  {"id": "duch", "n": "Bludný duch", "lv": 105, "d": "Průsvitný kamarád, který se bojí lucerny.", "sw": ["#d8e8ff", "#8ab0ff"]},
-  {"id": "dracek", "n": "Dráček", "lv": 165, "d": "Ještě neumí chrlit oheň, ale snaží se.", "sw": ["#c83a2a", "#ffb04a"]},
-  {"id": "jednorozec", "n": "Hvězdný jednorožec", "lv": 215, "d": "Bílý hřebec do kapsy, který po sobě nechává hvězdy.", "sw": ["#ffffff", "#c89aff", "#ffe08a"]}];
 SKINS.st = [{"id": "", "n": "Bez stopy", "lv": 0, "d": "Obyčejné kroky."},
   {"id": "prach", "n": "Zlatý prach", "lv": 5, "d": "Za každým krokem zůstane třpyt.", "sw": ["#ffd84a", "#fff4c0"]},
   {"id": "kviti", "n": "Rozkvetlá stezka", "lv": 17, "d": "Kudy projdeš, tam vyrostou květy.", "sw": ["#ff8ab8", "#8ae05a", "#ffffff"]},
@@ -8297,7 +8333,7 @@ TITLES.sort((a, b) => a.lv - b.lv);
 // zápis nových položek do rejstříků
 for (const k in SKINS) { SKIN[k] = SKIN[k] || {}; for (const s of SKINS[k]) SKIN[k][s.id] = s; }
 for (const t of TITLES) TITLE[t.id] = t;
-const SK_KEYS = ['ch', 'ar', 'ab', 'wh', 'ws', 'pt', 'st', 'au', 'kl'];
+const SK_KEYS = ['ch', 'ar', 'ab', 'wh', 'ws', 'st', 'au', 'kl'];
 
 // ---------- c_y_elem.js ----------
 // ===== Typy poškození: každá zbraň má jeden, je vidět na její značce, v číslech i ve výsledcích =====
@@ -9943,7 +9979,7 @@ function buildSkinParts(h, sk) {
 const _sm0 = new THREE.Vector3(), _sq0 = new THREE.Vector3(), _skcl = new THREE.Color();
 function animSkinParts(u, t) {
   const S = u.skParts; if (!S || S !== SKLIVE) return; let dt = t - S.lt; if (dt < 0 || dt > .2) dt = .016; dt = Math.min(.05, dt); S.lt = t; SKU.t.value = t % 600; SKU.amb.value = Math.min(1.5, hemi.intensity * .45 + .15); SUN_DV.copy(SUN_OFF).normalize();
-  const h = hero, D = S.D, rich = QM.lvl < 7; for (const o of S.all) if (o.parent === scene) o.visible = h.visible; if (S.aura) S.aura.visible = QM.lvl < 6;
+  const h = S.h || hero, D = S.D, rich = QM.lvl < 7; for (const o of S.all) if (o.parent === scene) o.visible = h.visible; if (S.aura) S.aura.visible = QM.lvl < 6;
   // pohyb hrdiny → setrvačnost dílů
   if (dt > 0) { let vx = (h.position.x - S.px) / dt, vz = (h.position.z - S.pz) / dt; const sp = Math.hypot(vx, vz); if (sp > 25 || !RUN) vx = vz = 0; S.dash += ((sp > 8.5 && sp < 25 ? 1 : 0) - S.dash) * Math.min(1, dt * 10); const ov = Math.hypot(S.vx, S.vz); S.vx += (vx - S.vx) * Math.min(1, dt * 12); S.vz += (vz - S.vz) * Math.min(1, dt * 12); const nv = Math.hypot(S.vx, S.vz); S.acc += ((nv - ov) / dt - S.acc) * Math.min(1, dt * 10); let dy = h.rotation.y - S.ry; while (dy > Math.PI) dy -= TAU; while (dy < -Math.PI) dy += TAU; S.turn += (dy / dt - S.turn) * Math.min(1, dt * 7); S.px = h.position.x; S.pz = h.position.z; S.ry = h.rotation.y; const at = Math.max(u.atk || 0, (u.atkL || 0) * .8, RUN && RUN.p.hurtT > .1 ? 1 : 0); S.flare += (at - S.flare) * Math.min(1, dt * (at > S.flare ? 14 : 3.2)); }
   const M0 = { run: Math.min(1, Math.hypot(S.vx, S.vz) / 5), acc: Math.max(-14, Math.min(14, S.acc)) * .5, turn: Math.max(-6, Math.min(6, S.turn)), flare: S.flare, dash: S.dash, mat: S.mat, quat: S.quat };
@@ -14823,6 +14859,12 @@ function evoFoot(o) {
   const cb = (CBC[RUN.ch.id] || []).filter(c => (c.a === o.id || c.b === o.id) && RUN.W.some(x => x.id === (c.a === o.id ? c.b : c.a)));
   return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? '<u>Teď stačí truhla</u>' : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
 }
+// hvězdičky ukazují skutečný počet úrovní: zbraň 8 a evoluci, předmět podle svého maxima
+function lvStars2(lv, mx, evo) {
+  const c = mx > 5 ? Math.ceil(mx / 2) : mx; let h = '';
+  for (let k = 1; k <= mx; k++) h += `<i class="${k < lv ? 'on' : k === lv ? 'on nw' : ''}">★</i>`;
+  return `<span class="stw"><small>Úroveň ${lv} z ${mx}</small><span class="st2 notr"><span style="grid-template-columns:repeat(${c},auto)">${h}</span>${evo ? `<em class="${evo > 1 ? 'ok' : ''}">✦</em>` : ''}</span></span>`;
+}
 function optCard(o, i) {
   let ic, col, name, tag, desc, cls = '', boost = '';
   if (o.t === 'w') {
@@ -14845,8 +14887,8 @@ function optCard(o, i) {
   else { ic = 'heart'; col = '#ff8a6a'; name = o.auto ? 'Životy, vždy' : 'Pečeně'; tag = o.auto ? '<small class="new">Automaticky</small>' : ''; desc = o.auto ? 'Do konce výpravy tě každá úroveň rovnou vyléčí o 30 zdraví' : 'Vyléčí 30 zdraví'; }
   if (RUN.banMode && o.t !== 'gold' && o.t !== 'heal') cls += ' banm';
   if (CUR === 'hud' && RUN && RUN.lvOpts && RUN.lvOpts[i] === o) {
-    const E = o.t === 'w' ? elOf(o.id).c : o.t === 'p' ? '#ff9a2a' : col, w = RUN.W.find(x => x.id === o.id), lv = o.t === 'w' ? w ? w.lvl + 1 : 1 : o.t === 'p' ? (RUN.PS[o.id] || 0) + 1 : 0, mx = o.t === 'p' ? PASS[o.id].max : 8, n = lv ? Math.max(1, Math.round(lv / mx * 5)) : 0, ev = cls.includes('evo');
-    return `<span class="flagw" style="--g:${ev ? '#c86bff' : E}"><button class="card2 flag ${cls}" data-i="${i}" style="--a:${ev ? '#b04af0' : `color-mix(in srgb,${E} 78%,#5a1a00)`};--b:${ev ? '#3a0f8a' : `color-mix(in srgb,${E} 38%,#1a1040)`}"><h3>${esc(name)}</h3><span class="fic">${badge(ic, col, o.t === 'p' ? 'p' : ev ? 'e' : 'w')}</span>${o.t === 'w' ? elTag(o.id) : ''}<p>${esc(desc.split(' · ')[0])}</p>${lv === 1 ? '<span class="new">Nové!</span>' : ''}${evoFoot(o)}${n ? `<span class="st">${[1, 2, 3, 4, 5].map(k => k <= n ? '<b>★</b>' : '<i style="font-style:normal">★</i>').join('')}</span>` : ''}</button></span>`;
+    const E = o.t === 'w' ? elOf(o.id).c : o.t === 'p' ? '#ff9a2a' : col, w = RUN.W.find(x => x.id === o.id), lv = o.t === 'w' ? w ? w.lvl + 1 : 1 : o.t === 'p' ? (RUN.PS[o.id] || 0) + 1 : 0, mx = o.t === 'p' ? PASS[o.id].max : 8, ev = cls.includes('evo');
+    return `<span class="flagw" style="--g:${ev ? '#c86bff' : E}"><button class="card2 flag ${cls}" data-i="${i}" style="--a:${ev ? '#b04af0' : `color-mix(in srgb,${E} 78%,#5a1a00)`};--b:${ev ? '#3a0f8a' : `color-mix(in srgb,${E} 38%,#1a1040)`}"><h3>${esc(name)}</h3><span class="fic">${badge(ic, col, o.t === 'p' ? 'p' : ev ? 'e' : 'w')}</span>${o.t === 'w' ? elTag(o.id) : ''}<p>${esc(desc.split(' · ')[0])}</p>${lv === 1 ? '<span class="new">Nové!</span>' : ''}${evoFoot(o)}${lv ? lvStars2(lv, mx, o.t === 'w' && WEAP[o.id].evo && RUN.PS[WEAP[o.id].evo[0]] > 0 ? 2 : o.t === 'w' ? 1 : 0) : ''}</button></span>`;
   }
   return `<button class="card ${cls}" data-i="${i}"><span class="ci abw">${badge(ic, col, o.t === 'p' ? 'p' : cls.includes('evo') ? 'e' : 'w')}</span><span><h3>${esc(name)} ${tag}</h3><p>${esc(desc)}</p>${boost}</span></button>`;
 }
@@ -15209,7 +15251,8 @@ function accEnsure(s = SAVE) {
   let a = s.acc;
   if (!a || typeof a !== 'object') a = s.acc = { lv: 1, xp: 0, tot: 0, sk: {}, ti: '', nw: 0, retroP: (s.kills || 0) > 0 };
   if (!a.sk || typeof a.sk !== 'object') a.sk = {};
-  for (const k of ['ch', 'ar', 'ab', 'wh', 'pt', 'st', 'au', 'kl']) if (typeof a.sk[k] !== 'string' || !SKIN[k][a.sk[k]]) a.sk[k] = '';
+  for (const k of ['ch', 'ar', 'ab', 'wh', 'st', 'au', 'kl']) if (typeof a.sk[k] !== 'string' || !SKIN[k][a.sk[k]]) a.sk[k] = '';
+  delete a.sk.pt; // mazlíčci ve hře skončili
   if (!a.wsk || typeof a.wsk !== 'object' || Array.isArray(a.wsk)) a.wsk = {};
   for (const w in a.wsk) if (!WEAP[w] || !SKIN.ws[a.wsk[w]] || !a.wsk[w]) delete a.wsk[w];
   if (!(a.lv >= 1)) a.lv = 1; a.lv = Math.floor(a.lv);
@@ -15233,7 +15276,7 @@ function accAdd(xp, s = SAVE) {
   return { xp, from, to: a.lv, rw };
 }
 // SKPV = náhled skinu v šatníku (i zamčeného), platí jen na obrazovce účtu
-const SKPV = { ch: null, ar: null, wh: null, pt: null, st: null, au: null };
+const SKPV = { ch: null, ar: null, wh: null, st: null, au: null };
 const pvClear = () => { for (const k in SKPV) SKPV[k] = null; };
 function curSkin(k) {
   if (typeof CHMODE !== 'undefined' && (CHMODE === 'new' || (CUR === 'chars' && charSel !== SAVE.char))) return SKINS[k][0];
@@ -15245,8 +15288,8 @@ const eqCount = () => Object.keys(eqLook()).length;
 const nl = s => LANG === 'en' ? s.replace(/(\d),(\d)/g, '$1.$2') : s;
 const plLv = n => n === 1 ? 'úroveň' : n >= 2 && n <= 4 ? 'úrovně' : 'úrovní';
 // ----- texty a odznaky -----
-const REW_IC = { ch: 'person', ar: 'shield', ab: 'bolt', ws: 'flame', wh: 'sword', ti: 'crown', box: 'chest', star: 'star', wp: 'sword', pt: 'heart', st: 'boot', au: 'sun', kl: 'skull' };
-const REW_K = { ch: 'Skin postavy', ar: 'Skin brnění', ab: 'Skin schopnosti', ws: 'Efekt zbraní', wh: 'Skin zbraně', ti: 'Titul', box: 'Truhla', star: 'Hvězda prestiže', wp: 'Nová zbraň', pt: 'Mazlíček', st: 'Stopa', au: 'Aura', kl: 'Efekt zabití' };
+const REW_IC = { ch: 'person', ar: 'shield', ab: 'bolt', ws: 'flame', wh: 'sword', ti: 'crown', box: 'chest', star: 'star', wp: 'sword', st: 'boot', au: 'sun', kl: 'skull' };
+const REW_K = { ch: 'Skin postavy', ar: 'Skin brnění', ab: 'Skin schopnosti', ws: 'Efekt zbraní', wh: 'Skin zbraně', ti: 'Titul', box: 'Truhla', star: 'Hvězda prestiže', wp: 'Nová zbraň', st: 'Stopa', au: 'Aura', kl: 'Efekt zabití' };
 const klPreview = id => { COS.bud = 6; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; cosKill(Math.cos(a) * 1.1, .8, Math.sin(a) * .8, id); } sfx('kill'); };
 function boxTxt(b) { return [b.g ? fmtNum(b.g) + ' zlata' : '', b.sh ? b.sh + ulom(b.sh) : '', b.m ? 'suroviny' : ''].filter(Boolean).join(' · '); }
 function rewTxt(r) { return REW_K[r.k] + ': ' + (r.k === 'box' ? boxTxt(r.s) : r.k === 'star' ? '★' + r.s.n : r.s.n); }
@@ -15273,30 +15316,32 @@ function wsChips(a) {
   return `<div class="wsrow">${wsWeapons().map(id => { const W = WEAP[id], sk = SKIN.ws[a.wsk[id] || '']; return `<button class="wsw ${id === accWp ? 'on' : ''}" data-wp="${id}"><span class="abw">${badge(W.ic, sk && sk.id ? sk.sw[1] : W.col, 'w')}</span><b>${esc(W.n)}</b></button>`; }).join('')}</div>`;
 }
 // vzhled ve čtyřech skupinách místo jedenácti záložek najednou
-const ACCG = [['Postava', ['ch', 'ar', 'pt']], ['Zbraň', ['wh', 'ws', 'ab']], ['Efekty', ['st', 'au', 'kl']], ['Odměny', ['rew', 'ti']]], accGrpOf = t => Math.max(0, ACCG.findIndex(g => g[1].includes(t)));
+const ACCG = [['Oblečení', ['ch', 'ar']], ['Zbraň', ['wh', 'ws', 'ab']], ['Efekty', ['st', 'au', 'kl']], ['Odměny', ['rew', 'ti']]], accGrpOf = t => Math.max(0, ACCG.findIndex(g => g[1].includes(t)));
 function accOpen(tab) {
   const a = accEnsure(); if (tab) accTab = tab; accFocus = null; pvClear();
   showScreen('acc'); applyLook(SAVE.char); renderAcc();
   if (a.nw) { a.nw = 0; persist(); }
 }
 function renderAcc() {
+  if (CUR === 'acc') applyLook(SAVE.char); // u skinů je postava bez brnění, jinde ve výbavě
   const a = accEnsure(), L = a.lv, need = accNeed(L), T = lvTier(L), nx = accNextRew(L), nr = accRew(nx);
+  $('acc').dataset.v = accTab === 'rew' || accTab === 'ti' ? accTab : 'fit';
   $('accHead').innerHTML = `${lvBadge(L, 'big')}<div class="ahx"><h3>Úroveň ${L} <span style="color:${T[2]}">· ${esc(T[1])}</span></h3><small class="ati">${a.ti ? esc(TITLE[a.ti].n) : 'Bez titulu'}${lvStars(L) ? ` · <span class="notr">★${lvStars(L)}</span>` : ''}</small>
     <div class="bw"><i style="width:${Math.min(100, a.xp / need * 100).toFixed(1)}%"></i></div><small><span class="notr">${nl(fmtNum(Math.floor(a.xp)) + ' / ' + fmtNum(need))} XP</span> · Celkem <span class="notr">${nl(fmtNum(Math.floor(a.tot)))} XP</span></small>
     <small class="anx">${icon(REW_IC[nr[0] ? nr[0].k : 'star'])} Další odměna na úrovni ${nx}: ${esc(nr.map(rewTxt).join(', '))}</small></div>`;
   { const g = accGrpOf(accTab); $('accGrp').innerHTML = ACCG.map(([n], i) => `<button data-g="${i}" class="${i === g ? 'on' : ''}">${n}</button>`).join(''); document.querySelectorAll('#accTabs button').forEach(b => { b.hidden = !ACCG[g][1].includes(b.dataset.t); b.classList.toggle('on', b.dataset.t === accTab); }); } { const b = document.querySelector('#accTabs .on'), r = $('accTabs'); if (b) r.scrollLeft = b.offsetLeft - r.offsetLeft - (r.clientWidth - b.offsetWidth) / 2; }
-  let h = '', inf = '';
+  let h = '', inf = '', chips = '';
   if (accTab === 'rew') h = rewList(a);
   else {
     if (accTab === 'ws' && !WEAP[accWp]) accWp = wsWeapons()[0];
     const list = accTab === 'ti' ? TITLES : SKINS[accTab], curId = accTab === 'ti' ? a.ti : accTab === 'ws' ? (a.wsk[accWp] || '') : a.sk[accTab];
     const f = list.find(s => s.id === accFocus) || list.find(s => s.id === curId) || list[0];
-    h = (accTab === 'ws' ? wsChips(a) : '') + `<div class="skgrid">${list.map(s => { const u = skUnl(s), T2 = lvTier(Math.max(1, s.lv)); return `<button class="skc ${s.id === curId ? 'cur' : ''} ${u ? '' : 'lock'} ${s.id === f.id ? 'foc' : ''} ${s.lv >= 300 ? 'pr' : ''}" data-id="${s.id}" style="--ac:${s.lv ? T2[2] : '#6f8f8b'}">${accTab === 'ti' ? `<span class="sw0">${icon('crown')}</span>` : swHtml(accTab, s)}<b>${esc(s.n)}</b><small>${u ? (s.id === curId ? 'Nasazeno' : 'Odemčeno') : icon('lock') + (s.dgn ? ' Dungeon' : ' Úroveň ' + s.lv)}</small></button>`; }).join('')}</div>`;
+    chips = accTab === 'ws' ? wsChips(a) : ''; h = `<div class="skgrid">${list.map(s => { const u = skUnl(s), T2 = lvTier(Math.max(1, s.lv)); return `<button class="skc ${s.id === curId ? 'cur' : ''} ${u ? '' : 'lock'} ${s.id === f.id ? 'foc' : ''} ${s.lv >= 300 ? 'pr' : ''}" data-id="${s.id}" style="--ac:${s.lv ? T2[2] : '#6f8f8b'}">${accTab === 'ti' ? `<span class="sw0">${icon('crown')}</span>` : wrArt(accTab, s)}<b>${esc(s.n)}</b>${s.id === curId ? `<i class="eqm">${icon('check')}</i>` : u ? '' : `<small>${icon('lock')}${s.dgn ? ' Dungeon' : ' Úroveň ' + s.lv}</small>`}</button>`; }).join('')}</div>`;
     const fu = skUnl(f), isCur = f.id === curId;
     const pv = !fu && accTab in SKPV;
-    inf = `<div class="skinfo"><div><b>${esc(f.n)}${isCur ? ' <span class="ptag">Nasazeno</span>' : ''}</b><small>${esc(f.d || (f.id ? 'Titul se zobrazí u tvé postavy.' : 'Žádný titul.'))}${accTab === 'ar' && !eqCount() ? ' <span>Nasaď si výbavu, aby byl povrch vidět.</span>' : ''}</small>${fu ? '' : `<small class="lk">${icon('lock')} ${f.dgn ? 'Padá v dungeonu: ' + esc(f.dgn) : `Odemkne se na úrovni postavy ${f.lv} (chybí ${f.lv - L} ${plLv(f.lv - L)})`}${pv ? ' · náhled' : ''}</small>`}</div>${accTab === 'ab' && f.id ? `<button class="btn" id="skPrev">Ukázka</button>` : ''}${accTab === 'ws' ? `<div class="wsbtns">${f.id ? `<button class="btn" id="skPrev">Ukázka</button>` : ''}${fu ? `<button class="btn ghost" id="wsAll">Na všechny zbraně</button>` : ''}</div>` : ''}</div>`;
+    inf = `<div class="skinfo"><button class="wrn" data-n="-1" aria-label="Předchozí">${icon('back')}</button><div><b>${esc(f.n)}${isCur ? ' <span class="ptag">Nasazeno</span>' : ''}</b><small>${esc(f.d || (f.id ? 'Titul se zobrazí u tvé postavy.' : 'Žádný titul.'))}${accTab === 'ar' && !eqCount() ? ' <span>Nasaď si výbavu, aby byl povrch vidět.</span>' : ''}</small>${fu ? '' : `<small class="lk">${icon('lock')} ${f.dgn ? 'Padá v dungeonu: ' + esc(f.dgn) : `Odemkne se na úrovni postavy ${f.lv} (chybí ${f.lv - L} ${plLv(f.lv - L)})`}${pv ? ' · náhled' : ''}</small>`}</div>${accTab === 'ab' && f.id ? `<button class="btn" id="skPrev">Ukázka</button>` : ''}${accTab === 'ws' ? `<div class="wsbtns">${f.id ? `<button class="btn" id="skPrev">Ukázka</button>` : ''}${fu ? `<button class="btn ghost" id="wsAll">Na všechny zbraně</button>` : ''}</div>` : ''}<button class="wrn nx" data-n="1" aria-label="Další">${icon('back')}</button></div>`;
   }
-  $('accBody').innerHTML = h; $('accInfo').innerHTML = inf;
+  if (accTab !== 'rew') { const P = typeof PGR !== 'undefined' && PGR.find(p => p.el.id === 'accBody'); if (P) P.find = '.foc'; } $('accWs').innerHTML = chips; $('accBody').innerHTML = h; wrPump(); $('accInfo').innerHTML = inf;
   const pv = $('skPrev'); if (pv) pv.onclick = () => { if (accTab === 'ws') { const s = SKIN.ws[accFocus ?? (a.wsk[accWp] || '')]; if (s) wsPreview(s, accWp); return; } const s = SKIN.ab[accFocus ?? a.sk.ab]; if (s) skinPreview(s); };
   const wa = $('wsAll'); if (wa) wa.onclick = () => { const s = SKIN.ws[accFocus ?? (a.wsk[accWp] || '')]; if (!s || !skUnl(s)) return; for (const id of allWeap(curChar())) { if (s.id) a.wsk[id] = s.id; else delete a.wsk[id]; } persist(); sfx('buy'); vibe(15); renderAcc(); };
 }
@@ -15322,15 +15367,18 @@ $('accTabs').addEventListener('click', e => { const b = e.target.closest('button
   if (Object.values(SKPV).some(x => x != null)) { pvClear(); applyLook(SAVE.char); syncGearLook(); }
   renderAcc(); if (accTab === 'rew') pgFind('accBody', '#rwNext'); });
 $('accBody').addEventListener('click', e => {
-  const wb = e.target.closest('.wsw'); if (wb) { accWp = wb.dataset.wp; accFocus = null; sfx('click'); renderAcc(); return; }
-  const b = e.target.closest('.skc'); if (!b) return;
-  accFocus = b.dataset.id; sfx('click');
+  const b = e.target.closest('.skc'); if (b) accPick(b.dataset.id);
+});
+$('accWs').addEventListener('click', e => { const wb = e.target.closest('.wsw'); if (wb) { accWp = wb.dataset.wp; accFocus = null; sfx('click'); renderAcc(); } });
+$('accInfo').addEventListener('click', e => { const b = e.target.closest('.wrn'); if (!b) return; const L = accTab === 'ti' ? TITLES : SKINS[accTab], a = accEnsure(), cur = accFocus ?? (accTab === 'ti' ? a.ti : accTab === 'ws' ? a.wsk[accWp] || '' : a.sk[accTab]); accPick(L[(L.findIndex(q => q.id === cur) + +b.dataset.n + L.length) % L.length].id); });
+function accPick(id) {
+  accFocus = id; sfx('click');
   const list = accTab === 'ti' ? TITLE : SKIN[accTab], s = list[accFocus]; if (!s) return;
   // odemčený skin se hned nasadí, zamčený se jen ukáže na postavě
   if (accTab in SKPV) { SKPV[accTab] = skUnl(s) ? null : s.id; }
   if (skUnl(s)) accEquip(accTab, s.id);
   else { if (accTab === 'ch') applyLook(SAVE.char); else if (accTab === 'ar') syncGearLook(); else if (accTab === 'wh') { syncGearLook(true); syncHeld(...heldFor(SAVE.char)); } else if (accTab === 'ab' && s.id) skinPreview(s); else if (accTab === 'kl' && s.id) klPreview(s.id); else if (accTab === 'ws' && s.id) wsPreview(s, accWp); renderAcc(); }
-});
+}
 $('accBack').onclick = () => { sfx('click'); pvClear(); enterMenu(); };
 $('accBack').innerHTML = icon('back');
 $('bAcc').onclick = () => { sfx('click'); accOpen(); };
@@ -15459,28 +15507,8 @@ function skinAura(t) {
 }
 
 // ---------- i_w_b_cos.js ----------
-// ===== Kosmetika: mazlíčci, stopy, aury na zemi a efekty zabití (nic z toho nedává sílu) =====
-const eyes2 = (x, y, z, c, s = .06) => [P(G.sphL, c, -x, y, z, 0, 0, 0, s, s * 1.1, s * .6), P(G.sphL, c, x, y, z, 0, 0, 0, s, s * 1.1, s * .6)];
-const legs4 = (c, x, y, z, w, h) => [[-x, z], [x, z], [-x, -z], [x, -z]].map(([a, b]) => P(G.cylL, c, a, y, b, 0, 0, 0, w, h, w));
-const COSPET = {
-  kocka: { s: 1, geo: () => [P(G.sph, '#2a2630', 0, .26, -.02, 0, 0, 0, .24, .24, .44), P(G.sph, '#342f3c', 0, .42, .24, 0, 0, 0, .25, .23, .22), P(G.coneL, '#2a2630', -.08, .56, .22, 0, 0, .15, .09, .13, .05), P(G.coneL, '#2a2630', .08, .56, .22, 0, 0, -.15, .09, .13, .05), ...eyes2(.055, .43, .345, '#ffd04a'), P(G.sphL, '#e88aa0', 0, .385, .355, 0, 0, 0, .03, .025, .02), P(G.cylL, '#2a2630', 0, .42, -.28, -.5, 0, 0, .05, .36, .05), P(G.sphL, '#f4f0ea', 0, .3, .2, 0, 0, 0, .13, .12, .08), ...legs4('#221e28', .07, .09, .13, .065, .18)] },
-  sliz: { s: 1, hop: 1, geo: () => [P(G.sph, '#4ac86a', 0, .2, 0, 0, 0, 0, .46, .38, .46), P(G.sph, '#8af0a0', -.08, .3, .08, 0, 0, 0, .16, .1, .12), ...eyes2(.08, .22, .215, '#14301c', .075), P(G.box, '#14301c', 0, .13, .222, 0, 0, 0, .09, .02, .02), P(G.sphL, '#c0ffd0', .13, .33, .06, 0, 0, 0, .05, .05, .05)] },
-  liska: { s: 1, fl: '#ffb04a', geo: () => [P(G.sph, '#e0702a', 0, .3, 0, 0, 0, 0, .24, .25, .5), P(G.sph, '#e87a30', 0, .46, .26, 0, 0, 0, .27, .23, .23), P(G.coneL, '#fff0d8', 0, .42, .4, 1.57, 0, 0, .12, .18, .1), P(G.sphL, '#1a1410', 0, .43, .49, 0, 0, 0, .04, .035, .03), P(G.coneL, '#c85a1e', -.09, .62, .24, 0, 0, .15, .1, .17, .06), P(G.coneL, '#c85a1e', .09, .62, .24, 0, 0, -.15, .1, .17, .06), ...eyes2(.06, .48, .365, '#1a1410', .045), P(G.sph, '#e0702a', 0, .42, -.36, .7, 0, 0, .17, .19, .4), P(G.sphL, '#fff0d8', 0, .56, -.5, 0, 0, 0, .14, .14, .14), ...legs4('#5a2a14', .08, .1, .15, .065, .2)] },
-  sova: { s: 1, y: 1.55, geo: () => [P(G.sph, '#8a6a4a', 0, .2, 0, 0, 0, 0, .3, .36, .28), P(G.sph, '#e8dcc0', 0, .17, .07, 0, 0, 0, .2, .26, .18), P(G.sph, '#9a7a56', 0, .42, .01, 0, 0, 0, .3, .25, .27), P(G.cyl, '#fff6e0', -.07, .43, .12, 1.45, 0, 0, .13, .03, .13), P(G.cyl, '#fff6e0', .07, .43, .12, 1.45, 0, 0, .13, .03, .13), ...eyes2(.07, .43, .145, '#1a1410', .06), P(G.coneL, '#ffb03a', 0, .38, .16, 1.9, 0, 0, .05, .08, .04), P(G.coneL, '#6a4e34', -.11, .55, 0, 0, 0, .35, .07, .14, .05), P(G.coneL, '#6a4e34', .11, .55, 0, 0, 0, -.35, .07, .14, .05)], wing: ['#6a4e34', .3, .2] },
-  golem: { s: 1, gl: '#4ae8ff', geo: () => [P(G.box, '#7a7a80', 0, .32, 0, 0, .2, 0, .32, .28, .26), P(G.box, '#8a8a92', .02, .54, .02, 0, -.15, .05, .22, .18, .2), P(G.oct, '#4ae8ff', 0, .33, .14, 0, 0, 0, .11, .14, .06), ...eyes2(.05, .55, .125, '#4ae8ff', .045), P(G.box, '#6a6a72', -.24, .3, .02, .1, 0, .15, .12, .26, .13), P(G.box, '#6a6a72', .24, .3, .02, .1, 0, -.15, .12, .26, .13), P(G.box, '#5e5e66', -.09, .09, 0, 0, 0, 0, .13, .18, .15), P(G.box, '#5e5e66', .09, .09, 0, 0, 0, 0, .13, .18, .15), P(G.box, '#5a9a3a', .03, .64, .01, 0, .4, 0, .16, .03, .12)] },
-  duch: { s: 1, y: .55, gl: '#a0c8ff', geo: () => [P(G.sph, '#e4f0ff', 0, .42, 0, 0, 0, 0, .34, .34, .32), P(G.cone, '#d0e0fa', 0, .2, -.02, Math.PI, 0, 0, .32, .42, .3), ...eyes2(.065, .43, .145, '#2a3a5a', .07), P(G.sphL, '#2a3a5a', 0, .34, .15, 0, 0, 0, .05, .06, .03), P(G.sphL, '#e4f0ff', -.19, .32, .06, 0, 0, 0, .1, .08, .08), P(G.sphL, '#e4f0ff', .19, .32, .06, 0, 0, 0, .1, .08, .08)] },
-  dracek: { s: 1, y: .95, fl: '#ff8a3a', geo: () => [P(G.sph, '#c83a2a', 0, .24, 0, .3, 0, 0, .27, .3, .4), P(G.sph, '#f0b060', 0, .2, .09, .3, 0, 0, .18, .22, .28), P(G.sph, '#d84634', 0, .48, .19, 0, 0, 0, .25, .22, .26), P(G.box, '#e05a44', 0, .44, .33, 0, 0, 0, .15, .1, .12), ...eyes2(.075, .52, .28, '#ffe04a', .06), P(G.coneL, '#f4e0c0', -.07, .64, .12, -.4, 0, .2, .05, .16, .05), P(G.coneL, '#f4e0c0', .07, .64, .12, -.4, 0, -.2, .05, .16, .05), P(G.coneL, '#c83a2a', 0, .2, -.32, -1.9, 0, 0, .14, .42, .14), P(G.coneL, '#ffb04a', 0, .3, -.52, -1.2, 0, 0, .09, .12, .03)], wing: ['#8a1e1a', .38, .3] },
-  jednorozec: { s: 1, gl: '#ffe08a', star: 1, geo: () => [P(G.sph, '#ffffff', 0, .42, 0, 0, 0, 0, .27, .27, .5), P(G.cylL, '#ffffff', 0, .6, .2, .5, 0, 0, .13, .32, .15), P(G.sph, '#ffffff', 0, .76, .32, .35, 0, 0, .17, .18, .28), P(G.coneL, '#ffe08a', 0, .94, .36, .4, 0, 0, .05, .24, .05), ...eyes2(.075, .78, .38, '#3a2a5a', .045), P(G.box, '#c89aff', 0, .72, .14, .5, 0, 0, .05, .4, .12), P(G.box, '#8ad8ff', 0, .84, .22, .7, 0, 0, .055, .16, .1), P(G.coneL, '#c89aff', 0, .4, -.32, -2.7, 0, 0, .11, .4, .11), ...legs4('#f0ecff', .08, .16, .15, .07, .34), ...legs4('#ffe08a', .08, .03, .15, .085, .06)] }
-};
-const COS = { pet: null, pid: '', x: 0, z: 0, yaw: 0, sp: 0, lt: 0, st: 0, sx: 0, sz: 0, n: 0, au: null, aid: '', bud: 0 };
-function cosPet(id) {
-  if (COS.pid === id) return; COS.pid = id;
-  if (COS.pet) { scene.remove(COS.pet); COS.pet.traverse(o => o.geometry && o.geometry.dispose()); COS.pet = null; }
-  const D = COSPET[id]; if (!D) return;
-  const g = new THREE.Group(), m = new THREE.Mesh(M(D.geo()), MAT.toon); m.castShadow = true; g.add(m); g.userData.D = D;
-  if (D.wing) { const [c, w, d] = D.wing; g.userData.w = [-1, 1].map(s => { const o = new THREE.Mesh(M([P(G.box, c, s * w * .5, 0, 0, 0, 0, 0, w, .025, d), P(G.box, shade(c, 1.25), s * w * .85, 0, -.03, 0, s * .4, 0, w * .5, .02, d * .7)]), MAT.toon); o.position.set(s * .1, .3, -.03); g.add(o); return o; }); }
-  scene.add(g); COS.pet = g; COS.x = hero.position.x - .9; COS.z = hero.position.z + .3;
-}
+// ===== Kosmetika: stopy, aury na zemi a efekty zabití (nic z toho nedává sílu) =====
+const COS = { lt: 0, st: 0, sx: 0, sz: 0, n: 0, au: null, aid: '', bud: 0 };
 function cosAura(s) {
   const id = s.id || ''; if (COS.aid === id) return; COS.aid = id;
   if (COS.au) { scene.remove(COS.au); COS.au.geometry.dispose(); COS.au.material.dispose(); COS.au = null; }
@@ -15515,30 +15543,130 @@ function cosKill(x, y, z, id) {
 function cosTick(t) {
   const dt = clamp(t - COS.lt, 0, .05); COS.lt = t; COS.bud = Math.min(6, COS.bud + dt * 45);
   const show = hero.visible && !HMODEL.custom && (CUR === 'menu' || CUR === 'acc' || CUR === 'hud' || (RUN && !RUN.over)), hx = hero.position.x, hz = hero.position.z;
-  const ps = show ? curSkin('pt') : SKINS.pt[0], as = show ? curSkin('au') : SKINS.au[0], ss = show ? curSkin('st') : SKINS.st[0];
-  cosPet(ps.id); cosAura(as);
+  const as = show ? curSkin('au') : SKINS.au[0], ss = show ? curSkin('st') : SKINS.st[0];
+  cosAura(as);
   if (COS.au) COS.au.position.set(hx, .045, hz);
-  if (COS.pet) {
-    const D = COS.pet.userData.D; let tx, tz;
-    if (RUN) { const a = hero.rotation.y; tx = hx - Math.sin(a) * .7 - Math.cos(a) * .85; tz = hz - Math.cos(a) * .7 + Math.sin(a) * .85; } else { tx = hx - .8; tz = hz + .45; }
-    let dx = tx - COS.x, dz = tz - COS.z, l = Math.hypot(dx, dz); if (l > 9) { COS.x = tx; COS.z = tz; l = 0; }
-    const v = l > .12 ? Math.min(9, l * 3.2) : 0; COS.sp += (v - COS.sp) * Math.min(1, dt * 8);
-    if (l > .01) { COS.x += dx / l * Math.min(l, COS.sp * dt); COS.z += dz / l * Math.min(l, COS.sp * dt); }
-    let ty = RUN ? (COS.sp > .4 ? Math.atan2(dx, dz) : hero.rotation.y) : hero.rotation.y + .25, d = ty - COS.yaw; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; COS.yaw += d * Math.min(1, dt * 7);
-    const mv = Math.min(1, COS.sp / 4), g = COS.pet, hop = D.hop ? Math.abs(Math.sin(t * (3 + mv * 6))) : 0;
-    g.position.set(COS.x, (D.y ? D.y + Math.sin(t * 2.3) * .07 : Math.abs(Math.sin(t * 12)) * .07 * mv) + hop * .16, COS.z); g.rotation.set(mv * .1, COS.yaw, D.y ? 0 : Math.sin(t * 12) * .05 * mv);
-    g.scale.set(1 - hop * .08 + (D.hop ? .08 : 0), 1 + hop * .12 + Math.sin(t * 2.6) * .015, 1 - hop * .08 + (D.hop ? .08 : 0));
-    if (g.userData.w) { const f = Math.sin(t * (6 + mv * 8)) * .6; g.userData.w[0].rotation.z = f; g.userData.w[1].rotation.z = -f; }
-    if (D.gl) glowAdd(COS.x, g.position.y + .35, COS.z, .7 + Math.sin(t * 3) * .06, fcolRaw(D.gl), .3);
-    if (D.fl) { const c = Math.cos(COS.yaw), s = Math.sin(COS.yaw); glowAdd(COS.x - s * .52, g.position.y + .55 + Math.sin(t * 13) * .02, COS.z - c * .52, .42 + Math.sin(t * 17) * .05, fcolRaw(D.fl), .8); }
-    if (D.star && dt && Math.random() < dt * (2 + mv * 7)) { const p = SKA; SKA = null; spk(COS.x + rand(-.2, .2), rand(.2, .6), COS.z + rand(-.2, .2), 0, .5, 0, -.3, .9, .16, fcol('#ffe08a')); SKA = p; }
-  }
   if (ss.id && dt) {
     if (RUN) { const d = Math.hypot(hx - COS.sx, hz - COS.sz); if (d > .42) { if (d < 3) cosStep(ss.id, hx, hz); COS.sx = hx; COS.sz = hz; } }
     else if ((COS.st -= dt) <= 0) { COS.st = .14; const a = t * 1.6; cosStep(ss.id, hx + Math.cos(a) * .75, hz + Math.sin(a) * .55); }
   }
 }
 const fcolRaw = h => { const p = SKA; SKA = null; const c = fcol(h); SKA = p; return c; };
+
+// ---------- i_w_c_satnik.js ----------
+// ===== Šatník: místnost se skříní, velká postava na otáčení a obrázky skinů =====
+const WR = { on: 0, a: 0, drag: 0, idle: 9, box: null, bt: 0, room: null, cache: new Map(), q: [], busy: 0, sc: null, cam: null, rt: null };
+function wardRoom() {
+  if (WR.room) return WR.room;
+  const T = [], GL = [], w1 = '#7a4a2a', w2 = '#a0663a', w3 = '#5a3420', gold = '#ffc84a', b = (c, x, y, z, sx, sy, sz, ry = 0, rz = 0) => T.push(P(G.box, c, x, y, z, 0, ry, rz, sx, sy, sz));
+  // stěna s pruhy a podlaha z prken
+  b('#33306e', 0, 4, -2.7, 26, 12, .1); for (let i = -12; i <= 12; i++) b('#3d3a80', i * .9, 4, -2.63, .4, 12, .04);
+  for (let i = -9; i <= 9; i++) b(i % 2 ? '#6a4630' : '#5e3d2a', i * .8, -.35, .6, .78, .1, 7); b('#241f52', 0, -.12, -2.6, 26, .36, .14);
+  // skříň
+  b('#1f1640', 0, 1.4, -2.3, 3.3, 3.3, .1); for (const s of [-1, 1]) { b(w1, s * 1.68, 1.4, -1.85, .16, 3.5, 1); b(gold, s * 1.68, 1.4, -1.33, .06, 3.3, .03); b(w3, s * .62, 1.2, -1.95, .07, 2.95, .62); }
+  b(w2, 0, 3.12, -1.82, 3.7, .2, 1.1); b(w1, 0, 3.27, -1.82, 3.3, .14, .95); b(gold, 0, 3.02, -1.27, 3.5, .04, .03); b(w2, 0, -.2, -1.82, 3.6, .22, 1.06);
+  for (const s of [-1, 1]) {
+    b(w1, s * 1.14, .32, -1.9, .98, .06, .68); T.push(P(G.cylL, '#d8d2c0', s * 1.14, 2.62, -1.85, 0, 0, Math.PI / 2, .05, 1, .05));
+    // otevřená dvířka se zrcadlem
+    b(w2, s * 2.12, 1.4, -1.05, .95, 3.3, .09, s * -.95); b('#9ad4f4', s * 2.09, 1.45, -1, .68, 2.7, .09, s * -.95);
+    // oblečení na ramínkách
+    const C = s < 0 ? [['#7a2036', '#e8b83a', 1], ['#efe3c8', '#8a5a34', .7], ['#1f6a72', '#bfe8e0', 1.15]] : [['#26346e', '#ffc84a', 1.1], ['#5d3a86', '#d8b8ff', .75], ['#3b5a34', '#c9a050', 1]];
+    C.forEach(([c, t, l], i) => { const x = s * 1.14 + (i - 1) * .32, z = -1.78 + (i % 2) * .08, q = (o, cc, dx, y, dz, sx, sy, sz, rz = 0) => T.push(P(o, cc, x + dx, y, z + dz, 0, .12 * s, rz, sx, sy, sz));
+      q(G.cylL, '#d8c48a', 0, 2.55, 0, .02, .16, .02); q(G.jacket, c, 0, 2.18, 0, .3, .56, .24); q(G.flare, c, 0, 1.92 - .3 * l, 0, .34, .62 * l, .28); q(G.cyl, t, 0, 1.92, 0, .29, .05, .25);
+      for (const k of [-1, 1]) { q(G.sph, shade(c, 1.12), k * .13, 2.36, 0, .13, .13, .16); q(G.cylL, shade(c, .85), k * .165, 2.06, .02, .085, .6, .1, k * .1); q(G.cylL, t, k * .195, 1.79, .02, .095, .05, .11); }
+      q(G.box, t, 0, 2.15, .125, .035, .5, .02); q(G.sph, t, 0, 2.42, .05, .17, .07, .17); });
+    // boty a krabice dole
+    for (const k of [-1, 1]) { T.push(P(G.box, s < 0 ? '#4a2c1a' : '#2c3052', s * 1.14 + k * .13, .47, -1.75, 0, 0, 0, .15, .26, .17)); T.push(P(G.box, s < 0 ? '#5e3a22' : '#3a4070', s * 1.14 + k * .13, .4, -1.64, 0, 0, 0, .15, .12, .32)); }
+    b(s < 0 ? '#c84a6a' : '#3a8ac8', s * 1.14, .05, -1.8, .7, .34, .5); b(gold, s * 1.14, .05, -1.54, .1, .34, .02);
+  }
+  for (let i = 0; i < 9; i++) GL.push(P(G.sphL, '#ffe6a0', (i - 4) * .38, 3.12, -1.24, 0, 0, 0, .11, .11, .11));
+  const g = WR.room = new THREE.Group(), m = new THREE.Mesh(M(T), MAT.toon); m.receiveShadow = true; g.add(m, new THREE.Mesh(M(GL), MAT.glow)); g.visible = false; scene.add(g); return g;
+}
+function wardWorld(v) { if (GROUND.mesh) GROUND.mesh.visible = v; AMBS.mesh.visible = v; for (const d of DEC.list) d.mesh.visible = v; for (const d of DETS.list) d.mesh.visible = v && DETS.on; if (WR.room) WR.room.visible = !v; }
+function wardOff() { WR.on = 0; wardWorld(true); }
+function wardTick(dt, now) {
+  if (CUR !== 'acc') { if (WR.on) wardOff(); return; }
+  if (!WR.on) { WR.on = 1; WR.a = 0; WR.idle = 9; WR.bt = 0; wardRoom(); }
+  wardWorld(false);
+  // postava se sama lehce natáčí, prstem ji otočíš dokola
+  if (!WR.drag) { WR.idle += dt; if (WR.idle > 2.5) { const t = Math.sin(now / 2600) * .5; let d = t - WR.a; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; WR.a += d * Math.min(1, dt * 2); } }
+  if (!(WR.bt-- > 0)) { WR.bt = 15; const r = $('accStage').getBoundingClientRect(); if (r.height > 60) WR.box = r; }
+  const B = WR.box || { left: 0, width: VW, top: 60, height: VH * .5 }, vis = 2 * Math.tan(camera.fov * Math.PI / 360), r = Math.max(2.75 * VH / (B.height * vis), 2.2 * VH / (B.width * vis));
+  camera.position.set(0, 1.25 + r * .1, r); camera.lookAt(0, 1.12, 0);
+  camera.setViewOffset(VW, VH, VW / 2 - (B.left + B.width / 2), VH / 2 - (B.top + B.height / 2), VW, VH);
+}
+{ const st = $('accStage'); let x = 0;
+  st.addEventListener('pointerdown', e => { WR.drag = 1; x = e.clientX; try { st.setPointerCapture(e.pointerId); } catch (q) { } });
+  st.addEventListener('pointermove', e => { if (!WR.drag) return; WR.a += (e.clientX - x) * .012; x = e.clientX; WR.idle = 0; });
+  for (const k of ['pointerup', 'pointercancel']) st.addEventListener(k, () => { WR.drag = 0; WR.idle = 0; }); }
+// ----- obrázky na kartách -----
+function wrKey(k, s) { const eq = SAVE.eq || {}, b = i => { const it = itemById(eq[i]); return it ? it.b + '.' + it.r : ''; }; return k + '|' + SAVE.char + '|' + s.id + '|' + (k === 'ar' ? b('head') + ',' + b('body') : k === 'wh' ? b('lamp') : ''); }
+function wrArt(k, s) {
+  if ((k === 'ch' || k === 'ar' || k === 'wh') && renderer && !HMODEL.custom) {
+    const key = wrKey(k, s), u = WR.cache.get(key);
+    if (u) return `<span class="wra" style="background-image:url(${u})"></span>`;
+    if (u !== '') { if (!WR.q.some(q => q.key === key)) WR.q.push({ key, k, s }); return `<span class="wra ld" data-wk="${esc(key)}"></span>`; }
+  }
+  const c = s.sw || (s.r ? [...s.r, s.g] : null);
+  return `<span class="wra">${c ? `<i class="wro ${k}" style="--x:${c[0]};--y:${c[1]};--z:${c[2] || c[1]}"></i>` : '<i class="wro no"></i>'}</span>`;
+}
+function wrPump() { if (WR.busy || !WR.q.length) return; WR.busy = 1; requestAnimationFrame(wrNext); }
+async function wrNext() {
+  // nejdřív karty, které jsou zrovna vidět
+  const B = $('accBody').getBoundingClientRect(), vis = q => { const e = [...document.querySelectorAll('[data-wk]')].find(e => e.dataset.wk === q.key); if (!e) return 0; const r = e.getBoundingClientRect(); return r.bottom > B.top + 4 && r.top < B.bottom - 4 ? 2 : 1; };
+  if (CUR !== 'acc' || RUN) { WR.q.length = 0; WR.busy = 0; return; }
+  let i = WR.q.findIndex(q => vis(q) === 2); if (i < 0) i = 0; const q = WR.q.splice(i, 1)[0]; let u = '';
+  QM.hold = performance.now() + 1500;
+  try { u = await wrShot(q.k, q.s); } catch (e) { console.warn('šatník', e); }
+  WR.cache.set(q.key, u); for (const e of document.querySelectorAll('[data-wk]')) if (e.dataset.wk === q.key) { e.classList.remove('ld'); if (u) e.style.backgroundImage = `url(${u})`; }
+  WR.busy = 0; if (WR.q.length) setTimeout(wrPump, 30);
+}
+const WRW = 150, WRH = 216;
+async function wrShot(k, s) {
+  if (!WR.sc) {
+    WR.sc = new THREE.Scene(); WR.cam = new THREE.PerspectiveCamera(26, WRW / WRH, .05, 40); WR.rt = new THREE.WebGLRenderTarget(WRW, WRH, { samples: 4 }); WR.rt.texture.colorSpace = THREE.SRGBColorSpace;
+    const amb = new THREE.HemisphereLight(0xfff1d8, 0x4a3a52, 2.4), L = [[0xfff6e8, 3.2, 2, 3, 4], [0xa8d0ff, 2.6, -3, 2.5, -3], [0xffc890, 1.1, -3, -1, 2]].map(([c, p, x, y, z]) => { const l = new THREE.DirectionalLight(c, p); l.position.set(x, y, z); return l; }); WR.sc.add(amb, ...L);
+  }
+  const root = new THREE.Group(); let S = null; WR.sc.add(root);
+  const add = (l, mat) => { if (l && l.length) root.add(new THREE.Mesh(M(l), mat)); };
+  if (k === 'ch') {
+    const c = CHAR[SAVE.char] || CHARS[0]; let look = c.look;
+    if (s.c) look = Object.assign({}, look, { c: Object.assign({}, look.c || {}, s.c), gt: s.gt }); if ((skD(s) || {}).back) look = Object.assign({}, look, { back: 'none' });
+    const h = buildHero(Object.assign({}, look, { held: null })); if (h.userData.light && h.userData.light.parent) h.userData.light.parent.remove(h.userData.light);
+    const live = SKLIVE; SKLIVE = null;
+    try {
+      root.add(h); h.rotation.y = .38; buildSkinParts(h, s); S = SKLIVE; if (S) { S.h = h; for (const o of S.all) if (o.parent === scene) root.add(o); }
+      for (let i = 0; i < 24; i++) { animHero(h, 3 + i / 30, 0, 1 / 30); if (S) animSkinParts(h.userData, 3 + i / 30); }
+      if (S) for (const o of S.all) if (o.parent === root) o.visible = o !== S.ring;
+    } finally { SKLIVE = live; }
+    WR.cam.position.set(0, 1.3, 5.1); WR.cam.lookAt(0, .9, 0);
+  } else {
+    if (k === 'ar') {
+      const eq = SAVE.eq || {}, g = x => { const it = itemById(eq[x]); return it ? { r: Math.max(2, it.r), b: it.b || 0 } : { r: 3, b: 2 }; }, G2 = buildGearParts({ head: g('head'), body: g('body') });
+      if (s.r) skinGear(G2, s); add(G2.B, MAT.toon); add(G2.BG, MAT.glow); for (const a of G2.anim || []) for (const [l, m] of [[a.list, MAT.toon], [a.glist, MAT.glow]]) if (l && l.length) { const o = new THREE.Mesh(M(l), m); o.position.set(a.cx, a.cy, a.cz); root.add(o); }
+      root.rotation.y = .45;
+    } else {
+      const it = itemById((SAVE.eq || {}).lamp), G2 = buildGearParts({ hand: handItem(it ? { lamp: { r: it.r, b: it.b || 0 } } : {}, SAVE.char) });
+      whApply(G2.OH, G2.OHG, G2.ohKind, s); add(G2.OH, MAT.toon); add(G2.OHG, MAT.glow); root.rotation.set(0, .7, -.32);
+    }
+    root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root), c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()), t = Math.tan(13 * Math.PI / 180), d = Math.max(z.y / 2 / t, z.x / 2 / (t * WRW / WRH)) * 1.12 + z.z / 2;
+    WR.cam.position.set(c.x, c.y + d * .12, c.z + d); WR.cam.lookAt(c);
+  }
+  const prev = [renderer.getRenderTarget(), renderer.getClearColor(new THREE.Color()), renderer.getClearAlpha(), renderer.shadowMap.enabled];
+  const back = () => { renderer.setRenderTarget(prev[0]); renderer.setClearColor(prev[1], prev[2]); renderer.shadowMap.enabled = prev[3]; };
+  // nové shadery se připraví mimo snímek, ať se obraz nezasekne
+  renderer.setRenderTarget(WR.rt); renderer.shadowMap.enabled = false; let w = null; try { w = renderer.compileAsync(WR.sc, WR.cam); } catch (e) { } back(); if (w) await Promise.race([w, new Promise(r => setTimeout(r, 1500))]);
+  const px = new Uint8Array(WRW * WRH * 4);
+  renderer.setRenderTarget(WR.rt); renderer.setClearColor(0x000000, 0); renderer.shadowMap.enabled = false;
+  try { renderer.clear(); renderer.render(WR.sc, WR.cam); renderer.readRenderTargetPixels(WR.rt, 0, 0, WRW, WRH, px); } finally { back(); }
+  if (S) { const live = SKLIVE; SKLIVE = S; clearSkin(); SKLIVE = live; }
+  WR.sc.remove(root); root.traverse(o => o.geometry && o.geometry.dispose());
+  const cv = document.createElement('canvas'); cv.width = WRW; cv.height = WRH; const cx = cv.getContext('2d'), im = cx.createImageData(WRW, WRH);
+  for (let y = 0; y < WRH; y++) im.data.set(px.subarray((WRH - 1 - y) * WRW * 4, (WRH - y) * WRW * 4), y * WRW * 4);
+  // sčítané záře nemají průhlednost: doplní se z jasu
+  const D = im.data; for (let i = 0; i < D.length; i += 4) { const m = Math.max(D[i], D[i + 1], D[i + 2]); if (m > D[i + 3]) D[i + 3] = m; }
+  cx.putImageData(im, 0, 0); return cv.toDataURL('image/png');
+}
 
 // ---------- i_x_meta.js ----------
 // ===== Postavy a úspěchy =====
@@ -15688,7 +15816,7 @@ $('bAch').onclick = () => { sfx('click'); achOpen(); };
 // ----- Výběr postavy -----
 let charSel = null;
 // Vzhled postavy + nasazená výbava (čepice nahradí vlastní pokrývku hlavy)
-function eqLook() { if (CHMODE === 'new' || (CUR === 'chars' && charSel !== SAVE.char)) return {}; const eq = {}; for (const sl of GSLOTS) { const it = SAVE.inv.find(i => i.id === SAVE.eq[sl]); if (it) eq[sl] = { r: it.r, b: it.b || 0 }; } return eq; }
+function eqLook() { if (CUR === 'acc' && accTab === 'ch' || CHMODE === 'new' || (CUR === 'chars' && charSel !== SAVE.char)) return {}; const eq = {}; for (const sl of GSLOTS) { const it = SAVE.inv.find(i => i.id === SAVE.eq[sl]); if (it) eq[sl] = { r: it.r, b: it.b || 0 }; } return eq; }
 function applyLook(cid) {
   const c = CHAR[cid] || CHARS[0], bare = !HMODEL.custom && !!eqLook().head, sk = curSkin('ch'), key = c.id + (bare ? ':b' : '') + '|' + sk.id;
   if (hero.userData.lookId === key) { syncGearLook(); syncHeld(...heldFor(c.id)); return; }
@@ -16827,7 +16955,12 @@ Materiály|Materials
 Zbraň|Weapon
 Efekty|Effects
 Vzhled a odměny|Looks and rewards
-Skiny, mazlíčci, aury a tituly|Skins, pets, auras and titles
+Skiny, efekty, tituly a odměny|Skins, effects, titles and rewards
+Šatník|Wardrobe
+Oblečení|Outfit
+Skin|Skin
+Úroveň # z #|Level # of #
+Předchozí|Previous
 Hvězdy, zbraně, typy poškození a aspekty|Stars, weapons, damage types and aspects
 Specializace a zbraně tvojí classy|Specializations and weapons of your class
 Zbraně, předměty, bossové a statistiky|Weapons, items, bosses and statistics`.split('\n')) { const [c, e] = q.split('|'); if (EN[c] === undefined) EN[c] = e; }
@@ -16904,7 +17037,7 @@ function frame(now) {
   let dt = Math.min(.05, evenMs(ms) / 1000); lastT = now;
   qmTick(ms, !document.hidden && !(RUN && RUN.paused) && (RUN || CUR === 'menu' || CUR === 'maps' || CUR === 'chars' || CUR === 'acc'));
   if (RUN) {
-    runSaveTick(now);
+    if (WR.on) wardOff(); runSaveTick(now);
     if (RUN.paused) preStep(); else { dt *= sloStep(dt); updateRun(dt * RUN.speed); }
     renderRun(RUN.paused ? 0 : dt); trimUploads();
     updateHud();
@@ -16915,21 +17048,22 @@ function frame(now) {
     if (HID3.has(CUR) || CUR === 'tree' && $('tree').classList.contains('tf')) return;
     menuA += dt * .25;
     const chs = CUR === 'chars' || CUR === 'acc' || CUR === 'tree', r = 6.4 * clamp(1.6 / (VW / VH), 1, 1.5) * (CUR === 'tree' ? 1.45 : chs ? 1.35 : 1); PODIUM.visible = true; PODR.rotation.y = now / 4000; heroOutline();
-    { const q = 1 - Math.exp(-dt * 7); MV.r += (r - MV.r) * q; MV.y += ((chs ? 1.9 : 2.3) - MV.y) * q; MV.o += ((chs ? .345 : CUR === 'menu' ? .19 : 0) - MV.o) * q; } // kamera mezi obrazovkami přejede, neskočí
+    { const q = 1 - Math.exp(-dt * 7); MV.r += (r - MV.r) * q; MV.y += ((chs ? 1.9 : 2.3) - MV.y) * q; MV.o += ((chs ? .345 : CUR === 'menu' ? VH < 700 ? .09 : .19 : 0) - MV.o) * q; } // kamera mezi obrazovkami přejede, neskočí
     camera.position.set(Math.sin(menuA) * MV.r, MV.y, Math.cos(menuA) * MV.r);
     camera.lookAt(0, 1.05, 0);
     const land = VW > VH * 1.25 && (CUR === 'menu' || chs);
     if (CUR === 'acc') updateFx3(dt);
     if (land) camera.setViewOffset(VW, VH, VW * .2, 0, VW, VH); else camera.setViewOffset(VW, VH, 0, VH * MV.o, VW, VH);
+    wardTick(dt, now);
     scene.fog && (scene.fog.near = 8, scene.fog.far = 40);
-    hero.rotation.y = 0;
+    hero.rotation.y = CUR === 'acc' ? WR.a : 0;
     menuIdle(dt); if (hero.userData.atk) hero.userData.atk = Math.max(0, hero.userData.atk - dt * 2.6);
     animHeroAny(hero, now / 1000, 0, dt);
     hero.userData.light.intensity = 3 * (1 + Math.sin(now / 90) * .04);
     shadowFollow(0, 0, 7);
     CAM.x = 0; CAM.z = 0; updateAmbient(dt, now / 1000);
     SWAY.uTime.value = now / 1000;
-    glowBegin(); hero.userData.core.getWorldPosition(_v); glowAdd(_v.x, _v.y, _v.z, 1.4 + Math.sin(now / 90) * .06, GC.lantern, .6); gearGlows(now / 1000); skinAura(now / 1000); for (const g of DEC.glows) glowAdd(g[0], g[1], g[2], 1.6 * g[3], g[4], .32); glowEnd();
+    glowBegin(); hero.userData.core.getWorldPosition(_v); glowAdd(_v.x, _v.y, _v.z, 1.4 + Math.sin(now / 90) * .06, GC.lantern, .6); gearGlows(now / 1000); skinAura(now / 1000); if (CUR !== 'acc') for (const g of DEC.glows) glowAdd(g[0], g[1], g[2], 1.6 * g[3], g[4], .32); glowEnd();
     octx.clearRect(0, 0, VW, VH);
     renderer.render(scene, camera);
   }
@@ -16955,7 +17089,7 @@ function start(data) {
     $('bootMsg').innerHTML = 'The game failed to start. Your browser may not support WebGL.<pre>' + esc(e && e.stack || e) + '</pre>';
   }
 }
-window.__sv = { ANA, openLevelUp, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, cosPet, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
+window.__sv = { ANA, openLevelUp, GSLOT, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
   step(n, dt = 1 / 30, auto = true) {
     for (let i = 0; i < n; i++) {
       if (!RUN || RUN.over) break;
@@ -17020,7 +17154,7 @@ function gearStyMigrate(s) { let ch = false; for (const it of s.inv || []) if (i
 const kindOk = it => it.s !== 'lamp' || kindsOf().includes(itemKind(it));
 // zbraň, kterou classa neunese, se zdarma promění v jinou se stejnou vzácností a úrovní
 function gearKindMigrate(s) {
-  if (!s.char || !CLASS_KIND[s.char] || s.gkd === s.char) return false; s.gkd = s.char; const L = CLASS_KIND[s.char].split(' '), all = new Set(kindsOf(s.char, true)); specList(s.char).forEach(q => { if (SPEC_KIND[q.id]) SPEC_KIND[q.id].split(' ').forEach(k => all.add(k)); }); let ch = false;
+  if (!s.char || !CLASS_KIND[s.char] || s.gkd === s.char + ':2') return false; s.gkd = s.char + ':2'; const L = CLASS_KIND[s.char].split(' '), all = new Set(kindsOf(s.char, true)); specList(s.char).forEach(q => { if (SPEC_KIND[q.id]) SPEC_KIND[q.id].split(' ').forEach(k => all.add(k)); }); let ch = false;
   for (const it of s.inv || []) { if (!it || it.s !== 'lamp' || all.has(itemKind(it))) continue; ch = true; const eq = s.eq && s.eq.lamp === it.id, k = eq ? L[0] : L[it.id % L.length], c = GSLOT.lamp.bases.map((B, i) => i).filter(i => (GSLOT.lamp.bases[i][3] || 'lantern') === k); it.b = c[it.id % c.length]; const nb = GSLOT.lamp.bases[it.b]; it.main = [nb[1], r4(nb[2] * RAR[it.r].m * (1 + it.ml * .08))]; }
   return ch || true;
 }
@@ -17119,9 +17253,10 @@ function itemArt(it) {
   if (u === null) gearIconQueue(it);
   return `<span class="ii ${u ? 'gi3' : ''}" data-gk="${k}"${u ? ` style="background-image:url(${u})"` : ''}>${icon(itemIc(it))}</span>`;
 }
+const rPips = r => `<span class="rpi">${'<i></i>'.repeat(r + 1)}</span>`;
 function tileHtml(it, extra = '') {
   const R = RAR[it.r];
-  return `<button class="itile ${extra}" data-id="${it.id}" style="--rc:${R.c}" aria-label="${esc(R.n + ' ' + itemName(it))}">${itemArt(it)}${it.lv ? `<b>+${it.lv}</b>` : ''}${isEquipped(it) ? `<i class="eqm">${icon('check')}</i>` : ''}${it.lock ? `<i class="lk">${icon('lock')}</i>` : ''}${it.nw ? '<i class="nw"></i>' : ''}</button>`;
+  return `<button class="itile r${it.r} ${extra}" data-id="${it.id}" style="--rc:${R.c}" aria-label="${esc(R.n + ' ' + itemName(it))}">${itemArt(it)}${rPips(it.r)}${it.lv ? `<b>+${it.lv}</b>` : ''}${isEquipped(it) ? `<i class="eqm">${icon('check')}</i>` : ''}${it.lock ? `<i class="lk">${icon('lock')}</i>` : ''}${it.nw ? '<i class="nw"></i>' : ''}</button>`;
 }
 const sortItems = l => l.slice().sort((a, b) => b.r - a.r || b.lv - a.lv || GSLOTS.indexOf(a.s) - GSLOTS.indexOf(b.s) || b.id - a.id);
 function gearOpen() { GUI.item = null; GUI.fuse = []; renderGear(); showScreen('gear'); }
@@ -17134,7 +17269,7 @@ function renderGear() {
   $('gearWallet').innerHTML = walletHtml();
   $('eqRow').innerHTML = GSLOTS.map(s => {
     const it = itemById(SAVE.eq[s]), G0 = GSLOT[s];
-    return it ? `<button class="eqs on" data-id="${it.id}" style="--rc:${RAR[it.r].c}">${itemArt(it)}${it.lv ? `<b>+${it.lv}</b>` : ''}<small>${esc(G0.n)}</small></button>`
+    return it ? `<button class="eqs on r${it.r}" data-id="${it.id}" style="--rc:${RAR[it.r].c}">${itemArt(it)}${it.lv ? `<b>+${it.lv}</b>` : ''}<small>${esc(G0.n)}</small></button>`
       : `<button class="eqs" data-slot="${s}"><span class="ii">${icon(G0.ic)}</span><small>${esc(G0.n)}</small></button>`;
   }).join('');
   { const g = gearSet(); $('eqSum').innerHTML = (g ? `<span class="gset${g.v ? ' on' : ''}">${icon(STY[g.k].ic)}<em>${STY[g.k].n}</em> ${Math.min(5, g.n)}/${g.n < 3 ? 3 : 5}${g.v ? ' <i>+' + Math.round(g.v * 100) + ' %</i>' : ''}</span>` : `<span class="gset">${icon('chest')}${Object.keys(SAVE.eq).length} / 10</span>`) + '<button class="btn" id="eqSumB">Souhrn</button>'; $('eqSumB').onclick = () => { sfx('click'); gearSum(); }; }
@@ -17150,7 +17285,7 @@ function renderGear() {
     const sel = GUI.fuse.map(itemById), r = sel.length ? sel[0].r : -1;
     const cand = sortItems(SAVE.inv.filter(i => !i.lock && !isEquipped(i) && i.r < 5 && (r < 0 || i.r === r))).reverse();
     body.innerHTML = `<p class="ghelp">Vyber 3 předměty stejné vzácnosti a slouč je do 1 předmětu vyšší vzácnosti. Typ výbavy určí první vybraný, vylepšení se zachová to nejvyšší.</p>
-      <div class="fslots">${[0, 1, 2].map(i => sel[i] ? tileHtml(sel[i], 'fs') : '<span class="fempty"></span>').join('')}<span class="farr">${icon('dash')}</span>${r >= 0 ? `<span class="fres" style="--rc:${RAR[r + 1].c}"><span class="ii">${icon(itemIc(sel[0]))}</span><small>${esc(RAR[r + 1].n)}</small></span>` : '<span class="fempty"></span>'}</div>
+      <div class="fslots">${[0, 1, 2].map(i => sel[i] ? tileHtml(sel[i], 'fs') : '<span class="fempty"></span>').join('')}<span class="farr">${icon('dash')}</span>${r >= 0 ? `<span class="fres r${r + 1}" style="--rc:${RAR[r + 1].c}"><span class="ii">${icon(itemIc(sel[0]))}</span><small>${esc(RAR[r + 1].n)}</small></span>` : '<span class="fempty"></span>'}</div>
       ${r >= 2 && sel.length ? `<p class="ghelp">Cena sloučení: <span class="cost">${costHtml(fuseCost(r + 1, sel[0].s))}</span></p>` : ''}
       <div class="gact"><button class="btn ghost" id="fAuto">Vybrat automaticky</button><button class="btn pri" id="fGo" ${sel.length === 3 && (r < 2 || canPay(fuseCost(r + 1, sel[0].s))) ? '' : 'disabled'}>${icon('fuse')}Sloučit</button></div>
       ${cand.length ? `<div class="igrid">${cand.map(i => tileHtml(i, GUI.fuse.includes(i.id) ? 'sel' : '')).join('')}</div>` : '<p class="gempty">Nemáš dost volných předmětů. Nasazené a zamčené předměty se slučovat nedají.</p>'}`;
@@ -17183,7 +17318,7 @@ function renderItem(title) {
   const nAf = it.af.length, eqd = isEquipped(it), upc = upCost(it), rrc = rerollCost(it), maxed = it.lv >= R.max;
   const cur = itemById(SAVE.eq[it.s]);
   $('itemPan').innerHTML = `${title ? `<p class="itop">${esc(title)}</p>` : ''}
-    <div class="ihead" style="--rc:${R.c}">${itemArt(it)}<div><h2>${esc(itemName(it))}</h2><small>${it.u ? 'Relikvie' : esc(R.n)} · ${esc(itemType(it))} · +${it.lv} / ${R.max}</small></div></div>
+    <div class="ihead" style="--rc:${R.c}">${itemArt(it)}<div><h2>${esc(itemName(it))}</h2><small><span class="rtag r${it.r}">${it.u ? 'Relikvie' : esc(R.n)}</span> ${esc(itemType(it))} · +${it.lv} / ${R.max}</small></div></div>
     <ul class="istats${st.length > 6 ? ' two' : ''}">${st.map(([k, v], i) => {
       const isU = i > nAf, isA = i >= 1 && i <= nAf;
       return `<li class="${i === 0 ? 'main' : isU ? 'uq' : ''} ${GUI.reroll && isA ? 'rr' : ''}" ${GUI.reroll && isA ? `data-af="${i - 1}"` : ''}>${GUI.reroll && isA ? icon('reroll') : ''}${esc(fxText([[k, v]]))}</li>`;

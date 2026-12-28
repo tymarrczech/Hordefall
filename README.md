@@ -16,7 +16,7 @@ Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v pro
 - výbava v šesti vzácnostech a na deseti místech, vidět přímo na postavě jako brnění
 - runy a 22 runových slov, 44 aspektů legendární výbavy, mistrovství zbraní i typů poškození
 - pakty, které výpravu ztíží za lepší odměny, a týdenní výzvy
-- nekonečná úroveň účtu se skiny postavy, brnění, zbraní a schopností, s mazlíčky, stopami a aurami
+- nekonečná úroveň účtu se skiny postavy, brnění, zbraní a schopností, se stopami a aurami
 - víc účtů na jednom zařízení, za jinou classu se hraje v nové hře
 
 ## Spuštění
