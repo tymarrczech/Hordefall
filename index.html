@@ -1117,6 +1117,8 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 .evnx{text-align:center;margin:0;color:#d9b8ff;font-weight:800}.fev u .ico{width:12px;height:12px;vertical-align:-1px}
 .gupi{position:absolute;left:2px;top:2px;width:19px;height:19px;display:block;z-index:2;filter:drop-shadow(0 1px 1px #000a)}.gupi svg{width:100%;height:100%;display:block;fill:#4dff5a;stroke:#07310c;stroke-width:2.4;stroke-linejoin:round;paint-order:stroke}
 #gearUp{display:none;left:5px;top:4px;width:22px;height:22px}#gearUp.on{display:block}.gupl{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;color:#7dff86;font-weight:800;font-size:14px}.gupl .gupi{position:static;flex:none}
+#gSub.gsal{display:grid!important;grid-template-columns:min-content minmax(0,1fr) minmax(0,1.32fr) minmax(0,1fr)!important;gap:6px!important;align-items:center;border:0!important;background:none!important;padding:0!important;box-shadow:none!important}#gSub.gsal small{font-weight:800;color:#aebcf5;font-size:12.5px;line-height:1.05;text-align:left;padding-right:2px}#gSub.gsal .btn{width:auto!important;min-width:0;min-height:40px;height:40px;padding:2px 4px!important;font-size:13px!important;display:flex;align-items:center;justify-content:center;gap:4px;border-color:var(--rc)!important;color:var(--rc)!important}#gSub.gsal .btn b{color:#fff;font:800 13px 'Baloo 2',sans-serif}#gSub.gsal .nil{opacity:.5}
+.bst.bev{background:#a24bf0!important;color:#fff!important}
 </style>
 
 <script>
@@ -1669,7 +1671,7 @@ const PATS = [
   [/^· (.+)$/, m => '· ' + trS(m[1])],
   [/^Evoluce v truhle s předmětem (.+)$/, m => `Evolves in a chest with ${trS(m[1])}`],
   [/^Obtížnost (.+) odemkneš dokončením mapy na obtížnosti (.+)$/, m => `Unlock ${trS(m[1])} by completing the map on ${trS(m[2])}`],
-  [/^Všechny volné (\S+) předměty se rozeberou na materiály\. Nasazené a zamčené zůstanou\.$/, m => `All free ${trS(m[1])} items will be salvaged for materials. Equipped and locked items stay.`],
+  [/^Všechny volné (\S+) předměty se rozeberou na materiály\. Nasazené a zamčené zůstanou, stejně jako nejlepší předmět se zelenou šipkou v každém slotu\.$/, m => `All free ${{ 'běžné': 'common', 'neobvyklé': 'uncommon', 'vzácné': 'rare' }[m[1]] || ''} items will be salvaged for materials. Equipped and locked items stay, and so does the best green-arrow item for each slot.`],
   [/^dostaneš zpět ([\d ,]+) zlata(?: a (\d+) úlom(?:ků|ky|ek))?( i vložené suroviny)? a můžeš strom postavit znovu\.$/, m => `you get back ${enNum(m[1])} gold${m[2] ? ' and ' + m[2] + ' shards' : ''}${m[3] ? ' and the resources you spent' : ''} and can build the tree again.`],
   [/^odemkni postavu (.+)$/, m => `unlock the character ${trS(m[1])}`],
   [/^obtížnost (.+)$/, m => `${trS(m[1])} difficulty`],
@@ -5676,7 +5678,10 @@ rudapoust: 'UklGRmphAABXRUJQVlA4IF5hAACQ0wGdASocAnYCPpFGnUslo7Y5JXTaEyASCWNL2LDf
 // Každá položka má text anglicky (hlavní jazyk) a česky.
 // i: [ikona z IC, text anglicky, text česky] — angličtina je hlavní jazyk hry, čeština je překlad
 const NEWS = [
-  { v: 38, ver: '1.6.2', d: '2026-12-29', i: [
+  { v: 40, ver: '1.6.2 Beta', d: '2026-12-29', i: [
+    ['star', 'Fixed: the item a weapon needs to evolve sometimes never showed up. It is now offered more often as the weapon levels up, and always, even if it is missing from your active build.', 'Opraveno: předmět, který zbraň potřebuje k evoluci, se někdy vůbec neukázal. Teď chodí tím častěji, čím vyšší má zbraň úroveň, a to i když v aktivním buildu chybí.'],
+    ['book', 'The build editor marks the items your weapons need to evolve.', 'Editor buildu označí předměty, které tvoje zbraně potřebují k evoluci.'],
+    ['jacket', 'You can now salvage all rare (blue) gear at once. Each button shows how many items will go. Equipped and locked items stay, and so does the best upgrade for each slot.', 'Hromadně teď rozebereš i vzácnou (modrou) výbavu. Na tlačítku vidíš, kolika předmětů se to týká. Nasazené a zamčené předměty zůstanou, stejně jako nejlepší vylepšení pro každý slot.'],
     ['hourglass', 'Runs last 20 minutes again.', 'Výpravy zase trvají 20 minut.'],
     ['chest', 'Chests work the way they used to: they drop from elites and guardians, and a weapon evolves as soon as it is ready and you open one.', 'Truhly fungují jako dřív: padají z elit a strážců a zbraň se vyvine, jakmile je připravená a nějakou otevřeš.'],
     ['jacket', 'A green arrow marks gear that is much better than what you have equipped. You will see it on the item, on its slot and on the Gear button.', 'Zelená šipka označí výbavu, která je značně lepší než ta nasazená. Uvidíš ji na předmětu, na jeho slotu i na tlačítku Výbava.']
@@ -16996,16 +17001,22 @@ function lvlOptions() {
   for (const w of RUN.W) if (!w.evo && w.lvl < 8) pool.push({ t: 'w', id: w.id, wt: 3 });
   if (RUN.W.length < wSlots) for (const id of curKit()) if (!RUN.W.find(w => w.id === id) && !RUN.ban.has(id)) pool.push({ t: 'w', id, wt: RUN.B['rl_' + rKey(id)] ? 12 : RUN.B['rd_' + rKey(id)] ? 5 : styOf[id] === mySty ? 3 : CBC[RUN.ch.id].some(c => (c.a === id || c.b === id) && RUN.W.some(x => x.id === (c.a === id ? c.b : c.a))) ? 1.6 : .5 });
   for (const id in RUN.PS) if (RUN.PS[id] < PASS[id].max) pool.push({ t: 'p', id, wt: 2.2 });
-  if (Object.keys(RUN.PS).length < pSlots) for (const id in PASS) if (!(id in RUN.PS) && !RUN.ban.has('p_' + id)) pool.push({ t: 'p', id, wt: 1 });
+  // předměty, které chybí mým zbraním k evoluci: čím vyšší úroveň zbraně, tím častěji; od 6. úrovně zbraně i nad limit míst
+  const nd = {}; for (const w of RUN.W) { const E = !w.evo && WEAP[w.id].evo; if (E && !(RUN.PS[E[0]] > 0)) nd[E[0]] = Math.max(nd[E[0]] || 0, w.lvl); }
+  const free = Object.keys(RUN.PS).length < pSlots;
+  for (const id in PASS) if (!(id in RUN.PS) && !RUN.ban.has('p_' + id) && (free || nd[id] >= 6)) pool.push({ t: 'p', id, wt: nd[id] ? nd[id] >= 7 ? 14 : nd[id] >= 5 ? 8 : nd[id] >= 3 ? 4 : 2 : 1 });
   // aktivní build: nabídne se jen to, co si hráč vybral (věci, které už máš, jdou vylepšovat vždy)
-  const bl = bldCur(); if (bl) for (let i = pool.length - 1; i >= 0; i--) { const o = pool[i], own = o.t === 'w' ? RUN.W.some(w => w.id === o.id) : o.id in RUN.PS; if (!own && !bl[o.t].includes(o.id)) pool.splice(i, 1); }
+  const bl = bldCur(); if (bl) for (let i = pool.length - 1; i >= 0; i--) { const o = pool[i], own = o.t === 'w' ? RUN.W.some(w => w.id === o.id) : o.id in RUN.PS; if (!own && !bl[o.t].includes(o.id) && !(o.t === 'p' && nd[o.id])) pool.splice(i, 1); }
   const out = [];
+  // pojistka: zbraň má aspoň 6. úroveň a její předmět se už dvakrát neukázal
+  { const L = pool.filter(o => o.t === 'p' && nd[o.id] >= 6).sort((a, b) => nd[b.id] - nd[a.id]); if (!L.length) RUN.ndN = 0; else if ((RUN.ndN || 0) >= 2) out.push(pool.splice(pool.indexOf(L[0]), 1)[0]); }
   while (out.length < S.choices && pool.length) {
     let tot = 0; for (const o of pool) tot += o.wt;
     let r = rr() * tot, k = 0;
     for (; k < pool.length; k++) { r -= pool[k].wt; if (r <= 0) break; }
     out.push(pool.splice(Math.min(k, pool.length - 1), 1)[0]);
   }
+  RUN.ndN = out.some(o => o.t === 'p' && nd[o.id] >= 6) ? 0 : (RUN.ndN || 0) + 1;
   // vše vylepšené: zlato nebo léčení, a k tomu volba „vždy“ na zbytek výpravy
   if (!out.length) { out.push({ t: 'gold' }, { t: 'heal' }, { t: 'gold', auto: 1 }, { t: 'heal', auto: 1 }); out.fb = true; }
   return out;
@@ -17299,7 +17310,7 @@ $('nyEv').onclick = () => { sfx('click'); toast('Na Nový rok dorazí speciáln�
 const runKey = id => saveKey(id || PROF.cur) + '_run';
 let runSaveT = 0, contAsked = false;
 const RS_SCAL = ['t', 'level', 'xp', 'next', 'pendLv', 'kills', 'ax', 'gold', 'shards', 'wave', 'spawnAcc', 'swarmT', 'freezeT', 'haste', 'crateT', 'ult', 'revives', 'rerolls', 'skips', 'banishes',
-  'dmgTotal', 'bossKills', 'lastBoss', 'finalSpawned', 'minis', 'frzN', 'heals', 'chests', 'evos', 'frz', 'autoLv', 'chT', 'evk', 'evl', 'rxN', 'evC', 'dyN'];
+  'dmgTotal', 'bossKills', 'lastBoss', 'finalSpawned', 'minis', 'frzN', 'heals', 'chests', 'evos', 'frz', 'autoLv', 'chT', 'evk', 'evl', 'rxN', 'evC', 'dyN', 'ndN'];
 const r2 = v => Math.round(v * 100) / 100;
 function runSnap() {
   const R = RUN; if (!R || R.over || R.won || !R.W.length) return null;
@@ -19014,6 +19025,11 @@ Skóre|Score
 Evoluce|Evolutions
 Sdílet|Share
 Značně lepší než to, co máš nasazené|Much better than what you have equipped
+Předměty k evoluci tvých zbraní se ti nabídnou, i když je do buildu nedáš.|Items your weapons need to evolve are offered even if you leave them out of the build.
+Rozebrat vše|Salvage all
+Běžné|Common
+Neobvyklé|Uncommon
+Vzácné|Rare
 Tenhle slot máš prázdný|This slot is empty
 Je to tvůj jediný dnešní pokus. Skóre se uloží.|This is your only attempt today. Your score will be saved.
 Mapy|Maps
@@ -19043,11 +19059,11 @@ function renderBld() {
   const b = bldEnsure(), c = curChar();
   $('bldSub').textContent = 'S aktivním buildem ti ve výpravě padají jen vybrané zbraně a předměty. Zbraň, kterou vybereš první, máš v ruce hned od začátku.';
   let h = `<div class="bldrow">${BLD_COST.map((g, i) => i < b.n ? `<button class="btn ${bldSel === i ? 'pri' : ''}" data-sl="${i}">Build ${i + 1}<small>${b.cur === i ? 'Aktivní' : 'Vypnutý'}</small></button>` : `<button class="btn ghost" data-buy="${i}" ${i === b.n && SAVE.gold >= g ? '' : 'disabled'}>${icon('lock')}<small>${fmtNum(g)} zlata</small></button>`).join('')}</div>`;
-  const L = b.l[bldSel], K = curKit(), cnt = {}; if (L) for (const w of L.w) cnt[styOf[w]] = (cnt[styOf[w]] || 0) + 1;
+  const L = b.l[bldSel], K = curKit(), cnt = {}; const need = new Set(L ? L.w.map(w => WEAP[w].evo && WEAP[w].evo[0]) : []); if (L) for (const w of L.w) cnt[styOf[w]] = (cnt[styOf[w]] || 0) + 1;
   if (b.n && L) {
-    const sec = (k, t, ids, ic, x = '') => `<h3>${t}<small class="notr">${L[k].length} / ${BLD_CAP[k]}</small></h3>${x}<div class="bldg">${ids.map(id => `<button data-k="${k}" data-id="${id}" class="${L[k].includes(id) ? 'on' : ''}"><span class="abw">${ic(id)}</span>${k === 'w' && L.w[0] === id ? '<b class="bst">Start</b>' : ''}${esc(k === 'w' ? WEAP[id].n : PASS[id].n)}</button>`).join('')}</div>`;
+    const sec = (k, t, ids, ic, x = '') => `<h3>${t}<small class="notr">${L[k].length} / ${BLD_CAP[k]}</small></h3>${x}<div class="bldg">${ids.map(id => `<button data-k="${k}" data-id="${id}" class="${L[k].includes(id) ? 'on' : ''}"><span class="abw">${ic(id)}</span>${k === 'w' && L.w[0] === id ? '<b class="bst">Start</b>' : ''}${k === 'p' && need.has(id) ? '<b class="bst bev">Evoluce</b>' : ''}${esc(k === 'w' ? WEAP[id].n : PASS[id].n)}</button>`).join('')}</div>`;
     const cb = CBC[c.id].filter(q => K.includes(q.a) && K.includes(q.b)).filter(q => L.w.includes(q.a) && L.w.includes(q.b));
-    h += `<button class="btn ${b.cur === bldSel ? 'ghost' : 'pri'}" id="bldTog">${b.cur === bldSel ? 'Vypnout build' : 'Zapnout build'}</button>` + sec('w', 'Zbraně', K.filter(id => styOf[id] === styF), id => badge(WEAP[id].ic, WEAP[id].col, 'w') + elDot(id), `<div class="bldsl">${[0, 1, 2, 3, 4, 5].map(i => L.w[i] ? `<button data-rm="${i}" aria-label="${esc(WEAP[L.w[i]].n)}"><span class="abw">${badge(WEAP[L.w[i]].ic, WEAP[L.w[i]].col, 'w')}</span></button>` : '<i></i>').join('')}</div>${Object.keys(cnt).filter(k => cnt[k] > 1).map(k => `<p class="chp"><span>${STY[k].n}</span>: <span>+${(cnt[k] - 1) * 6} % poškození</span></p>`).join('')}${styBar(styF, cnt)}<button class="btn" id="bldSty">Vzít šest zbraní tohoto stylu</button>`) + (cb.length ? `<p class="chp">Komba v buildu: ${esc(cb.map(q => q.n).join(' · '))}</p>` : '') + sec('p', 'Předměty', Object.keys(PASS), id => badge(PASS[id].ic, PASS[id].col, 'p'));
+    h += `<button class="btn ${b.cur === bldSel ? 'ghost' : 'pri'}" id="bldTog">${b.cur === bldSel ? 'Vypnout build' : 'Zapnout build'}</button>` + sec('w', 'Zbraně', K.filter(id => styOf[id] === styF), id => badge(WEAP[id].ic, WEAP[id].col, 'w') + elDot(id), `<div class="bldsl">${[0, 1, 2, 3, 4, 5].map(i => L.w[i] ? `<button data-rm="${i}" aria-label="${esc(WEAP[L.w[i]].n)}"><span class="abw">${badge(WEAP[L.w[i]].ic, WEAP[L.w[i]].col, 'w')}</span></button>` : '<i></i>').join('')}</div>${Object.keys(cnt).filter(k => cnt[k] > 1).map(k => `<p class="chp"><span>${STY[k].n}</span>: <span>+${(cnt[k] - 1) * 6} % poškození</span></p>`).join('')}${styBar(styF, cnt)}<button class="btn" id="bldSty">Vzít šest zbraní tohoto stylu</button>`) + (cb.length ? `<p class="chp">Komba v buildu: ${esc(cb.map(q => q.n).join(' · '))}</p>` : '') + sec('p', 'Předměty', Object.keys(PASS).sort((x, y) => need.has(y) - need.has(x)), id => badge(PASS[id].ic, PASS[id].col, 'p'), need.size ? '<p class="chp">Předměty k evoluci tvých zbraní se ti nabídnou, i když je do buildu nedáš.</p>' : '');
   }
   $('bldBody').innerHTML = h;
 }
@@ -19690,6 +19706,16 @@ const G_BET = 1.25;
 function gUp(it) { if (!kindOk(it) || isEquipped(it)) return false; const c = itemById(SAVE.eq[it.s]); return !c || gScore(it) >= gScore(c) * G_BET; }
 function gBetter(s) { const c = itemById(SAVE.eq[s]), m = c ? gScore(c) * G_BET : 0; return SAVE.inv.some(i => i.s === s && !isEquipped(i) && kindOk(i) && gScore(i) >= m); }
 const GUPI = '<i class="gupi" aria-label="Lepší předmět"><svg viewBox="0 0 20 20"><path d="M10 2 18 11H13V18H7V11H2Z"/></svg></i>';
+// co se smí hromadně rozebrat: ne nasazené, ne zamčené a ne nejlepší kus, který by vylepšil slot
+function salList(r) {
+  const keep = new Set(GSLOTS.map(s => { let b = null, q = -1; for (const i of SAVE.inv) if (i.s === s && gUp(i)) { const v = gScore(i); if (v > q) { q = v; b = i; } } return b; }));
+  return SAVE.inv.filter(i => i.r === r && !i.lock && !isEquipped(i) && !keep.has(i));
+}
+function salAll(r) {
+  const list = salList(r);
+  if (!list.length) { sfx('no'); toast('Žádné volné předměty této vzácnosti'); return; }
+  confirmDlg(`Rozebrat ${list.length} ${list.length === 1 ? 'předmět' : list.length < 5 ? 'předměty' : 'předmětů'}?`, `Všechny volné ${['běžné', 'neobvyklé', 'vzácné'][r]} předměty se rozeberou na materiály. Nasazené a zamčené zůstanou, stejně jako nejlepší předmět se zelenou šipkou v každém slotu.`, 'Rozebrat', () => { for (const i of list) salvageItem(i); achAfterAction(); persist(); sfx('boom'); renderGear(); });
+}
 function tileHtml(it, extra = '') {
   const R = RAR[it.r];
   return `<button class="itile r${it.r} ${extra}" data-id="${it.id}" style="--rc:${R.c}" aria-label="${esc(R.n + ' ' + itemName(it))}">${itemArt(it)}${rPips(it.r)}${it.lv ? `<b>+${it.lv}</b>` : ''}${isEquipped(it) ? `<i class="eqm">${icon('check')}</i>` : ''}${it.lock ? `<i class="lk">${icon('lock')}</i>` : ''}${it.nw ? '<i class="nw"></i>' : ''}${gUp(it) ? GUPI : ''}</button>`;
@@ -19709,13 +19735,12 @@ function renderGear() {
       : `<button class="eqs" data-slot="${s}"><span class="ii">${icon(G0.ic)}</span><small>${esc(G0.n)}</small>${gBetter(s) ? GUPI : ''}</button>`;
   }).join('');
   { const g = gearSet(); $('eqSum').innerHTML = (g ? `<span class="gset${g.v ? ' on' : ''}">${icon(STY[g.k].ic)}<em>${STY[g.k].n}</em> ${Math.min(5, g.n)}/${g.n < 3 ? 3 : 5}${g.v ? ' <i>+' + Math.round(g.v * 100) + ' %</i>' : ''}</span>` : `<span class="gset">${icon('chest')}${Object.keys(SAVE.eq).length} / 10</span>`) + '<button class="btn" id="eqSumB">Souhrn</button>'; $('eqSumB').onclick = () => { sfx('click'); gearSum(); }; }
-  { const K = ['fuse', 'craft', 'mats'], ck = K.includes(GUI.tab); document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === GUI.tab || ck && b.dataset.t === 'craft')); $('gSub').innerHTML = ck ? [['craft', 'Vykovat'], ['fuse', 'Sloučit'], ['mats', 'Materiály']].map(([k, n]) => `<button data-t="${k}" class="${GUI.tab === k ? 'on' : ''}">${n}</button>`).join('') : ''; }
+  { const K = ['fuse', 'craft', 'mats'], ck = K.includes(GUI.tab); document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === GUI.tab || ck && b.dataset.t === 'craft')); $('gSub').innerHTML = ck ? [['craft', 'Vykovat'], ['fuse', 'Sloučit'], ['mats', 'Materiály']].map(([k, n]) => `<button data-t="${k}" class="${GUI.tab === k ? 'on' : ''}">${n}</button>`).join('') : GUI.tab === 'inv' ? `<small>Rozebrat vše</small>${['Běžné', 'Neobvyklé', 'Vzácné'].map((n, r) => { const c = salList(r).length; return `<button class="btn ghost${c ? '' : ' nil'}" data-sal="${r}" style="--rc:${RAR[r].c}"><span>${n}</span><b class="notr">${c}</b></button>`; }).join('')}` : ''; $('gSub').classList.toggle('gsal', GUI.tab === 'inv'); }
   const body = $('gBody');
   if (GUI.tab === 'inv') {
     const list = sortItems(SAVE.inv.filter(i => GUI.filter === 'all' || i.s === GUI.filter));
     body.innerHTML = `<div class="gfil">${['all', ...GSLOTS].map(s => `<button data-f="${s}" class="${GUI.filter === s ? 'on' : ''}" aria-label="${s === 'all' ? 'Vše' : esc(GSLOT[s].n)}">${s === 'all' ? 'Vše' : icon(GSLOT[s].ic)}</button>`).join('')}<span class="cnt">${SAVE.inv.length} / ${invCap()}</span></div>
-      ${list.length ? `<div class="igrid">${list.map(i => tileHtml(i)).join('')}</div>` : '<p class="gempty">Tady zatím nic není. Výbava padá z elit, strážců map, bossů a beden.</p>'}
-      <div class="gact"><button class="btn ghost" data-sal="0">Rozebrat běžné</button><button class="btn ghost" data-sal="1">Rozebrat neobvyklé</button></div>`;
+      ${list.length ? `<div class="igrid">${list.map(i => tileHtml(i)).join('')}</div>` : '<p class="gempty">Tady zatím nic není. Výbava padá z elit, strážců map, bossů a beden.</p>'}`;
   } else if (GUI.tab === 'fuse') {
     GUI.fuse = GUI.fuse.filter(id => { const i = itemById(id); return i && !i.lock && !isEquipped(i); });
     const sel = GUI.fuse.map(itemById), r = sel.length ? sel[0].r : -1;
@@ -19797,7 +19822,7 @@ $('eqRow').addEventListener('click', e => {
   if (b.dataset.id) openItem(itemById(+b.dataset.id));
   else { GUI.tab = 'inv'; GUI.filter = b.dataset.slot; renderGear(); }
 });
-$('gSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GUI.tab = b.dataset.t; sfx('click'); renderGear(); });
+$('gSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sal) { salAll(+b.dataset.sal); return; } GUI.tab = b.dataset.t; sfx('click'); renderGear(); });
 $('gTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; GUI.tab = b.dataset.t; sfx('click'); renderGear(); });
 $('gBody').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -19805,12 +19830,6 @@ $('gBody').addEventListener('click', e => {
   if (t.dataset.cs) { GUI.craftS = t.dataset.cs; sfx('click'); renderGear(); return; }
   if (t.dataset.cr) { GUI.craftR = +t.dataset.cr; sfx('click'); renderGear(); return; }
   if (t.dataset.ck) { GUI.craftK = t.dataset.ck; sfx('click'); renderGear(); return; }
-  if (t.dataset.sal) {
-    const r = +t.dataset.sal, list = SAVE.inv.filter(i => i.r === r && !i.lock && !isEquipped(i));
-    if (!list.length) { sfx('no'); toast('Žádné volné předměty této vzácnosti'); return; }
-    confirmDlg(`Rozebrat ${list.length} ${list.length === 1 ? 'předmět' : list.length < 5 ? 'předměty' : 'předmětů'}?`, `Všechny volné ${RAR[r].n.toLowerCase()} předměty se rozeberou na materiály. Nasazené a zamčené zůstanou.`, 'Rozebrat', () => { for (const i of list) salvageItem(i); achAfterAction(); persist(); sfx('boom'); renderGear(); });
-    return;
-  }
   if (t.id === 'fAuto') {
     const by = {}; for (const i of SAVE.inv) if (!i.lock && !isEquipped(i) && i.r < 5) (by[i.r] = by[i.r] || []).push(i);
     const r = Object.keys(by).map(Number).sort((a, b) => a - b).find(r => by[r].length >= 3);
