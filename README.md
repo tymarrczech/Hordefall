@@ -25,7 +25,7 @@ Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v pro
 
 ## Spuštění
 
-Celá hra je v jednom souboru `index.html`. Stačí ho otevřít v prohlížeči. Potřebuje připojení k internetu, protože knihovnu three.js a písma načítá z CDN.
+Celá hra je v jednom souboru `index.html`. Stačí ho otevřít v prohlížeči. Knihovna three.js i písma jsou přímo v něm, takže k samotnému hraní nepotřebuje internet. Připojení je potřeba jen pro přihlášení, ukládání do cloudu a žebříčky.
 
 ## Zveřejnění přes GitHub Pages
 
@@ -46,7 +46,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **1.6.2 Beta**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.7.0 Beta**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
