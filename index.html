@@ -1114,6 +1114,7 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 .pdot{position:absolute;top:5px;right:6px;width:9px;height:9px;border-radius:50%;background:#ff4a3a;border:1.5px solid #0a0f2a}[data-pg]{position:relative}.row2>.btn:only-child,#dlgNo[style*="none"]+#dlgYes{grid-column:1/-1}
 .fev.rxf{padding:4px 3px}.fev.rxf em{flex-direction:column;gap:1px;line-height:1.05}.fev.cmb+.fev.rxf{display:none}
 @media (max-height:760px){#lvlCards:not(.n4) .fev>b{display:none}#lvlCards:not(.n4) .fev{padding:3px 3px 4px;gap:1px}#lvlCards:not(.n4) .flag p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#lvlCards:not(.n4) .fev.rxf em .ico{display:none}}
+.evnx{text-align:center;margin:0;color:#d9b8ff;font-weight:800}.fev u .ico{width:12px;height:12px;vertical-align:-1px}
 </style>
 
 <script>
@@ -5673,6 +5674,11 @@ rudapoust: 'UklGRmphAABXRUJQVlA4IF5hAACQ0wGdASocAnYCPpFGnUslo7Y5JXTaEyASCWNL2LDf
 // Každá položka má text anglicky (hlavní jazyk) a česky.
 // i: [ikona z IC, text anglicky, text česky] — angličtina je hlavní jazyk hry, čeština je překlad
 const NEWS = [
+  { v: 37, ver: '1.6.1', d: '2026-12-29', i: [
+    ['star', 'Evolutions now open step by step: the first from minute 4, each next one 1:45 later. All six still fit into one run, but the last one comes near the end.', 'Evoluce se teď otevírají postupně: první od 4. minuty a každá další o 1:45 později. Všech šest se pořád vejde do jedné výpravy, poslední ale přijde až ke konci.'],
+    ['skull', 'The game is harder. There are more enemies, they last longer and hit harder, and guardians and bosses have more health. The first map on Normal and the Arena stay gentler. Enemies resist being frozen or stunned again right away.', 'Hra je těžší. Nepřátel je víc, víc vydrží a dávají větší rány, strážci a bossové mají víc zdraví. První mapa na normální obtížnost a Aréna zůstávají mírnější. Zmražený nebo omráčený nepřítel se teď nedá hned znovu znehybnit.'],
+    ['book', 'You level up more slowly during a run, so your choices matter for longer.', 'Úrovně ve výpravě přibývají pomaleji, takže na tvém výběru záleží déle.']
+  ] },
   { v: 36, ver: '1.6.0', d: '2026-12-29', i: [
     ['hourglass', 'Runs now last 15 minutes instead of 20. Experience and chests come faster, and when a weapon is ready to evolve, a chest soon follows. All six evolutions fit into one run.', 'Výpravy teď trvají 15 minut místo 20. Zkušenosti i truhly chodí rychleji, a když je zbraň připravená na evoluci, truhla přijde brzy. Všech šest evolucí se vejde do jedné výpravy.'],
     ['star', 'Weapons react with each other! Hit an enemy with two different damage types and one of 17 reactions triggers. Upgrade cards show them and the Codex lists them all.', 'Zbraně na sebe reagují! Když nepřítele zasáhnou dva různé typy poškození, spustí se jedna ze 17 reakcí. Uvidíš je na kartách vylepšení a všechny najdeš v Kodexu.'],
@@ -9395,7 +9401,9 @@ const HYPER = { speed: 1.56, gold: 1.5, luck: .25 }; // Beta 1.0.5: o 20 % rychl
 const NY_EVENT = { teaser: true };
 // první 3 vlny (minuty) každé mapy: víc nepřátel (Beta 1.0.5 +20 %, Beta 1.0.6 ještě +15 % → ×1,38) a o 12 % rychlejší
 // základní obtížnost (1.0.9): platí všude, začátek tak není zadarmo a síla má přijít ze stromu, specializace a výbavy
-const HARD = { hp: 1.5, hpm: .07, dmg: 2, n: 1.12 };
+const HARD = { hp: 1.85, hpm: .14, dmg: 3, n: 1.22, boss: 1.4, mini: 1.35 }, HARD_RK = { hp: 1.5, hpm: .07, dmg: 2, n: 1.12, boss: 1, mini: 1 }; // Souboj zůstává uvnitř sezóny stejný
+const HARD_1 = { hp: 1.6, hpm: .1, dmg: 2.1, n: 1.12, boss: 1.2, mini: 1.15 }; // první mapa na normální obtížnost
+const hard = () => RUN.rk ? HARD_RK : RUN.mi === 0 && !RUN.diff && !RUN.dy && !RUN.dg ? HARD_1 : HARD;
 const EARLY = { t: 180, n: 1.75, o: { spd: 1.16 } };
 // délka výpravy: 15 minut. Nepřátelé sílí podle „virtuálních" minut, aby se za 15 minut odehrálo totéž co dřív za 20.
 // náhoda pro nabídky: v denní výzvě je pro všechny stejná
@@ -15183,16 +15191,16 @@ function spawnPos(m = 2.5) {
   if (r < h) return [x0, z0 + r]; r -= h;
   return [x1, z0 + r];
 }
-function hpScale() { const m = rMin(); return HARD.hp * RUN.map.hpM * (1 + m * (.18 + HARD.hpm) + m * m * .012) * RUN.S.curse * RUN.D.hp * (RUN.mq ? RUN.mq.hp : 1) * (RUN.rk ? rkHp(m) : m > 20 ? 1 + (m - 20) * .06 : 1); }
+function hpScale() { const m = rMin(); return hard().hp * RUN.map.hpM * (1 + m * (.18 + hard().hpm) + m * m * .012) * RUN.S.curse * RUN.D.hp * (RUN.mq ? RUN.mq.hp : 1) * (RUN.rk ? rkHp(m) : m > 20 ? 1 + (m - 20) * .06 : 1); }
 function spawnEnemy(ti, x, z, o = {}) {
   if (RUN.E.length >= (o.force ? ECAP : RUN.maxE)) return null;
   const T = RUN.types[ti], R = T.role, m = RUN.map, mn = rMin(), sc = o.scale || 1;
   const e = EPOOL.pop() || {};
   const hp = R.hp * hpScale() * (o.hpM || 1) * (RUN.vl && !o.boss && mn < UNLOCK_MIN[ti] ? Math.min(1, .36 + .64 * mn / UNLOCK_MIN[ti]) : 1); // kdo přijde dřív než obvykle, je zpočátku slabší
   e.ti = ti; e.x = x; e.z = z; e.kx = 0; e.kz = 0; e.vx = 0; e.vz = 0; e.hp = hp; e.mhp = hp;
-  e.spd = (RUN.rk ? rkSpd(mn) : 1) * R.spd * m.spdM * RUN.D.spd * (RUN.mq ? RUN.mq.spd : 1) * (o.spd || 1) * rand(.9, 1.1); e.dmg = HARD.dmg * R.dmg * m.dmgM * RUN.D.dmg * (1 + mn * .045) * (RUN.rk ? rkDmg(mn) : mn > 20 ? 1 + (mn - 20) * .05 : 1) * (o.dmgM || 1) * (RUN.vl && !o.boss && mn < UNLOCK_MIN[ti] ? Math.min(1, .55 + .45 * mn / UNLOCK_MIN[ti]) : 1);
+  e.spd = (RUN.rk ? rkSpd(mn) : 1) * R.spd * m.spdM * RUN.D.spd * (RUN.mq ? RUN.mq.spd : 1) * (o.spd || 1) * rand(.9, 1.1); e.dmg = hard().dmg * R.dmg * m.dmgM * RUN.D.dmg * (1 + mn * .045) * (RUN.rk ? rkDmg(mn) : mn > 20 ? 1 + (mn - 20) * .05 : 1) * (o.dmgM || 1) * (RUN.vl && !o.boss && mn < UNLOCK_MIN[ti] ? Math.min(1, .55 + .45 * mn / UNLOCK_MIN[ti]) : 1);
   e.r = R.r * sc; e.s = R.s * sc; e.xp = R.xp * (o.xpM || 1); e.beh = o.beh || RUN.vl && RUN.vl.b[ti] || R.beh; e.child = o.child || 0; e.nosh = 0; e.rm = e.r4 = e.tf = 0; e.alive = true; e.elite = !!o.elite; e.boss = o.boss || null; e.mesh = o.mesh || null;
-  e.car = 0; e.ph = undefined; e.binv = 0; e.weak = 0; e.tr = null; e.hide = 0; e.yo = 0; e.trk = 0; e.mk = -1; e.mkT = 0; e.rxT = 0; e.flash = 0; e.flT = -9; e.slowT = 0; e.frT = 0; e.stunT = 0; e.burnT = 0; e.burnD = 0; e.psT = 0; e.psD = 0; e.blT = 0; e.blD = 0; e.dotT = .5; e.hitCd = 0;
+  e.car = 0; e.imT = 0; e.cc = 0; e.ph = undefined; e.binv = 0; e.weak = 0; e.tr = null; e.hide = 0; e.yo = 0; e.trk = 0; e.mk = -1; e.mkT = 0; e.rxT = 0; e.flash = 0; e.flT = -9; e.slowT = 0; e.frT = 0; e.stunT = 0; e.burnT = 0; e.burnD = 0; e.psT = 0; e.psD = 0; e.blT = 0; e.blD = 0; e.dotT = .5; e.hitCd = 0;
   e.sp = o.boss ? 0 : .32; e.t = rand(10); e.st = 0; e.stT = rand(2, 4); e.atkT = 2.5; e.life = o.life || 0; e.lvx = o.lvx || 0; e.lvz = o.lvz || 0; e.yaw = 0; e.ry = 99; e.dn = null; e.id = ++RUN.eid; e.dx = 0; e.dz = 0; e.name = o.name || T.n;
   RUN.E.push(e);
   return e;
@@ -15218,7 +15226,7 @@ function updateWaves(dt) {
   if (RUN.t < RUN_SEC || RUN.bossObj || RUN.endless) {
     const m = rMin();
     const early = RUN.t < EARLY.t;
-    const rate = HARD.n * (RUN.mq ? RUN.mq.n : 1) * (1.1 + m * .75 + m * m * .022) * RUN.S.curse * RUN.D.spawn * (RUN.swarmT > 0 ? 2.4 : 1) * (RUN.bossObj && RUN.bossObj.boss === 'final' && !RUN.endless ? .45 : 1) * (early ? EARLY.n : 1) * vlTempo(RUN.t / 60);
+    const rate = hard().n * (RUN.mq ? RUN.mq.n : 1) * (1.1 + m * .75 + m * m * .022) * RUN.S.curse * RUN.D.spawn * (RUN.swarmT > 0 ? 2.4 : 1) * (RUN.bossObj && RUN.bossObj.boss === 'final' && !RUN.endless ? .45 : 1) * (early ? EARLY.n : 1) * vlTempo(RUN.t / 60);
     RUN.spawnAcc += rate * dt;
     let g = 0;
     while (RUN.spawnAcc >= 1 && g++ < 30) {
@@ -15234,8 +15242,12 @@ function updateWaves(dt) {
   if (RUN.crateT <= 0) { RUN.crateT = rand(18, 26); spawnCrate(); }
 }
 // Truhly: pravidelně přichází strážce s truhlou. Když je zbraň připravená na evoluci, přijde další mnohem dřív, takže jde stihnout všech šest.
-const CHEST_T = 42, CHEST_E = 20;
-const evoWait = () => RUN.W.some(w => !w.evo && w.lvl >= evoLv());
+const CHEST_T = 52, CHEST_E = 14;
+// evoluce se otevírají postupně: první od 4. minuty, každá další o 1:45 později (Souboj a dungeony to nemají)
+const EVO_T0 = 240, EVO_STEP = 105;
+const evoAt = () => RUN.rk || RUN.dg ? 0 : EVO_T0 + EVO_STEP * RUN.evos, evoOpen = () => RUN.t >= evoAt();
+const evoMax = () => RUN.W.some(w => !w.evo && w.lvl >= evoLv());
+const evoWait = () => evoOpen() && evoMax();
 function chestTick(dt) {
   const R = RUN; if (R.t >= RUN_SEC && !R.endless) return; if (R.chT === undefined || R.chT === null) R.chT = 50;
   // pojistka: když zbraň čeká na evoluci moc dlouho, spadne truhla rovnou vedle hráče
@@ -15262,7 +15274,7 @@ function vlEvent(ev, mn, un) {
   else return false;
   return true;
 }
-const miniHp = (e, mn, k = 1) => { e.hp = e.mhp = 1120 * k * RUN.map.hpB * (mn / 5) * RUN.S.curse * RUN.D.hp * (RUN.rk ? rkHp(mn) : mn > 20 ? 1 + (mn - 20) * .08 : 1); if (hasPact('boss')) { e.hp *= 2; e.mhp *= 2; } };
+const miniHp = (e, mn, k = 1) => { e.hp = e.mhp = 1120 * hard().mini * k * RUN.map.hpB * (mn / 5) * RUN.S.curse * RUN.D.hp * (RUN.rk ? rkHp(mn) : mn > 20 ? 1 + (mn - 20) * .08 : 1); if (hasPact('boss')) { e.hp *= 2; e.mhp *= 2; } };
 function onWave(mn) {
   const S = RUN.S, p = RUN.p, ev = RUN.rk && mn && mn % 10 === 0 ? 'boss' : ((RUN.vl ? RUN.vl.e : WAVE_EV)[RUN.vl ? mn <= RUN_MIN ? mn : mn % RUN_MIN || RUN_MIN : mn <= 20 ? mn : mn % 20 || 20]) || '';
   if (mn > 0) {
@@ -15308,7 +15320,7 @@ function spawnFinalBoss(sv) {
   const e = spawnEnemy(5, x, z, { force: true, boss: 'final', mesh: g, xpM: 80, dmgM: 2.15, spd: 1.25, name: m.boss[0] });
   if (!e) return;
   const cyc = Math.max(1, Math.round(RUN.t / (RUN.rk ? 600 : RUN_SEC)));
-  e.r = .95 * b.scale; e.hp = e.mhp = RUN.rk ? 7800 * RUN.S.curse * rkHp(rMin()) * (1 + rMin() * .06) : 17550 * m.hpB * RUN.S.curse * RUN.D.hp * (1 + (cyc - 1) * 1.6); e.beh = 'boss'; e.atkT = 3; if (hasPact('boss')) { e.hp *= 2; e.mhp *= 2; }
+  e.r = .95 * b.scale; e.hp = e.mhp = RUN.rk ? 7800 * RUN.S.curse * rkHp(rMin()) * (1 + rMin() * .06) : 17550 * hard().boss * m.hpB * RUN.S.curse * RUN.D.hp * (1 + (cyc - 1) * 1.6); e.beh = 'boss'; e.atkT = 3; if (hasPact('boss')) { e.hp *= 2; e.mhp *= 2; }
   if (cyc > 1) { e.name = m.boss[0] + ' ' + ROMAN[cyc]; g.scale.multiplyScalar(1 + (cyc - 1) * .12); }
   if (sv) { e.hp = Math.max(1, sv.hp); e.mhp = sv.mhp; if (sv.name) e.name = sv.name; RUN.bosses.push(e); RUN.bossObj = e; return; }
   RUN.bosses.push(e); RUN.bossObj = e;
@@ -15335,6 +15347,8 @@ function updateEnemies(dt) {
     if (e.slowT > 0) e.slowT -= dt;
     let mvx = 0, mvz = 0;
     const dx = p.x - e.x, dz = p.z - e.z, dist = hyp(dx, dz) || .001, nx = dx / dist, nz = dz / dist;
+    // odolnost: po zmrazení nebo omráčení se nepřítel chvíli znovu znehybnit nedá, jen se zpomalí (Souboj zůstává beze změny)
+    if (!RUN.rk) { if (e.imT > 0) { e.imT -= dt; if (e.frT > 0 || e.stunT > 0) { e.frT = 0; e.stunT = 0; e.slowT = Math.max(e.slowT, .4); } } else if (e.frT > 0 || e.stunT > 0) { e.cc = (e.cc || 0) + dt; if (e.cc > 2.2 || Math.max(e.frT, e.stunT) <= dt) { e.imT = e.cc > 2.2 ? 3 : 2.2; e.cc = 0; e.frT = 0; e.stunT = 0; } } }
     const stop = !(e.tr || e.binv > 0) && (frozen || e.frT > 0 || e.stunT > 0);
     if (e.frT > 0) e.frT -= dt; if (e.stunT > 0) e.stunT -= dt;
     if (!stop) {
@@ -15600,7 +15614,7 @@ function ultBlast() {
   flashScreen(skMap('#ffd36a'));
 }
 // kratší výprava: zkušenosti přibývají rychleji, aby se stihl celý build
-const XPQ = 1.65;
+const XPQ = 1.15;
 function gainXp(v) {
   RUN.xp += v * RUN.S.growth * (RUN.rk || RUN.dg ? 1 : XPQ) * (RUN.nb1 && RUN.t < 240 ? 1.45 : 1) * (RUN.mq ? RUN.mq.xp : 1);
   while (RUN.xp >= RUN.next) {
@@ -17015,12 +17029,12 @@ function evoFoot(o) {
   if (o.t === 'p') {
     const L = RUN.W.filter(w => !w.evo && WEAP[w.id].evo && WEAP[w.id].evo[0] === o.id); if (!L.length) return '';
     const now = L.some(w => w.lvl >= evoLv());
-    return box(1, `<b>Evoluce zbraně</b><span class="fevi">${L.slice(0, 3).map(w => badge(WEAP[w.id].ic, WEAP[w.id].col, 'w')).join('')}</span><em>${esc(WEAP[L[0].id].n)}</em>${now ? '<u>Teď stačí truhla</u>' : ''}`);
+    return box(1, `<b>Evoluce zbraně</b><span class="fevi">${L.slice(0, 3).map(w => badge(WEAP[w.id].ic, WEAP[w.id].col, 'w')).join('')}</span><em>${esc(WEAP[L[0].id].n)}</em>${now ? (evoOpen() ? '<u>Teď stačí truhla</u>' : `<u class="notr">${icon('clock')} ${fmtTime(evoAt())}</u>`) : ''}`);
   }
   if (o.t !== 'w' || !WEAP[o.id].evo) return '';
   const P = PASS[WEAP[o.id].evo[0]], has = RUN.PS[WEAP[o.id].evo[0]] > 0, w = RUN.W.find(x => x.id === o.id); if (!P || w && w.evo) return '';
   const cb = (CBC[RUN.ch.id] || []).filter(c => (c.a === o.id || c.b === o.id) && RUN.W.some(x => x.id === (c.a === o.id ? c.b : c.a)));
-  return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? '<u>Teď stačí truhla</u>' : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
+  return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? (evoOpen() ? '<u>Teď stačí truhla</u>' : `<u class="notr">${icon('clock')} ${fmtTime(evoAt())}</u>`) : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
 }
 // hvězdičky ukazují skutečný počet úrovní: zbraň 8 a evoluci, předmět podle svého maxima
 function lvStars2(lv, mx, evo) {
@@ -17057,7 +17071,7 @@ function optCard(o, i) {
 }
 function renderLvl() {
   $('lvlT').textContent = RUN.banMode ? 'Vyřadit' : 'Úroveň ' + (RUN.level - RUN.pendLv) + '!';
-  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení'; $('lvlE').textContent = RUN.banMode ? '' : `Evoluce: zbraň na úrovni ${evoLv()} + správný předmět + truhla`;
+  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení'; $('lvlE').textContent = RUN.banMode ? '' : `Evoluce: zbraň na úrovni ${evoLv()} + správný předmět + truhla`; if (!RUN.banMode && evoMax() && !evoOpen()) $('lvlE').innerHTML = `Další evoluce od <span class="notr">${fmtTime(evoAt())}</span>`;
   $('lvlCards').innerHTML = RUN.lvOpts.map(optCard).join(''); $('lvlCards').classList.toggle('n4', RUN.lvOpts.length > 3);
   $('bReroll').innerHTML = icon('reroll') + `Přehodit ${RUN.rerolls}`; $('bReroll').disabled = RUN.rerolls <= 0;
   $('bSkip').innerHTML = icon('skip') + `Přeskočit ${RUN.skips}`; $('bSkip').disabled = RUN.skips <= 0;
@@ -17111,11 +17125,11 @@ function openChest() {
   dySeed();
   RUN.chests++; RUN.evw = 0;
   const S = RUN.S; RUN.modal = 'chest'; RUN.paused = true; INP.id = null;
-  let n = RUN.rk || RUN.dg ? 1 : 2; const r = rr();
+  let n = 1; const r = rr();
   if (r < .05 * S.luck + S.chestPlus * .4) n = 5; else if (r < .2 * S.luck + S.chestPlus) n = 3;
   const res = [];
   for (let i = 0; i < n; i++) {
-    const w = RUN.W.find(evoReady);
+    const w = evoOpen() && RUN.W.find(evoReady);
     // zbraň je na maximu, ale chybí jí předmět: truhla ho dodá i nad limit předmětů
     const ms = !w && RUN.W.find(x => !x.evo && x.lvl >= evoLv() && !(RUN.PS[WEAP[x.id].evo[0]] > 0)); if (ms) { const o = { t: 'p', id: WEAP[ms.id].evo[0] }; res.push(o); applyOpt(o); continue; }
     if (w) { w.evo = WEAP[w.id].evo[1]; w.cd = .2; w.s = wStats(w); SAVE.seenEvo[w.evo] = 1; RUN.evos++; res.push({ t: 'evo', w }); continue; }
@@ -17133,7 +17147,7 @@ function openChest() {
     if (o.t === 'w') { const W = WEAP[o.id], w = RUN.W.find(x => x.id === o.id); return `<div class="card"><span class="ci abw" style="">${badge(W.ic, W.col, 'w')}</span><span><h3>${esc(W.n)} <small>Úroveň ${w.lvl}</small></h3><p>${esc(upText(W.up[w.lvl - 2] || {}, W))}</p></span></div>`; }
     if (o.t === 'p') { const Pp = PASS[o.id]; return `<div class="card"><span class="ci abw" style="">${badge(Pp.ic, Pp.col, 'p')}</span><span><h3>${esc(Pp.n)} <small>Úroveň ${RUN.PS[o.id]}</small></h3><p>${esc(fxText([Pp.fx]))}</p></span></div>`; }
     return `<div class="card"><span class="ci" style="color:#ffd04a">${icon('coin')}</span><span><h3>Zlato</h3><p>Vše je na maximu</p></span></div>`;
-  }).join('') + `<p style="text-align:center;margin:0;color:var(--brass2);font-weight:900">+${g} zlata</p>`;
+  }).join('') + (evoMax() && !evoOpen() ? `<p class="evnx">Další evoluce od <span class="notr">${fmtTime(evoAt())}</span></p>` : '') + `<p style="text-align:center;margin:0;color:var(--brass2);font-weight:900">+${g} zlata</p>`;
   $('mChest').classList.add('on'); sfx($('mChest').querySelector('.ab-e') ? 'evo' : 'chest'); vibe(40);
 }
 $('bChestOk').onclick = () => { sfx('click'); closeModal(); };
@@ -18882,7 +18896,7 @@ const dyLeft = () => { const d = new Date(), e = Date.UTC(d.getUTCFullYear(), d.
 const DYC = {};
 function dyDay(k) { if (DYC[k]) return DYC[k]; const r = seeded('den:' + k), mi = Math.floor(r() * MAPS.length), c = CHARS[Math.floor(r() * CHARS.length)], sp = Math.floor(r() * 3); return DYC[k] = { k, mi, c: c.id, sp }; }
 // mapa má podobu podle dne, síla nepřátel je ale pokaždé stejná
-const dyMap = k => Object.assign({}, MAPS[dyDay(k).mi], { hpM: 1.7, hpB: 1.35, dmgM: .9, spdM: 1, goldM: 1 });
+const dyMap = k => Object.assign({}, MAPS[dyDay(k).mi], { hpM: 1.35, hpB: 1.05, dmgM: .66, spdM: 1, goldM: 1 });
 // pevná výbava navíc, aby šlo výzvu dohrát i bez stromu a předmětů
 const DY_TB = { might: .55, maxHp: .7, armor: 3, regen: .8, moveSpeed: .12, magnet: .5, growth: .12, area: .1, cooldown: .08, crit: .07, luck: .2, reroll: 4, skip: 2, banish: 2, revival: 1 };
 function dySwap(k) {
@@ -19013,6 +19027,7 @@ Vítězství|Victory
 Skóre|Score
 Evoluce|Evolutions
 Sdílet|Share
+Další evoluce od|Next evolution from
 Je to tvůj jediný dnešní pokus. Skóre se uloží.|This is your only attempt today. Your score will be saved.
 Mapy|Maps
 Zavřít|Close
