@@ -94,7 +94,7 @@ canvas{display:block}
     <div class="mtop"><div class="wallet" id="mWallet"></div><button class="btn ghost sq" id="bSet" aria-label="Nastavení"><i data-ic="gear"></i></button><button class="nyev" id="nyEv"><span class="nyic" id="nyIc"></span><span class="nyt"><b>Novoroční event</b><small>Už brzy</small></span></button></div>
     <button class="btn pri" id="bCont" style="display:none"></button>
     <button class="btn pri" id="bPlay">Hrát<i class="badge" id="playBadge"></i></button>
-    <div class="mgrid"><button id="bTree2"><i data-ic="vines"></i><span>Dovednosti</span></button><button id="bGear"><i data-ic="jacket"></i><span>Výbava</span><b class="badge" id="gearBadge"></b></button><button id="bHero"><i data-ic="person"></i><span>Postava</span><b class="badge" id="heroBadge"></b></button><button id="bWk"><i data-ic="trophy"></i><span>Výzvy</span><b class="badge" id="wkBadge"></b></button></div>
+    <div class="mgrid"><button id="bTree2"><i data-ic="vines"></i><span>Dovednosti</span></button><button id="bGear"><i data-ic="jacket"></i><span>Výbava</span><b class="badge" id="gearBadge"></b><i class="gupi" id="gearUp"><svg viewBox="0 0 20 20"><path d="M10 2 18 11H13V18H7V11H2Z"/></svg></i></button><button id="bHero"><i data-ic="person"></i><span>Postava</span><b class="badge" id="heroBadge"></b></button><button id="bWk"><i data-ic="trophy"></i><span>Výzvy</span><b class="badge" id="wkBadge"></b></button></div>
     <p class="mnote" id="mNote"></p>
   </div>
 </div>
@@ -1115,6 +1115,8 @@ h1,h2,h3{font-weight:400;letter-spacing:.2px}
 .fev.rxf{padding:4px 3px}.fev.rxf em{flex-direction:column;gap:1px;line-height:1.05}.fev.cmb+.fev.rxf{display:none}
 @media (max-height:760px){#lvlCards:not(.n4) .fev>b{display:none}#lvlCards:not(.n4) .fev{padding:3px 3px 4px;gap:1px}#lvlCards:not(.n4) .flag p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}#lvlCards:not(.n4) .fev.rxf em .ico{display:none}}
 .evnx{text-align:center;margin:0;color:#d9b8ff;font-weight:800}.fev u .ico{width:12px;height:12px;vertical-align:-1px}
+.gupi{position:absolute;left:2px;top:2px;width:19px;height:19px;display:block;z-index:2;filter:drop-shadow(0 1px 1px #000a)}.gupi svg{width:100%;height:100%;display:block;fill:#4dff5a;stroke:#07310c;stroke-width:2.4;stroke-linejoin:round;paint-order:stroke}
+#gearUp{display:none;left:5px;top:4px;width:22px;height:22px}#gearUp.on{display:block}.gupl{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;color:#7dff86;font-weight:800;font-size:14px}.gupl .gupi{position:static;flex:none}
 </style>
 
 <script>
@@ -3632,7 +3634,7 @@ Object.assign(EN, {
 "Obří víry drtí a strhávají celé hordy": "Giant vortices crush and sweep away whole hordes",
 "Odemkni vrchol libovolné větve stromu": "Unlock the pinnacle of any tree branch",
 "Pily létají do všech stran a vrací se": "Saws fly in all directions and come back",
-"Přežij patnáct minut ve světle lucerny": "Survive fifteen minutes in the lantern's light",
+"Přežij dvacet minut ve světle lucerny": "Survive twenty minutes in the lantern's light",
 "Řeky lávy a kovadliny ohnivých skřetů": "Rivers of lava and anvils of fire goblins",
 "+# % šance na kritický zásah za úroveň": "+#% critical hit chance per level",
 "Dosáhni úrovně # s libovolnou postavou": "Reach level # with any character",
@@ -5674,6 +5676,11 @@ rudapoust: 'UklGRmphAABXRUJQVlA4IF5hAACQ0wGdASocAnYCPpFGnUslo7Y5JXTaEyASCWNL2LDf
 // Každá položka má text anglicky (hlavní jazyk) a česky.
 // i: [ikona z IC, text anglicky, text česky] — angličtina je hlavní jazyk hry, čeština je překlad
 const NEWS = [
+  { v: 38, ver: '1.6.2', d: '2026-12-29', i: [
+    ['hourglass', 'Runs last 20 minutes again.', 'Výpravy zase trvají 20 minut.'],
+    ['chest', 'Chests work the way they used to: they drop from elites and guardians, and a weapon evolves as soon as it is ready and you open one.', 'Truhly fungují jako dřív: padají z elit a strážců a zbraň se vyvine, jakmile je připravená a nějakou otevřeš.'],
+    ['jacket', 'A green arrow marks gear that is much better than what you have equipped. You will see it on the item, on its slot and on the Gear button.', 'Zelená šipka označí výbavu, která je značně lepší než ta nasazená. Uvidíš ji na předmětu, na jeho slotu i na tlačítku Výbava.']
+  ] },
   { v: 37, ver: '1.6.1', d: '2026-12-29', i: [
     ['star', 'Evolutions now open step by step: the first from minute 4, each next one 1:45 later. All six still fit into one run, but the last one comes near the end.', 'Evoluce se teď otevírají postupně: první od 4. minuty a každá další o 1:45 později. Všech šest se pořád vejde do jedné výpravy, poslední ale přijde až ke konci.'],
     ['skull', 'The game is harder. There are more enemies, they last longer and hit harder, and guardians and bosses have more health. The first map on Normal and the Arena stay gentler. Enemies resist being frozen or stunned again right away.', 'Hra je těžší. Nepřátel je víc, víc vydrží a dávají větší rány, strážci a bossové mají víc zdraví. První mapa na normální obtížnost a Aréna zůstávají mírnější. Zmražený nebo omráčený nepřítel se teď nedá hned znovu znehybnit.'],
@@ -9404,11 +9411,11 @@ const NY_EVENT = { teaser: true };
 const HARD = { hp: 1.85, hpm: .14, dmg: 3, n: 1.22, boss: 1.4, mini: 1.35 }, HARD_RK = { hp: 1.5, hpm: .07, dmg: 2, n: 1.12, boss: 1, mini: 1 }; // Souboj zůstává uvnitř sezóny stejný
 const HARD_1 = { hp: 1.6, hpm: .1, dmg: 2.1, n: 1.12, boss: 1.2, mini: 1.15 }; // první mapa na normální obtížnost
 const hard = () => RUN.rk ? HARD_RK : RUN.mi === 0 && !RUN.diff && !RUN.dy && !RUN.dg ? HARD_1 : HARD;
-const EARLY = { t: 180, n: 1.75, o: { spd: 1.16 } };
-// délka výpravy: 15 minut. Nepřátelé sílí podle „virtuálních" minut, aby se za 15 minut odehrálo totéž co dřív za 20.
+const EARLY = { t: 240, n: 1.75, o: { spd: 1.16 } };
+// délka výpravy
 // náhoda pro nabídky: v denní výzvě je pro všechny stejná
 const rr = () => RUN && RUN.dyR ? RUN.dyR() : Math.random();
-const RUN_MIN = 15, RUN_SEC = RUN_MIN * 60, VMK = 20 / RUN_MIN;
+const RUN_MIN = 20, RUN_SEC = RUN_MIN * 60;
 const WAVE_EV = ['', '', 'ring', 'rush', 'elite', 'mini', 'swarm', 'ring', 'rush', 'elite', 'mini', 'swarm', 'ring', 'rush', 'elite', 'mini', 'swarm', 'ring', 'rush', 'swarm', 'boss'];
 const EV_NAME = { ring: 'Obklíčení!', rush: 'Nálet!', elite: 'Elita!', mini: 'Strážce mapy!', swarm: 'Horda!', boss: 'Finální boss!' };
 
@@ -9620,13 +9627,7 @@ const VL = {
   peklo: { u: [0, 1, 2, 3, 5, 4], w: [.9, 1.2, 1.1, 1.2, 1, 1.1], b: { 1: 'kam', 4: 'mortar' }, p: { 3: 4 }, g: 3, r: 'vlny', e: '- nest pack bomb mini nest twin bomb pack mini nest elite bomb nest mini twin nest bomb swarm', d: 'Brány chrlí démony, dokud je nezničíš.|Gates spew demons until you destroy them.' },
   hvezdy: { u: [0, 1, 1, 2, 3, 4], w: [.8, 1.1, 1.1, 1.2, 1.2, 1.1], b: { 1: 'nova', 2: 'blink', 3: 'circ' }, p: { 3: 3 }, g: 3, r: 'skok', e: '- spir twin ambu mini nest cross spir elite mini ambu twin spir arti mini nest cross twin spir', d: 'Všechno, co znáš z ostatních map, a najednou.|Everything you know from the other maps, all at once.' }
 };
-// z 19 událostí jich zůstane 14: z každé části se vynechá jedna, která nedává truhlu, nejraději ta, co se opakuje
-function vl15(e) {
-  const L = e.slice(1, 20), out = [], cut = [[1, 4], [4, 8], [8, 12], [12, 15], [15, 19]], no = new Set(), val = i => /mini|twin|elite/.test(L[i]) ? 9 : 1 - L.filter(x => x === L[i]).length * .1 - (L[i] === L[i - 1] || L[i] === L[i + 1] ? 1 : 0);
-  for (const [a, b] of cut) { let k = a; for (let i = a; i < b; i++) if (val(i) < val(k)) k = i; no.add(k); }
-  L.forEach((x, i) => { if (!no.has(i)) out.push(x); }); return ['', ...out];
-}
-for (const k in VL) { const q = VL[k]; q.e = ('- ' + q.e).split(' ').map(x => x === '-' ? '' : x); q.e[0] = ''; q.e = vl15(q.e); q.e[RUN_MIN] = 'boss'; const [c, e] = q.d.split('|'); q.d = c; EN[c] = e; }
+for (const k in VL) { const q = VL[k]; q.e = ('- ' + q.e).split(' ').map(x => x === '-' ? '' : x); q.e[0] = ''; q.e[RUN_MIN] = 'boss'; const [c, e] = q.d.split('|'); q.d = c; EN[c] = e; }
 // ledoví rytíři a další „charge“ zbraně potřebují model, který umí výpad; ostatní chování platí pro všechny
 Object.assign(EV_NAME, { pack: 'Smečka!', pinc: 'Kleště!', ambu: 'Přepadení!', wall: 'Hradba!', arti: 'Ostřelování!', twin: 'Dva strážci!', cross: 'Nálet ze čtyř stran!', spir: 'Spirála!', bomb: 'Výbušniny!', nest: 'Hnízda!' });
 Object.assign(EN, { 'Smečka!': 'Pack!', 'Kleště!': 'Pincer!', 'Přepadení!': 'Ambush!', 'Hradba!': 'Wall!', 'Ostřelování!': 'Bombardment!', 'Dva strážci!': 'Two guardians!', 'Nálet ze čtyř stran!': 'Raid from four sides!', 'Spirála!': 'Spiral!', 'Výbušniny!': 'Explosives!', 'Hnízda!': 'Nests!', 'Hnízdo': 'Nest', 'Průběh': 'Waves' });
@@ -14594,7 +14595,7 @@ function dgMap(i) {
 const dgDiff = t => ({ n: 'Stupeň ' + t, c: '#c8a0ff', hp: Math.pow(1.3, t - 1), dmg: Math.pow(1.1, t - 1), spawn: 1, spd: 1 + Math.min(.3, t * .012), gold: 1 + t * .3, luck: .3 + t * .12, sh: 1 + Math.floor(t / 2) });
 const dgRelP = t => Math.min(.08, .012 + .0025 * (t - 1)), dgSkinP = t => Math.min(.015, .004 + .0005 * (t - 1));
 const dgBest = id => (SAVE.dg && SAVE.dg[id]) || 0, dgTierMax = id => Math.min(DG_TOP, dgBest(id) + 1), dgUnl = d => accEnsure().lv >= d.lv;
-const rMin = () => RUN.dg ? RUN.dg.min : RUN.t / 60 * (RUN.rk ? 1 : VMK);
+const rMin = () => RUN.dg ? RUN.dg.min : RUN.t / 60;
 let DGW = null;
 function dgWalls(col) {
   if (!DGW) {
@@ -15059,7 +15060,7 @@ function newRun(mi, startW, opt = {}) {
     vl: opt.rk || opt.dg ? null : VL[map.id] || null, otherW: { n: 'Ostatní', ic: 'star', col: '#cccccc', dmgDealt: 0 }, speed: opt.hyper ? HYPER.speed : 1, hud: {}, diff: dI, D, endless: !!opt.endless, hyper: !!opt.hyper, goldM: map.goldM * D.gold * (opt.hyper ? HYPER.gold : 1), bossKills: 0, lastBoss: -1, endT: 0, GB: fullBonus(), loot: [], frz: 0, minis: 0, ch: curChar(), ...classRun(), ...spRun(), klFx: curSkin('kl').id, frzN: 0, heals: 0, chests: 0, evos: 0
   };
   if (RUN.pc) { if (!RUN.pc.length) RUN.pc = null; else { RUN.ph = pactHeat(RUN.pc); const q = pactRew(RUN.ph); RUN.goldM *= q.g; RUN.D = Object.assign({}, D, { hp: D.hp * (hasPact('hp') ? 1.5 : 1), dmg: D.dmg * (hasPact('dmg') ? 1.35 : 1), spd: D.spd * (hasPact('spd') ? 1.12 : 1), spawn: D.spawn * (hasPact('num') ? 1.35 : 1) }); } }
-  if (opt.dg) dgStart(opt.dg); if (opt.dy) dySeed(); if (RUN.nb1) { RUN.chT = 26; RUN.ult = 55; }
+  if (opt.dg) dgStart(opt.dg); if (opt.dy) dySeed(); if (RUN.nb1) { RUN.ult = 55; }
   RUN.p.mhp = 0; recalc();
   RUN.revives = hasPact('rev') ? 0 : Math.round(RUN.B.revival || 0); RUN.rerolls = Math.round(RUN.B.reroll || 0);
   RUN.p.hp = RUN.p.mhp; RUN.p.dashN = RUN.S.dashMax;
@@ -15088,7 +15089,7 @@ function newRun(mi, startW, opt = {}) {
   buildHud();
   const tags = [opt.dg ? RUN.D.n : dI ? D.n : '', RUN.hyper ? 'Hyper' : '', RUN.rk ? '' : RUN.endless ? 'Nekonečný režim' : ''].filter(Boolean).join(' · ');
   warmShaders();
-  banner(map.n, SAVE.tut === 1 ? '' : !SAVE.runs ? 'Táhni prstem kdekoli pro pohyb, útoky jsou automatické' : opt.dy ? 'Každá úroveň, zabití, evoluce a vteřina se počítá' : tags || (opt.dg ? '' : RUN.rk ? 'Vydrž co nejdéle' : 'Přežij 15 minut'), SAVE.runs ? 2.6 : 4.5);
+  banner(map.n, SAVE.tut === 1 ? '' : !SAVE.runs ? 'Táhni prstem kdekoli pro pohyb, útoky jsou automatické' : opt.dy ? 'Každá úroveň, zabití, evoluce a vteřina se počítá' : tags || (opt.dg ? '' : RUN.rk ? 'Vydrž co nejdéle' : 'Přežij 20 minut'), SAVE.runs ? 2.6 : 4.5);
   RUN.ecol = new THREE.Color(map.en[4][2][2]);
   sfx('click');
 }
@@ -15236,26 +15237,16 @@ function updateWaves(dt) {
       for (let i = 1; i < pk; i++) { RUN.spawnAcc--; spawnEnemy(ti, x + rand(-1.6, 1.6), z + rand(-1.6, 1.6), early ? EARLY.o : undefined); } // smečka přijde pohromadě
     }
   }
-  evTick(dt); if (!RUN.rk) chestTick(dt);
+  evTick(dt); if (!RUN.rk) huntTick(dt);
   if (RUN.rk) rkTick(dt); else if (RUN.pc && hasPact('storm')) pactStorm(dt);
   RUN.crateT -= dt;
   if (RUN.crateT <= 0) { RUN.crateT = rand(18, 26); spawnCrate(); }
 }
-// Truhly: pravidelně přichází strážce s truhlou. Když je zbraň připravená na evoluci, přijde další mnohem dřív, takže jde stihnout všech šest.
-const CHEST_T = 52, CHEST_E = 14;
-// evoluce se otevírají postupně: první od 4. minuty, každá další o 1:45 později (Souboj a dungeony to nemají)
-const EVO_T0 = 240, EVO_STEP = 105;
-const evoAt = () => RUN.rk || RUN.dg ? 0 : EVO_T0 + EVO_STEP * RUN.evos, evoOpen = () => RUN.t >= evoAt();
-const evoMax = () => RUN.W.some(w => !w.evo && w.lvl >= evoLv());
-const evoWait = () => evoOpen() && evoMax();
-function chestTick(dt) {
-  const R = RUN; if (R.t >= RUN_SEC && !R.endless) return; if (R.chT === undefined || R.chT === null) R.chT = 50;
-  // pojistka: když zbraň čeká na evoluci moc dlouho, spadne truhla rovnou vedle hráče
-  R.evw = evoWait() ? (R.evw || 0) + dt : 0; if (R.evw > 32 && !R.PK.some(k => k.kind === 'chest' && (k.x - R.p.x) ** 2 + (k.z - R.p.z) ** 2 < 160)) { R.evw = 0; const a = rand(TAU), x = R.p.x + Math.cos(a) * 3.4, z = R.p.z + Math.sin(a) * 3.4; ringFx(x, .1, z, 2.4, .4, '#ffd36a', .7, 1, 2); later(.6, () => { dropPickup('chest', x, z); smokePuff(x, z); }); }
-  R.chT -= dt; if (R.chT > CHEST_E && evoWait()) R.chT = CHEST_E; if (R.chT > 0) return;
-  if (R.PK.some(k => k.kind === 'chest') || R.E.filter(e => e.alive && e.car).length > 1) { R.chT = 4; return; }
-  R.chT = R.mq && R.mq.elit ? 25 : CHEST_T; const m = rMin(), L = [2, 3, 5, 0].filter(i => m >= (R.vl ? R.vl.u : UNLOCK_MIN)[i]), [x, z] = spawnPos(1);
-  const e = spawnEnemy(L.length ? pick(L) : 0, x, z, { force: true, elite: true, hpM: 6.5, scale: 1.5, xpM: 8, dmgM: 1.2, spd: 1.15 }); if (e) e.car = 1;
+// Lovecká stezka z rozcestí: elita s truhlou každých 25 sekund. Jinak truhly padají jen z elit a strážců.
+function huntTick(dt) {
+  const R = RUN; if (!R.mq || !R.mq.elit) { R.chT = 6; return; }
+  if ((R.chT -= dt) > 0) return; R.chT = 25; const m = rMin(), L = [2, 3, 5, 0].filter(i => m >= (R.vl ? R.vl.u : UNLOCK_MIN)[i]), [x, z] = spawnPos(1);
+  spawnEnemy(L.length ? pick(L) : 0, x, z, { force: true, elite: true, hpM: 6.5, scale: 1.5, xpM: 8, dmgM: 1.2, spd: 1.15 });
 }
 // události, které zná jen nový průběh map; true = hotovo
 const un0 = un => un.includes(RUN.vl.g) ? RUN.vl.g : un[0];
@@ -15285,7 +15276,6 @@ function onWave(mn) {
     if (mn < RUN_MIN && ev !== 'boss' || (RUN.endless && ev !== 'boss')) banner('Vlna ' + (mn + 1), EV_NAME[ev] || (mn >= RUN_MIN ? 'Nekonečno sílí' : 'Nepřátelé sílí'), 2);
     sfx('click');
   }
-  if (!RUN.rk) mn = mn * VMK;
   const unlocked = [0, 1, 2, 3, 4, 5].filter(i => mn >= (RUN.vl ? RUN.vl.u : UNLOCK_MIN)[i]);
   if (RUN.vl && vlEvent(ev, mn, unlocked)) return;
   if (ev === 'ring') {
@@ -15613,10 +15603,8 @@ function ultBlast() {
   CAM.shake = 1; sfx('ult'); vibe(60);
   flashScreen(skMap('#ffd36a'));
 }
-// kratší výprava: zkušenosti přibývají rychleji, aby se stihl celý build
-const XPQ = 1.15;
 function gainXp(v) {
-  RUN.xp += v * RUN.S.growth * (RUN.rk || RUN.dg ? 1 : XPQ) * (RUN.nb1 && RUN.t < 240 ? 1.45 : 1) * (RUN.mq ? RUN.mq.xp : 1);
+  RUN.xp += v * RUN.S.growth * (RUN.nb1 && RUN.t < 240 ? 1.45 : 1) * (RUN.mq ? RUN.mq.xp : 1);
   while (RUN.xp >= RUN.next) {
     RUN.xp -= RUN.next; RUN.level++; RUN.next = xpNeed(RUN.level); RUN.pendLv++;
     if (RUN.t - (RUN.lvFxT || -9) > .4) { RUN.lvFxT = RUN.t; levelFx(RUN.p.x, RUN.p.z); }
@@ -16667,7 +16655,7 @@ function updateHud() {
   if (h.ts !== ts) {
     h.ts = ts; $('hTime').textContent = ts;
     const wv = Math.floor(RUN.t / 60) + 1, tag = (RUN.diff ? ' · ' + RUN.D.n : '') + (RUN.hyper ? ' · Hyper' : '');
-    $('hWave').textContent = RUN.dg ? 'Patro ' + (RUN.dg.fl + 1) + ' / 5 · ' + RUN.D.n : RUN.rk ? 'Vlna ' + wv + tag + (RUN.rk.b ? ' · Rekord ' + rkT(RUN.rk.b.t) : '') : RUN.endless ? 'Vlna ' + wv + ' · Nekonečno' + tag : RUN.t >= RUN_SEC ? RUN.map.boss[0] : 'Vlna ' + wv + ' / 15' + tag;
+    $('hWave').textContent = RUN.dg ? 'Patro ' + (RUN.dg.fl + 1) + ' / 5 · ' + RUN.D.n : RUN.rk ? 'Vlna ' + wv + tag + (RUN.rk.b ? ' · Rekord ' + rkT(RUN.rk.b.t) : '') : RUN.endless ? 'Vlna ' + wv + ' · Nekonečno' + tag : RUN.t >= RUN_SEC ? RUN.map.boss[0] : 'Vlna ' + wv + ' / 20' + tag;
   }
   const k = RUN.kills; if (h.k !== k) { h.k = k; hudNum(h, 'hKills', icon('kill'), fmtNum(k)); }
   const g = Math.floor(RUN.gold); if (h.g !== g) { h.g = g; hudNum(h, 'hGold', `<span style="color:var(--brass2);display:contents">${icon('coin')}</span>`, fmtNum(g)); }
@@ -16874,7 +16862,7 @@ function refreshMenu() {
   $('bProf').innerHTML = icon(dbUid ? 'cloud' : 'person') + `<span class="notr">${esc(curProf().name)}</span>`;
   accChip();
   { const rs = getRunSnap(), b = $('bCont'); b.style.display = rs ? '' : 'none'; if (rs) b.innerHTML = `<span>Pokračovat ve výpravě</span><small>${esc(runSnapTxt(rs))}</small>`; $('bPlay').classList.toggle('pri', !rs); }
-  const nw = SAVE.inv.filter(i => i.nw).length, bd = $('gearBadge'); bd.textContent = nw; bd.classList.toggle('on', nw > 0);
+  $('gearUp').classList.toggle('on', GSLOTS.some(gBetter)); const nw = SAVE.inv.filter(i => i.nw).length, bd = $('gearBadge'); bd.textContent = nw; bd.classList.toggle('on', nw > 0);
   const done = MAPS.filter(m => SAVE.done[m.id]).length;
   const ch = curChar(); $('mChar').innerHTML = `<span style="color:${ch.col}">${esc(ch.n)}</span> <span style="color:var(--muted)">· ${esc(ch.t)}</span>`;
   gateMenu(); const na = ACHS.filter(a => !SAVE.ach[a.id] && (() => { try { return a.val() >= a.goal; } catch (e) { return false; } })()).length, ab = $('achBadge'); ab.textContent = na; ab.classList.toggle('on', na > 0);
@@ -16926,7 +16914,7 @@ function menuTail() {
   showAchQueue();
 }
 // ----- Výběr mapy -----
-const mapUnlocked = i => i === 0 || SAVE.done[MAPS[i].id] || SAVE.done[MAPS[i - 1].id] || (SAVE.reached[MAPS[i - 1].id] || 0) >= 11;
+const mapUnlocked = i => i === 0 || SAVE.done[MAPS[i].id] || SAVE.done[MAPS[i - 1].id] || (SAVE.reached[MAPS[i - 1].id] || 0) >= 15 || SAVE.reached[MAPS[i].id] > 0;
 const mapDD = id => SAVE.dd[id] ?? -1;
 const diffUnlocked = (id, d) => d <= mapDD(id) + 1;
 const modeUnlocked = id => mapDD(id) >= 0;
@@ -16942,7 +16930,7 @@ function renderMaps() {
   if (mapS !== SAVE.map) { mapS = SAVE.map; mapV = SAVE.map; }
   const mcard = (m, i) => {
     const un = mapUnlocked(i), best = SAVE.best[m.id], done = SAVE.done[m.id], eb = Math.max(0, ...DIFF.map((_, d) => SAVE.bestE[m.id + '@' + d] || 0));
-    const meta = !un ? `<span>${icon('lock')} Přežij 11 minut na mapě ${esc(MAPS[i - 1].n)}</span>` :
+    const meta = !un ? `<span>${icon('lock')} Přežij 15 minut na mapě ${esc(MAPS[i - 1].n)}</span>` :
       `<span>Boss: ${esc(m.boss[0])}</span><span>Obtížnosti <span class="pips">${DIFF.map((D, d) => `<i style="${mapDD(m.id) >= d ? `background:${D.c};border-color:${D.c}` : ''}"></i>`).join('')}</span></span>${best ? `<span><span>Nejlépe</span> <i class="notr">${fmtTime(best)}</i></span>` : ''}${eb ? `<span><span>Nekonečno</span> <i class="notr">${fmtTime(eb)}</i></span>` : ''}<span>Zlato ×${numCz(m.goldM)}</span>`;
     return `<button class="mcard mi-${m.id} ${SAVE.map === i ? 'sel' : ''} ${un ? '' : 'lock'}" data-i="${i}" style="background:radial-gradient(circle at 88% 20%,${m.en[0][2][0]}66,#0000 45%),linear-gradient(135deg,${m.g[3]},${m.g[0]} 45%,${m.fog})">
       <span class="num">${i + 1}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${VL[m.id] ? `<p class="mwv">${icon("skull")}${esc(VL[m.id].d)}</p>` : ""}<div class="meta">${meta}</div></button>`;
@@ -16966,7 +16954,7 @@ function renderMaps() {
   if (SAVE.diff) parts.push(`Nepřátelé: zdraví ×${numCz(D.hp)}, poškození ×${numCz(D.dmg)}, víc a rychlejší`, `Odměny: zlato ×${numCz(D.gold)}, lepší výbava, +${D.sh}${ulom(D.sh)} za bosse`);
   else parts.push('Základní obtížnost. Dokonči mapu a odemkneš Těžkou, Hyper i Nekonečný režim.');
   if (SAVE.hyper) parts.push(`<b>Hyper:</b> vše ×${numCz(HYPER.speed)} rychlejší, zlato ×${numCz(HYPER.gold)}, lepší výbava`);
-  if (SAVE.mode === 'endless') { const rb = SAVE.bestE[cm.id + '@' + SAVE.diff]; parts.push(`<b>Nekonečný:</b> žádný konec, boss každých 15 minut a nepřátelé pořád sílí${rb ? ` · rekord ${fmtTime(rb)}` : ''}`); }
+  if (SAVE.mode === 'endless') { const rb = SAVE.bestE[cm.id + '@' + SAVE.diff]; parts.push(`<b>Nekonečný:</b> žádný konec, boss každých 20 minut a nepřátelé pořád sílí${rb ? ` · rekord ${fmtTime(rb)}` : ''}`); }
   { const q = EL_MAP[cm.id]; if (q) parts.unshift(`<span class="elrow"><span>Slabina</span>${elChip(q[0])}${elChip(q[1])}<span>Odolnost</span>${elChip(q[2])}</span>`); }
   parts.push(`<span class="resgain" style="color:${cm.res.col}">${icon(cm.res.ic)}${esc(cm.res.n)}: ${fmtNum(resOf(SAVE.map))}</span>`);
   const elr = parts[0].startsWith('<span class="elrow') ? parts.shift() : '';
@@ -17008,7 +16996,7 @@ function lvlOptions() {
   for (const w of RUN.W) if (!w.evo && w.lvl < 8) pool.push({ t: 'w', id: w.id, wt: 3 });
   if (RUN.W.length < wSlots) for (const id of curKit()) if (!RUN.W.find(w => w.id === id) && !RUN.ban.has(id)) pool.push({ t: 'w', id, wt: RUN.B['rl_' + rKey(id)] ? 12 : RUN.B['rd_' + rKey(id)] ? 5 : styOf[id] === mySty ? 3 : CBC[RUN.ch.id].some(c => (c.a === id || c.b === id) && RUN.W.some(x => x.id === (c.a === id ? c.b : c.a))) ? 1.6 : .5 });
   for (const id in RUN.PS) if (RUN.PS[id] < PASS[id].max) pool.push({ t: 'p', id, wt: 2.2 });
-  if (Object.keys(RUN.PS).length < pSlots) for (const id in PASS) if (!(id in RUN.PS) && !RUN.ban.has('p_' + id)) pool.push({ t: 'p', id, wt: RUN.W.some(w => !w.evo && WEAP[w.id].evo && WEAP[w.id].evo[0] === id) ? 2.6 : 1 });
+  if (Object.keys(RUN.PS).length < pSlots) for (const id in PASS) if (!(id in RUN.PS) && !RUN.ban.has('p_' + id)) pool.push({ t: 'p', id, wt: 1 });
   // aktivní build: nabídne se jen to, co si hráč vybral (věci, které už máš, jdou vylepšovat vždy)
   const bl = bldCur(); if (bl) for (let i = pool.length - 1; i >= 0; i--) { const o = pool[i], own = o.t === 'w' ? RUN.W.some(w => w.id === o.id) : o.id in RUN.PS; if (!own && !bl[o.t].includes(o.id)) pool.splice(i, 1); }
   const out = [];
@@ -17029,12 +17017,12 @@ function evoFoot(o) {
   if (o.t === 'p') {
     const L = RUN.W.filter(w => !w.evo && WEAP[w.id].evo && WEAP[w.id].evo[0] === o.id); if (!L.length) return '';
     const now = L.some(w => w.lvl >= evoLv());
-    return box(1, `<b>Evoluce zbraně</b><span class="fevi">${L.slice(0, 3).map(w => badge(WEAP[w.id].ic, WEAP[w.id].col, 'w')).join('')}</span><em>${esc(WEAP[L[0].id].n)}</em>${now ? (evoOpen() ? '<u>Teď stačí truhla</u>' : `<u class="notr">${icon('clock')} ${fmtTime(evoAt())}</u>`) : ''}`);
+    return box(1, `<b>Evoluce zbraně</b><span class="fevi">${L.slice(0, 3).map(w => badge(WEAP[w.id].ic, WEAP[w.id].col, 'w')).join('')}</span><em>${esc(WEAP[L[0].id].n)}</em>${now ? '<u>Teď stačí truhla</u>' : ''}`);
   }
   if (o.t !== 'w' || !WEAP[o.id].evo) return '';
   const P = PASS[WEAP[o.id].evo[0]], has = RUN.PS[WEAP[o.id].evo[0]] > 0, w = RUN.W.find(x => x.id === o.id); if (!P || w && w.evo) return '';
   const cb = (CBC[RUN.ch.id] || []).filter(c => (c.a === o.id || c.b === o.id) && RUN.W.some(x => x.id === (c.a === o.id ? c.b : c.a)));
-  return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? (evoOpen() ? '<u>Teď stačí truhla</u>' : `<u class="notr">${icon('clock')} ${fmtTime(evoAt())}</u>`) : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
+  return box(has, `<b>${has ? 'Evoluce: předmět máš' : 'Evoluce s předmětem'}</b><span class="fevi">${badge(P.ic, P.col, 'p')}</span><em>${esc(P.n)}</em>${has && w && w.lvl + 1 >= evoLv() ? '<u>Teď stačí truhla</u>' : ''}`) + (cb.length && !w ? `<span class="fev cmb"><b>Kombo</b><em>${esc(cb[0].n)}</em></span>` : '');
 }
 // hvězdičky ukazují skutečný počet úrovní: zbraň 8 a evoluci, předmět podle svého maxima
 function lvStars2(lv, mx, evo) {
@@ -17071,7 +17059,7 @@ function optCard(o, i) {
 }
 function renderLvl() {
   $('lvlT').textContent = RUN.banMode ? 'Vyřadit' : 'Úroveň ' + (RUN.level - RUN.pendLv) + '!';
-  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení'; $('lvlE').textContent = RUN.banMode ? '' : `Evoluce: zbraň na úrovni ${evoLv()} + správný předmět + truhla`; if (!RUN.banMode && evoMax() && !evoOpen()) $('lvlE').innerHTML = `Další evoluce od <span class="notr">${fmtTime(evoAt())}</span>`;
+  $('lvlS').textContent = RUN.banMode ? 'Klepni na nabídku, kterou už nechceš vidět' : 'Vyber vylepšení'; $('lvlE').textContent = RUN.banMode ? '' : `Evoluce: zbraň na úrovni ${evoLv()} + správný předmět + truhla`;
   $('lvlCards').innerHTML = RUN.lvOpts.map(optCard).join(''); $('lvlCards').classList.toggle('n4', RUN.lvOpts.length > 3);
   $('bReroll').innerHTML = icon('reroll') + `Přehodit ${RUN.rerolls}`; $('bReroll').disabled = RUN.rerolls <= 0;
   $('bSkip').innerHTML = icon('skip') + `Přeskočit ${RUN.skips}`; $('bSkip').disabled = RUN.skips <= 0;
@@ -17123,18 +17111,16 @@ $('bBan').onclick = () => { if (RUN.banishes <= 0) return; RUN.banMode = !RUN.ba
 // ----- Truhla -----
 function openChest() {
   dySeed();
-  RUN.chests++; RUN.evw = 0;
+  RUN.chests++;
   const S = RUN.S; RUN.modal = 'chest'; RUN.paused = true; INP.id = null;
   let n = 1; const r = rr();
   if (r < .05 * S.luck + S.chestPlus * .4) n = 5; else if (r < .2 * S.luck + S.chestPlus) n = 3;
   const res = [];
   for (let i = 0; i < n; i++) {
-    const w = evoOpen() && RUN.W.find(evoReady);
-    // zbraň je na maximu, ale chybí jí předmět: truhla ho dodá i nad limit předmětů
-    const ms = !w && RUN.W.find(x => !x.evo && x.lvl >= evoLv() && !(RUN.PS[WEAP[x.id].evo[0]] > 0)); if (ms) { const o = { t: 'p', id: WEAP[ms.id].evo[0] }; res.push(o); applyOpt(o); continue; }
+    const w = RUN.W.find(evoReady);
     if (w) { w.evo = WEAP[w.id].evo[1]; w.cd = .2; w.s = wStats(w); SAVE.seenEvo[w.evo] = 1; RUN.evos++; res.push({ t: 'evo', w }); continue; }
     const up = [];
-    for (const x of RUN.W) if (!x.evo && x.lvl < 8) { up.push({ t: 'w', id: x.id }); up.push({ t: 'w', id: x.id }); if (x.lvl > 4) up.push({ t: 'w', id: x.id }); }
+    for (const x of RUN.W) if (!x.evo && x.lvl < 8) up.push({ t: 'w', id: x.id });
     for (const id in RUN.PS) if (RUN.PS[id] < PASS[id].max) up.push({ t: 'p', id });
     if (!up.length) { res.push({ t: 'gold' }); applyOpt({ t: 'gold' }); continue; }
     const o = up[Math.floor(rr() * up.length)]; res.push(o); applyOpt(o);
@@ -17147,7 +17133,7 @@ function openChest() {
     if (o.t === 'w') { const W = WEAP[o.id], w = RUN.W.find(x => x.id === o.id); return `<div class="card"><span class="ci abw" style="">${badge(W.ic, W.col, 'w')}</span><span><h3>${esc(W.n)} <small>Úroveň ${w.lvl}</small></h3><p>${esc(upText(W.up[w.lvl - 2] || {}, W))}</p></span></div>`; }
     if (o.t === 'p') { const Pp = PASS[o.id]; return `<div class="card"><span class="ci abw" style="">${badge(Pp.ic, Pp.col, 'p')}</span><span><h3>${esc(Pp.n)} <small>Úroveň ${RUN.PS[o.id]}</small></h3><p>${esc(fxText([Pp.fx]))}</p></span></div>`; }
     return `<div class="card"><span class="ci" style="color:#ffd04a">${icon('coin')}</span><span><h3>Zlato</h3><p>Vše je na maximu</p></span></div>`;
-  }).join('') + (evoMax() && !evoOpen() ? `<p class="evnx">Další evoluce od <span class="notr">${fmtTime(evoAt())}</span></p>` : '') + `<p style="text-align:center;margin:0;color:var(--brass2);font-weight:900">+${g} zlata</p>`;
+  }).join('') + `<p style="text-align:center;margin:0;color:var(--brass2);font-weight:900">+${g} zlata</p>`;
   $('mChest').classList.add('on'); sfx($('mChest').querySelector('.ab-e') ? 'evo' : 'chest'); vibe(40);
 }
 $('bChestOk').onclick = () => { sfx('click'); closeModal(); };
@@ -17317,7 +17303,7 @@ const RS_SCAL = ['t', 'level', 'xp', 'next', 'pendLv', 'kills', 'ax', 'gold', 's
 const r2 = v => Math.round(v * 100) / 100;
 function runSnap() {
   const R = RUN; if (!R || R.over || R.won || !R.W.length) return null;
-  const p = R.p, sv = { v: 1, m15: 1, prof: PROF.cur, char: (DEN.real || SAVE).char, mi: R.mi, opt: R.dy ? { dy: R.dy } : R.dg ? { dg: { i: R.dg.i, tier: R.dg.tier } } : { diff: R.diff, endless: R.endless, hyper: R.hyper, pc: R.pc || [], ...(R.rk ? { rk: R.rk.s } : {}) }, dgs: R.dg ? { fl: R.dg.fl, got: R.kills - R.dg.k0, fresh: R.dg.fresh } : null, at: Date.now() };
+  const p = R.p, sv = { v: 1, m20: 1, prof: PROF.cur, char: (DEN.real || SAVE).char, mi: R.mi, opt: R.dy ? { dy: R.dy } : R.dg ? { dg: { i: R.dg.i, tier: R.dg.tier } } : { diff: R.diff, endless: R.endless, hyper: R.hyper, pc: R.pc || [], ...(R.rk ? { rk: R.rk.s } : {}) }, dgs: R.dg ? { fl: R.dg.fl, got: R.kills - R.dg.k0, fresh: R.dg.fresh } : null, at: Date.now() };
   for (const k of RS_SCAL) sv[k] = R[k];
   // otevřená volba vylepšení se po návratu nabídne znovu
   if (R.modal === 'lvl') sv.pendLv = (sv.pendLv || 0) + 1;
@@ -17382,8 +17368,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && RUN
 // obnoví výpravu ze záznamu a pustí ji v pauze, aby ses mohl připravit
 function continueRun() {
   const sv = getRunSnap(); if (!sv) { refreshMenu(); return; }
-  // výprava uložená ještě s délkou 20 minut se přepočítá na 15
-  if (!sv.m15 && !(sv.opt || {}).rk && !(sv.opt || {}).dg) { sv.t *= RUN_MIN / 20; sv.wave = Math.floor(sv.t / 60); sv.lastBoss = Math.floor((sv.lastBoss || -1) * RUN_MIN / 20); sv.m15 = 1; }
+  // výprava uložená ve verzi s délkou 15 minut se přepočítá na 20
+  if (sv.m15 && !sv.m20 && !(sv.opt || {}).rk && !(sv.opt || {}).dg) { sv.t *= 4 / 3; sv.wave = Math.floor(sv.t / 60); if (sv.lastBoss > 0) sv.lastBoss = Math.floor(sv.lastBoss * 4 / 3); sv.m20 = 1; }
   audioInit();
   newRun(sv.mi, sv.W[0].id, Object.assign({ cont: 1 }, sv.opt));
   const R = RUN;
@@ -17881,8 +17867,8 @@ const ACHS = [
   ['d2', 'Noční můra', 'Vyhraj na obtížnosti Noční můra', 'flame', 3, winD, 2], ['d3', 'Peklo na zemi', 'Vyhraj na obtížnosti Peklo', 'flame', 4, winD, 3],
   ['dd', 'Perfekcionista', 'Dokonči Apokalypsu na 5 mapách', 'crown', 5, () => MAPS.filter(m => mapDD(m.id) >= 4).length, 5],
   ['h1', 'Rychlík', 'Vyhraj výpravu v režimu Hyper', 'bolt', 2, () => stv('hyperW'), 1], ['h2', 'Bleskový', 'Vyhraj 10 výprav v režimu Hyper', 'bolt', 4, () => stv('hyperW'), 10],
-  ['e1', 'Nekonečno I', 'Přežij 20 minut v nekonečném režimu', 'hourglass', 2, endMin, 20], ['e2', 'Nekonečno II', 'Přežij 30 minut v nekonečném režimu', 'hourglass', 3, endMin, 30],
-  ['e3', 'Nekonečno III', 'Přežij 45 minut v nekonečném režimu', 'hourglass', 5, endMin, 45],
+  ['e1', 'Nekonečno I', 'Přežij 25 minut v nekonečném režimu', 'hourglass', 2, endMin, 25], ['e2', 'Nekonečno II', 'Přežij 40 minut v nekonečném režimu', 'hourglass', 3, endMin, 40],
+  ['e3', 'Nekonečno III', 'Přežij 60 minut v nekonečném režimu', 'hourglass', 5, endMin, 60],
   ['b1', 'Lovec obrů', 'Poraz prvního bosse', 'crown', 1, () => stv('bosses'), 1], ['b3', 'Krotitel', 'Poraz 50 bossů', 'crown', 3, () => stv('bosses'), 50], ['b4', 'Zabiják legend', 'Poraz 250 bossů', 'crown', 5, () => stv('bosses'), 250],
   ['l1', 'Zkušený', 'Dosáhni 30. úrovně v jedné výpravě', 'book', 1, () => stv('maxLvl'), 30], ['l3', 'Osvícený', 'Dosáhni 80. úrovně v jedné výpravě', 'book', 4, () => stv('maxLvl'), 80],
   ['g1', 'Kapsa plná zlata', 'Získej celkem 10 000 zlata', 'coin', 1, () => SAVE.goldTotal, 1e4], ['g2', 'Boháč', 'Získej celkem 250 000 zlata', 'coin', 2, () => SAVE.goldTotal, 2.5e5],
@@ -18172,7 +18158,7 @@ $('chBack').innerHTML = icon('back'); $('achBack').innerHTML = icon('back');
 // ===== Mapové suroviny z výprav a denní zakázky =====
 // Kolik suroviny dané mapy dá výprava (těžší obtížnost = víc)
 function resGain(R, win) {
-  const base = R.t / 60 * (R.rk || R.dg ? 1.1 : 1.45) + R.bossKills * 8 + R.minis * 2 + (win ? 10 : 0);
+  const base = R.t / 60 * 1.1 + R.bossKills * 8 + R.minis * 2 + (win ? 10 : 0);
   return Math.floor(base * (1 + R.diff * .7) * (R.hyper ? 1.25 : 1) * (1 + (R.S.greed - 1) * .25));
 }
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -18188,7 +18174,7 @@ function genBounties(day) {
     const id = MAPS[mi].id, dmax = Math.max(0, Math.min(DIFF.length - 1, mapDD(id) + 1)), d = Math.min(dmax, Math.floor(rnd() * (dmax + 1) * .999 + dmax * .35));
     const types = mapDD(id) >= 0 ? ['surv', 'kills', 'win'] : ['surv', 'kills'];
     const ty = types[Math.floor(rnd() * types.length)];
-    const goal = ty === 'surv' ? [6, 9, 12][Math.floor(rnd() * 3)] : ty === 'kills' ? [800, 1500, 2500][Math.floor(rnd() * 3)] : 1;
+    const goal = ty === 'surv' ? [8, 12, 15][Math.floor(rnd() * 3)] : ty === 'kills' ? [800, 1500, 2500][Math.floor(rnd() * 3)] : 1;
     list.push({ mi, d, ty, goal, res: 18 + 8 * d + mi, sh: 2 + d, g: Math.round(150 * MAPS[mi].goldM * (1 + d * .8)), done: 0 });
   }
   return { day, list };
@@ -18253,7 +18239,7 @@ const EVO_L = {
   altar: [
     { id: 'krev', ic: 'drop', col: '#ff5a5a', n: 'Krvavá oběť|Blood Sacrifice', d: 'Ztratíš čtvrtinu maximálního zdraví. Tvoje nejslabší zbraň získá 3 úrovně.|You lose a quarter of your maximum health. Your weakest weapon gains 3 levels.', can: () => !!lowW(), go() { mqAdd('krev'); wLvUp(lowW(), 3); } },
     { id: 'horda', ic: 'skull', col: '#c8a0ff', n: 'Kletba hordy|Curse of the Horde', d: 'Do konce výpravy chodí o 30 % víc nepřátel. Zbraně mají o 20 % větší poškození.|30% more enemies until the end of the run. Weapons deal 20% more damage.', go() { mqAdd('horda'); } },
-    { id: 'sazka', ic: 'dice', col: '#ffb04a', n: 'Sázka se smrtí|Deadly Wager', d: 'Okamžitě přijdou tři elitní nepřátelé. Každý nese truhlu.|Three elite enemies arrive at once. Each carries a chest.', go() { for (let i = 0; i < 3; i++) { const a = i * 2.094, p = RUN.p, x = p.x + Math.cos(a) * 8, z = p.z + Math.sin(a) * 8; ringFx(x, .1, z, .4, 2, '#ff5a5a', .8, 1, 2); later(.8, () => { const e = spawnEnemy(5, x, z, { force: true, elite: true, hpM: 7, scale: 1.55, xpM: 10, dmgM: 1.4, spd: 1.1 }); if (e) e.car = 1; }); } } },
+    { id: 'sazka', ic: 'dice', col: '#ffb04a', n: 'Sázka se smrtí|Deadly Wager', d: 'Okamžitě přijdou tři elitní nepřátelé. Každý nese truhlu.|Three elite enemies arrive at once. Each carries a chest.', go() { for (let i = 0; i < 3; i++) { const a = i * 2.094, p = RUN.p, x = p.x + Math.cos(a) * 8, z = p.z + Math.sin(a) * 8; ringFx(x, .1, z, .4, 2, '#ff5a5a', .8, 1, 2); later(.8, () => { spawnEnemy(5, x, z, { force: true, elite: true, hpM: 7, scale: 1.55, xpM: 10, dmgM: 1.4, spd: 1.1 }); }); } } },
     { id: 'stin', ic: 'moon', col: '#9a8aff', n: 'Smlouva se stínem|Shadow Pact', d: 'Nepřátelé jsou o 12 % rychlejší. Zbraně útočí o 15 % rychleji.|Enemies are 12% faster. Weapons attack 15% faster.', go() { mqAdd('stin'); } },
     { id: 'sklo', ic: 'gem', col: '#8af0ff', n: 'Skleněná duše|Glass Soul', d: 'Dostáváš o 25 % větší poškození. Šance na kritický zásah je o 12 % vyšší.|You take 25% more damage. Critical hit chance is 12% higher.', go() { mqAdd('sklo'); } }
   ],
@@ -18266,13 +18252,13 @@ const EVO_L = {
   ],
   cross: [
     { id: 'poklad', ic: 'coin', col: '#ffd04a', n: 'Cesta pokladů|Path of Treasures', d: 'Dvojnásobek zlata. Nepřátelé mají o 25 % víc zdraví.|Double gold. Enemies have 25% more health.', go() { mqAdd('poklad', 150); } },
-    { id: 'lov', ic: 'paw', col: '#ff9a5a', n: 'Lovecká stezka|Hunting Trail', d: 'Každých 25 sekund přijde elitní nepřítel s truhlou.|An elite enemy with a chest arrives every 25 seconds.', go() { mqAdd('lov', 150); RUN.chT = Math.min(RUN.chT || 9, 6); } },
+    { id: 'lov', ic: 'paw', col: '#ff9a5a', n: 'Lovecká stezka|Hunting Trail', d: 'Každých 25 sekund přijde elitní nepřítel s truhlou.|An elite enemy with a chest arrives every 25 seconds.', go() { mqAdd('lov', 150); RUN.chT = 6; } },
     { id: 'uceni', ic: 'book', col: '#a8c8ff', n: 'Cesta učení|Path of Learning', d: 'O 40 % víc zkušeností. Nepřátel chodí o 30 % víc.|40% more experience. 30% more enemies.', go() { mqAdd('uceni', 150); } },
     { id: 'klid', ic: 'heart', col: '#8ae08a', n: 'Klidná stezka|Quiet Trail', d: 'O 35 % míň nepřátel a hned se ti doplní polovina zdraví.|35% fewer enemies and half of your health is restored now.', go() { mqAdd('klid', 150); heal(RUN.p.mhp * .5); } }
   ]
 };
 for (const k in EVO_L) for (const o of EVO_L[k]) { o.n = two2(o.n); if (typeof o.d === 'string') o.d = two2(o.d); }
-const EV_AT = [150, 330, 510, 690];
+const EV_AT = [200, 440, 680, 920];
 function evTick(dt) {
   const R = RUN; if (R.rk || R.dg || R.won) return;
   if (R.evl && R.evl.length) { if (!R.mq) mqCalc(); const q = R.evl.findIndex(x => x[1] && R.t >= x[1]); if (q >= 0) { const id = R.evl.splice(q, 1)[0][0], o = EVO_L.cross.find(x => x.id === id); mqCalc(); recalc(); if (o) floatText(R.p.x, R.p.z, tr(o.n) + ': ' + tr('konec'), o.col); } }
@@ -19027,7 +19013,8 @@ Vítězství|Victory
 Skóre|Score
 Evoluce|Evolutions
 Sdílet|Share
-Další evoluce od|Next evolution from
+Značně lepší než to, co máš nasazené|Much better than what you have equipped
+Tenhle slot máš prázdný|This slot is empty
 Je to tvůj jediný dnešní pokus. Skóre se uloží.|This is your only attempt today. Your score will be saved.
 Mapy|Maps
 Zavřít|Close
@@ -19530,7 +19517,7 @@ function start(data) {
     $('bootMsg').innerHTML = 'The game failed to start. Your browser may not support WebGL.<pre>' + esc(e && e.stack || e) + '</pre>';
   }
 }
-window.__sv = { VL, trT: s => tr(s), EVO_L, EVK, BTT, DEN, dyKey, dyDay, dyScore, dailyOpen, dyStart, cardOpen, runCard, closeModal, gateOk, dyMine, evOpen, evSpawn, RXL, ELT2, rxPair, rxWith, rxOf, ANA, shTex, SDC,  badge, WEAP, wDefX: 1, openLevelUp, GSLOT, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
+window.__sv = { gScore, gUp, gearOpen, openItem, VL, trT: s => tr(s), EVO_L, EVK, BTT, DEN, dyKey, dyDay, dyScore, dailyOpen, dyStart, cardOpen, runCard, closeModal, gateOk, dyMine, evOpen, evSpawn, RXL, ELT2, rxPair, rxWith, rxOf, ANA, shTex, SDC,  badge, WEAP, wDefX: 1, openLevelUp, GSLOT, TR, treeVis, treeDraw, w2s, buyMax, buyPath, treePath, PROFX: (id, name) => { PROF.list.push({ id, name, t: 1, created: 1, sum: {} }); }, RKMOCK: (L, id) => { dbRef = { collection: () => ({ where: () => ({ orderBy: f => ({ limit: () => ({ get: async () => ({ docs: [...L].sort((a, b) => b[f] - a[f]).filter(o => o[f] > 0).map(o => ({ id: o.id, data: () => o })) }) }) }) }) }), doc: () => ({ get: async () => ({ exists: false }), set: async o => { const x = Object.assign({ id }, o), i = L.findIndex(q => q.id === id); if (i >= 0) L[i] = x; else L.push(x); } }) }; dbBase = 'data/users/' + id; RKC = {}; rkLoad(); }, showResults, rkHp, IC, ELT, ELEM, EN, gearKindMigrate: s => gearKindMigrate(s), kindsOf, PATHS, GRP, SIG, CF, CFBAL, rKey, ROAD_N, itemKind: x => itemKind(x), heldKind: () => hero.userData.heldKd, genItem, gearBonus, gearSet, treeBonus, treeVis, wBoost, HARD, GSLOTS, INP, kitOf, curKit, styOf, STY, TNEW, allWeap, bldEnsure, spawnEnemy, runSnap, saveRunSnap, continueRun, SPELL, SPC, CBC, PASD, RELIC, DUNG,  dungOpen, bldOpen, dgLoot, relicItem, showScreen, runScaled, bldCur, SKINS, SPEC_BR, abOf, specCur, specList, doUlt, doAb2, doDash, COS, castAbility, HOLD: (id, kind, r, atk) => { showScreen('acc'); SAVE.char = id; SAVE.chars = { [id]: 1 }; delete SAVE.spec; CUR = 'acc'; SKPV.ch = null; for (const sl of GSLOTS) SAVE.eq[sl] = null; SAVE.inv = []; if (kind) { const it = genItem('lamp', r, 0, kind); it.id = 77777; SAVE.inv.push(it); SAVE.eq.lamp = it.id; } hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) { u.atk = 0; animHeroAny(hero, 2 + i / 60, 0, 1 / 60); } u.atk = atk; animHeroAny(hero, 3, 0, 1 / 600); for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color('#5a6a58'); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); camera.clearViewOffset(); camera.position.set(-1.9, 2.3, 3.1); camera.lookAt(0, 1.05, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/jpeg', .85); }, PORT: (id, bg) => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = SKINS.ch[0].id; for (const sl of GSLOTS) SAVE.eq[sl] = null; hero.userData.lookId = null; applyLook(id); const u = hero.userData; for (let i = 0; i < 30; i++) animHeroAny(hero, 2 + i / 60, 0, 1 / 60); if (u.heldMesh) u.heldMesh.visible = false; for (const o of scene.children) if (o !== hero && !o.isLight) o.visible = false; scene.background = new THREE.Color(bg); scene.fog.near = 900; scene.fog.far = 1000; hero.rotation.y = 0; hero.updateMatrixWorld(true); glowBegin(); glowEnd(); u.light.intensity = 1.2; camera.clearViewOffset(); const a = .42, r = 2.75; camera.position.set(Math.sin(a) * r, 1.8, Math.cos(a) * r); camera.lookAt(0, 1.68, 0); camera.updateMatrixWorld(); renderer.render(scene, camera); return cv.toDataURL('image/png'); }, IDS: () => CHARS.map(c => [c.id, c.col]), TEX: () => 0, SK: (sk, id = 'svetlonos') => { showScreen('acc'); SAVE.char = id; CUR = 'acc'; SKPV.ch = sk; hero.userData.lookId = null; applyLook(id); }, CURSET: c => { CUR = c; SKPV.ch = null; }, GEAR: (b, r) => { SAVE.inv.length = 0; GSLOTS.forEach(sl => { const it = genItem(sl, r); it.b = b; if (!it.id) it.id = SAVE.iid++; SAVE.inv.push(it); SAVE.eq[sl] = it.id; }); hero.userData.lookId = null; applyLook(SAVE.char); }, NOGEAR: () => { for (const s of GSLOTS) SAVE.eq[s] = null; hero.userData.lookId = null; applyLook(SAVE.char); }, MA: a => { menuA = a; }, NF2: (dt = 1 / 60) => { const s = window.__svStop; window.__svStop = 0; if (!window.__ck) { window.__ck = performance.now(); performance.now = () => window.__ck; } window.__ck += dt * 1000; const r = window.requestAnimationFrame; window.requestAnimationFrame = () => 0; lastT = performance.now() - dt * 1000; PACE.cap = false; try { frame(performance.now()); } finally { window.requestAnimationFrame = r; window.__svStop = s; } }, BOSSX: async mi => { newRun(mi, 'lantern'); await BOSSL.p; newRun(mi, 'lantern'); const R = RUN; R.p.mhp = R.p.hp = 1e9; R.t = 1190; spawnFinalBoss(); const e = R.bossObj; R.E.length = 0; R.E.push(e); e.x = 0; e.z = -4; e.spd = 0; for (let i = 0; i < 90; i++) { __sv.step(1, 1 / 60, false); } return [BOSSL.key, !!e.mesh.userData.R]; }, get RUN() { return RUN; }, newRun: (m, w) => newRun(m, w), SPAWN: (ti, x, z) => { const n = RUN.E.length; spawnEnemy(ti, x, z); return RUN.E[RUN.E.length - 1]; }, scene, hero, applyLook: c => applyLook(c), treeVis, allBranches, specOpen, specPick, specList, specCur, treeAll, buySpecTest: id => buyNode(TREE[id]), animHero, mus: { songSetup, mStep, MUS, AU, SONGS, set ctx(c) { AU.ctx = c; } }, killEnemy: (e, w) => killEnemy(e, w || RUN.otherW), onWave: mn => onWave(mn), sim: { MAPS, get scene() { return scene; }, get camera() { return camera; }, get renderer() { return renderer; }, get hero() { return hero; }, set menuA(v) { menuA = v; }, get menuA() { return menuA; }, CAM, QM, applyQuality, setQualityMode, openLevelUp: () => openLevelUp(), updateRun: dt => updateRun(dt), applyOpt, closeModal, finishRun, INP, accEnsure: () => accEnsure(), treeBonus: () => treeBonus(), nodeCost, rollRarity }, get FB() { return FB; }, get dbUid() { return dbUid; }, get RUN() { return RUN; }, get SAVE() { return SAVE; }, setSave: s => { SAVE = normSave(s); refreshAll(); }, newRun, frame, MAPS, TREE, TLIST, WEAP, addWeapon, recalc, openChest, get renderer() { return renderer; }, scene, camera, treeOpen, enterMenu, showScreen, spawnFinalBoss, updateRun, checkAch, tr, setLang, fxText, upText, optCard, renderLvl, renderMaps, renderGear, renderCodex, renderSets, openItem, showResults, banner, toast, confirmDlg, ensureBounty, renderBounty, CHAR, TREE_DATA: () => ({ WEAP, EVO, PASS, ST, MAPS, DIFF, RAR, GSLOT, GSLOTS, UNIQ, UNIQ_K, GKIND, GKINDS, NEWS, HYPER, EARLY, AFFIX, MATS, EV_NAME, TIER, BRANCHES }), TRSET: () => { TR.sel = null; }, selNode: id => { TR.sel = TREE[id]; renderPanel(); }, upCost, MAPS, updateHud, refreshInv, allBranches, migrateTrees, buildOldTree, castAbility, charsOpen, achOpen, selectChar, unlockChar, applyLook, CHARS, ACHS, treeVis, renderRun, applyModelBuffer, resetCustomModel, genItem, addItem, gearOpen, persist, saveRunSnap, getRunSnap, continueRun, clearRunSnap, get PROF() { return PROF; }, rareCheck, charAvail, rareProg, charsOpen, soloMigrate, normSave, bestLv, syncGearLook, syncHeld, gearIconRender, accAdd, accEnsure, accOpen, accEquip, curSkin, SKINS, skinPreview, accRew, accNeed, SKPV, renderAcc, cellItems, obstAt, DEC, dropPickup, QM, applyQuality, qmTick, setQualityMode, gameOver, doUlt, doDash, INP, fx: { FX3T, FX3, explosionFx, lightningFx, frostNovaFx, slashFx, levelFx, ultFx, addPool, splashFx, deathFx },
   step(n, dt = 1 / 30, auto = true) {
     for (let i = 0; i < n; i++) {
       if (!RUN || RUN.over) break;
@@ -19695,9 +19682,17 @@ function itemArt(it) {
   return `<span class="ii ${u ? 'gi3' : ''}" data-gk="${k}"${u ? ` style="background-image:url(${u})"` : ''}>${icon(itemIc(it))}</span>`;
 }
 const rPips = r => `<span class="rpi">${'<i></i>'.repeat(r + 1)}</span>`;
+// ----- zelená šipka: předmět je značně lepší než to, co je nasazené ve stejném slotu -----
+// každá vlastnost se měří podle toho, kolik jí obvykle nese běžný předmět, takže jdou různé vlastnosti sečíst
+const G_UNIT = {}; for (const s in GSLOT) for (const B of GSLOT[s].bases) G_UNIT[B[1]] = Math.max(G_UNIT[B[1]] || 0, B[2] / 1.6); for (const a of AFFIX) G_UNIT[a[0]] = a[1];
+function gScore(it) { let t = 0; for (const [k, v] of itemStats(it).concat(itemExtra(it))) { const u = k.startsWith('st_') ? GST_V : G_UNIT[k]; t += u ? Math.min(9, v / u) : k.startsWith('el_') ? RAR[it.r].m : 4; } return t; }
+const G_BET = 1.25;
+function gUp(it) { if (!kindOk(it) || isEquipped(it)) return false; const c = itemById(SAVE.eq[it.s]); return !c || gScore(it) >= gScore(c) * G_BET; }
+function gBetter(s) { const c = itemById(SAVE.eq[s]), m = c ? gScore(c) * G_BET : 0; return SAVE.inv.some(i => i.s === s && !isEquipped(i) && kindOk(i) && gScore(i) >= m); }
+const GUPI = '<i class="gupi" aria-label="Lepší předmět"><svg viewBox="0 0 20 20"><path d="M10 2 18 11H13V18H7V11H2Z"/></svg></i>';
 function tileHtml(it, extra = '') {
   const R = RAR[it.r];
-  return `<button class="itile r${it.r} ${extra}" data-id="${it.id}" style="--rc:${R.c}" aria-label="${esc(R.n + ' ' + itemName(it))}">${itemArt(it)}${rPips(it.r)}${it.lv ? `<b>+${it.lv}</b>` : ''}${isEquipped(it) ? `<i class="eqm">${icon('check')}</i>` : ''}${it.lock ? `<i class="lk">${icon('lock')}</i>` : ''}${it.nw ? '<i class="nw"></i>' : ''}</button>`;
+  return `<button class="itile r${it.r} ${extra}" data-id="${it.id}" style="--rc:${R.c}" aria-label="${esc(R.n + ' ' + itemName(it))}">${itemArt(it)}${rPips(it.r)}${it.lv ? `<b>+${it.lv}</b>` : ''}${isEquipped(it) ? `<i class="eqm">${icon('check')}</i>` : ''}${it.lock ? `<i class="lk">${icon('lock')}</i>` : ''}${it.nw ? '<i class="nw"></i>' : ''}${gUp(it) ? GUPI : ''}</button>`;
 }
 const sortItems = l => l.slice().sort((a, b) => b.r - a.r || b.lv - a.lv || GSLOTS.indexOf(a.s) - GSLOTS.indexOf(b.s) || b.id - a.id);
 function gearOpen() { GUI.item = null; GUI.fuse = []; renderGear(); showScreen('gear'); }
@@ -19710,8 +19705,8 @@ function renderGear() {
   $('gearWallet').innerHTML = walletHtml();
   $('eqRow').innerHTML = GSLOTS.map(s => {
     const it = itemById(SAVE.eq[s]), G0 = GSLOT[s];
-    return it ? `<button class="eqs on r${it.r}" data-id="${it.id}" style="--rc:${RAR[it.r].c}">${itemArt(it)}${it.lv ? `<b>+${it.lv}</b>` : ''}<small>${esc(G0.n)}</small></button>`
-      : `<button class="eqs" data-slot="${s}"><span class="ii">${icon(G0.ic)}</span><small>${esc(G0.n)}</small></button>`;
+    return it ? `<button class="eqs on r${it.r}" data-id="${it.id}" style="--rc:${RAR[it.r].c}">${itemArt(it)}${it.lv ? `<b>+${it.lv}</b>` : ''}<small>${esc(G0.n)}</small>${gBetter(s) ? GUPI : ''}</button>`
+      : `<button class="eqs" data-slot="${s}"><span class="ii">${icon(G0.ic)}</span><small>${esc(G0.n)}</small>${gBetter(s) ? GUPI : ''}</button>`;
   }).join('');
   { const g = gearSet(); $('eqSum').innerHTML = (g ? `<span class="gset${g.v ? ' on' : ''}">${icon(STY[g.k].ic)}<em>${STY[g.k].n}</em> ${Math.min(5, g.n)}/${g.n < 3 ? 3 : 5}${g.v ? ' <i>+' + Math.round(g.v * 100) + ' %</i>' : ''}</span>` : `<span class="gset">${icon('chest')}${Object.keys(SAVE.eq).length} / 10</span>`) + '<button class="btn" id="eqSumB">Souhrn</button>'; $('eqSumB').onclick = () => { sfx('click'); gearSum(); }; }
   { const K = ['fuse', 'craft', 'mats'], ck = K.includes(GUI.tab); document.querySelectorAll('#gTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === GUI.tab || ck && b.dataset.t === 'craft')); $('gSub').innerHTML = ck ? [['craft', 'Vykovat'], ['fuse', 'Sloučit'], ['mats', 'Materiály']].map(([k, n]) => `<button data-t="${k}" class="${GUI.tab === k ? 'on' : ''}">${n}</button>`).join('') : ''; }
@@ -19760,6 +19755,7 @@ function renderItem(title) {
   const cur = itemById(SAVE.eq[it.s]);
   $('itemPan').innerHTML = `${title ? `<p class="itop">${esc(title)}</p>` : ''}
     <div class="ihead" style="--rc:${R.c}">${itemArt(it)}<div><h2>${esc(itemName(it))}</h2><small><span class="rtag r${it.r}">${it.u ? 'Relikvie' : esc(R.n)}</span> ${esc(itemType(it))} · +${it.lv} / ${R.max}</small></div></div>
+    ${gUp(it) ? `<p class="gupl">${GUPI}${cur ? 'Značně lepší než to, co máš nasazené' : 'Tenhle slot máš prázdný'}</p>` : ''}
     <ul class="istats${st.length > 6 ? ' two' : ''}">${st.map(([k, v], i) => {
       const isU = i > nAf, isA = i >= 1 && i <= nAf;
       return `<li class="${i === 0 ? 'main' : isU ? 'uq' : ''} ${GUI.reroll && isA ? 'rr' : ''}" ${GUI.reroll && isA ? `data-af="${i - 1}"` : ''}>${GUI.reroll && isA ? icon('reroll') : ''}${esc(fxText([[k, v]]))}</li>`;

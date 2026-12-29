@@ -2,7 +2,7 @@
 
 Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v prohlížeči na telefonu i na počítači, česky i anglicky.
 
-- 20 map, každá na 15 minut, nepřátelé chodí ve vlnách
+- 20 map, každá na 20 minut, nepřátelé chodí ve vlnách
 - Aréna věčnosti: nekonečný ranked režim s Hyperem, měsíčními sezónami, ligami a společným žebříčkem
 - 12 typů poškození (oheň, mráz, blesk, světlo, stín…), každá mapa má slabiny a odolnost
 - 17 reakcí mezi typy poškození: dvě různé zbraně na jednom nepříteli spustí něco navíc
@@ -46,7 +46,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **1.6.1**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.6.2**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
