@@ -18,6 +18,7 @@ Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v pro
 - buildy: hráč si vybere, co se mu bude ve výpravách nabízet
 - přes 1 800 zbraní s evolucemi
 - výbava v šesti vzácnostech a na deseti místech, vidět přímo na postavě jako brnění
+- šest tematických setů výbavy s bonusy za 2, 4 a 5 kusů
 - runy a 22 runových slov, 44 aspektů legendární výbavy, mistrovství zbraní i typů poškození
 - pakty, které výpravu ztíží za lepší odměny, a týdenní výzvy
 - nekonečná úroveň účtu se skiny postavy, brnění, zbraní a schopností, se stopami a aurami
@@ -46,7 +47,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **1.8.1**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.9.1**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
