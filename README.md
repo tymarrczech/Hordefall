@@ -10,10 +10,10 @@ Mobilní 3D roguelike v pohledu shora ve stylu Vampire Survivors. Hraje se v pro
 - oltář, obchodník a rozcestí během výpravy
 - denní výzva: stejná mapa, classa i nabídky pro všechny, jeden pokus a žebříček
 - pět obtížností, režim Hyper a nekonečný režim
-- každý účet je jedna classa jako v RPG: 11 class na výběr, Lovec démonů se odemkne úrovní 300
+- každý účet je jedna classa jako v RPG: 11 class na výběr, Lovec démonů se odemkne úrovní 300 a Kolos úrovní 400
 - každá classa má tři specializace, vlastní schopnosti, výzbroj a strom dovedností
 - šest stylů zbraní (aury, projektily, údery zblízka, údery z nebe, pole a pasti, společníci); každá classa i specializace má od každého aspoň šest vlastních zbraní
-- 36 komb a 60 pasivních schopností
+- 39 komb a 65 pasivních schopností
 - šest dungeonů po 30 stupních se vzácnými relikviemi
 - buildy: hráč si vybere, co se mu bude ve výpravách nabízet
 - přes 1 800 zbraní s evolucemi
@@ -46,7 +46,7 @@ Skript spojí `src/a_head.html` a všechny soubory `src/*.js` v abecedním pořa
 
 ## Verze a „Co je nového“
 
-Aktuální verze je **1.7.1**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
+Aktuální verze je **1.8.0**. Hlavním jazykem hry je angličtina, češtinu si hráč zapne v Nastavení. Každý update dostane další číslo (1.0.1, 1.0.2 …) a záznam nahoře v souboru `src/b_news.js`. Každá novinka se tam píše anglicky (hlavní jazyk) a česky. Hráč, který už hrál, pak po příchodu do menu jednou uvidí okno „Co je nového“. Znovu si ho může otevřít v Nastavení → Verze hry.
 
 ## Ukládání
 
